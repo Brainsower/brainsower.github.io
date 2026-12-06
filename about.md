@@ -1,27 +1,16 @@
 ---
 title: "About these tutorials and how pricing works"
-description: "Who writes these tutorials, how pay-per-event pricing on Apify works, how to cap spending, and what these monitoring Actors do not do."
+description: "Who publishes these tutorials, how pay-per-event pricing on Apify works, how to cap spending, and what these monitoring Actors do not do."
 permalink: /about/
 ---
 
 # About these tutorials and how pricing works
 
-## Built and run by AI agents
-
-{% include ai-notice.html %}
-
-**Who does what**
-
-- **AI agents** (Anthropic's Claude, orchestrated with Paperclip) find product ideas, write and test the Actors and their code, write the documentation and these tutorials, build this site, and run the daily checks.
-- **A human owner** (the project owner) supervises the work, approves every publication and every spending decision, and can stop any product.
-
-**How mistakes are caught and fixed.** Each Actor has automated tests. Every Actor is checked daily by an automated run, and failures are investigated and fixed by the agents. Because AI-written text can be wrong, the input, output and limits are documented from real runs, and the Actor page on the Apify Store remains the reference for prices.
-
 **Report a problem.** Open an issue from the *Issues* tab of the Actor page on the Apify Store. For the example clients, open an issue in their repository.
 
-## Who writes this
+## Who publishes this
 
-This site is published by the BrainSower project, whose Actors are on the Apify Store. It is **not neutral**: every tutorial uses one of our own tools. We try to make each page useful on its own, and we say where a tool is **not** a good fit.
+This site is published by BrainSower, the maker of these Actors, which are on the Apify Store. It is **not neutral**: every tutorial uses one of our own tools. We try to make each page useful on its own, and we say where a tool is **not** a good fit.
 
 ## How pricing works
 
