@@ -1,0 +1,79 @@
+---
+title: "Convert PDF to Markdown for LLMs and RAG (with OCR)"
+description: "Turn your PDFs into clean Markdown page by page: headings, lists and ruled tables kept, multi-column reading order, local OCR for scans. About $0.05 for 100 pages."
+permalink: /tutorials/pdf-to-markdown-for-llm/
+layout_type: article
+---
+
+# How to convert PDF to Markdown for an LLM or a RAG pipeline
+
+Language models and vector databases work much better with **Markdown** than with raw PDF text: headings give natural split points, tables stay readable, and multi-column pages come out in the right order. This tutorial converts your PDFs to Markdown, one record per page, ready to chunk and embed.
+
+It uses **[PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown)**, an Apify Actor that extracts text locally (OCR included, no third-party OCR service).
+
+## What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- **Direct, public links to PDFs you have the right to process.** Private storage, local network addresses and pages behind a login are refused.
+
+## Step 1: give it your PDF links
+
+```json
+{
+  "pdfUrls": ["https://www.irs.gov/pub/irs-pdf/p1.pdf"],
+  "outputFormat": "markdown",
+  "ocr": true
+}
+```
+
+Useful options:
+
+- `pageRange`: for example `1-5,8,10-` (empty = all pages).
+- `maxPagesPerPdf`: hard cap per file (default 100).
+- `ocrLanguages`: `eng`, `fra`, `deu`, `spa`, `ita`, `por`, `nld`.
+- `pdfPassword`: for protected files (secret input, never logged).
+
+## Step 2: read the result
+
+Each page becomes one dataset record with `source`, `fileName`, `page`, `pageCount`, `text`, `markdown`, `charCount`, `tableCount`, `hasTextLayer`, `scanned`, `ocrApplied`, `warning` and the `document` metadata (title, creator, dates, encrypted, size, PDF version). A file that cannot be read gives one `error` record (for example `password-required` or `not-a-pdf`) and is not charged.
+
+## Step 3: chunk for RAG
+
+Use the `markdown` field and split on headings (`\n\n#`). A minimal Python example, after downloading the dataset items as JSON:
+
+```python
+import json, re
+
+pages = json.load(open("dataset.json"))
+doc = "\n\n".join(p["markdown"] for p in pages if p.get("type") == "page" and p.get("markdown"))
+chunks = [c.strip() for c in re.split(r"\n\n(?=#)", doc) if c.strip()]
+print(len(chunks), "chunks")
+```
+
+Or call it in one step through the API (`run-sync-get-dataset-items`), see the [example clients](/actors/#example-code).
+
+## Automation recipe
+
+- **Folder of new PDFs**: when a new PDF link appears (a form, a feed, a sitemap), trigger the Actor from **Make**, **Zapier** or **n8n** with the link, then write the Markdown to your vector store, Notion or a **Google Sheet**.
+- **Documents published on a site**: list a site's PDFs with [Sitemap URL Inventory & Diff](/tutorials/sitemap-url-inventory-diff/) or a feed with [RSS to JSON](/tutorials/rss-to-json-new-items/), then pass the new links here.
+- **Webhook**: add a webhook on *Run succeeded* to notify your pipeline that the dataset is ready.
+
+## What it costs
+
+Pay per event, prices checked on 2026-12-06 on the Actor page:
+
+- **$0.003 per PDF** opened successfully.
+- **$0.0005 per page with text**.
+- **$0.004 per page read by OCR** (instead of the text price, never both).
+- Files that fail and pages without any text are not charged.
+
+Examples: a 100-page text PDF costs $0.003 + 100 × $0.0005 = **$0.053**; a 10-page scan costs $0.003 + 10 × $0.004 = **$0.043**. Set **Maximum cost per run** to cap spending; OCR is skipped (page flagged) when its budget is used up.
+
+## Limits to know
+
+- Tables are detected from ruling lines; tables drawn without lines come out as aligned text.
+- Headings are inferred from font size and bold; OCR pages give plain paragraphs.
+- OCR takes a few seconds to about 20 seconds per page: plan for about 150 OCR pages per run with the default 1-hour timeout.
+- Forms, annotations, images and charts are not extracted. PDFs may contain personal data: you are responsible for having the right to process them.
+
+**Actor page:** [PDF to Text & Markdown on the Apify Store](https://apify.com/brainsower/pdf-to-text-markdown)

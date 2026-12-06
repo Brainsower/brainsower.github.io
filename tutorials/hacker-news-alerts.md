@@ -1,0 +1,89 @@
+---
+title: "Hacker News alerts for your keywords or domain, in Slack"
+description: "Get notified when your product, a competitor's domain or a topic appears on Hacker News, with a points threshold. Official HN APIs, new stories only, pay per story."
+permalink: /tutorials/hacker-news-alerts/
+layout_type: article
+---
+
+# How to get Hacker News alerts for a keyword or a domain
+
+When your product, your company or a competitor's domain is posted on Hacker News, the discussion moves fast. This tutorial sets up an alert that returns **only the stories that are new since the last run** and match your keywords, domains and points threshold, then sends them to Slack.
+
+It uses **[Hacker News Watch](https://apify.com/brainsower/hacker-news-watch)**, an Apify Actor that reads the official public Hacker News APIs (Firebase and Algolia). No scraping, no login.
+
+## What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- The keywords and/or domains you want to watch.
+
+## Step 1: choose what to watch
+
+Example: watch the front page and Show HN, plus every story mentioning two technologies or linking to a domain, with at least 50 points:
+
+```json
+{
+  "lists": ["top", "show"],
+  "keywords": ["rust", "postgres"],
+  "domains": ["github.com"],
+  "minPoints": 50
+}
+```
+
+- **Domain watch** includes subdomains. Keywords and domains are combined with OR.
+- With `searchAllStories` (on by default), each keyword and each domain also runs one search over all HN stories, newest first.
+- A story below your points threshold is not forgotten: it is output on the run where it reaches the threshold.
+
+## Step 2: run once, then schedule
+
+The first run of each list or search outputs at most 20 stories (`firstRunMaxItemsPerSource`) and remembers the rest without charging them. Then save the input as a task and add a **Schedule** (hourly `0 * * * *` or daily `0 8 * * *`).
+
+## Example output
+
+```json
+{
+  "id": 50781297,
+  "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+  "url": "https://github.com/openssh/openssh-portable/commit/fc6f2653…",
+  "domain": "github.com",
+  "points": 167,
+  "numComments": 30,
+  "createdAt": "2026-12-06T05:37:18.000Z",
+  "type": "story",
+  "hnUrl": "https://news.ycombinator.com/item?id=50781297",
+  "sources": ["top", "domain:github.com"],
+  "listRank": 1,
+  "checkedAt": "2026-12-06T10:22:08.254Z"
+}
+```
+
+No usernames, post text or comments are collected: only story metadata.
+
+## Automation recipe: Slack
+
+1. On the task page open *Integrations → Slack* and log in with your Slack account.
+2. Pick the event *Run succeeded*, the workspace and the channel.
+3. Customise the message (Handlebars template); link to the run's dataset.
+
+Other routes: a webhook on *Run succeeded* to **n8n** or **Make** (read the dataset, post one message per story), or **Google Sheets** through Make or Zapier to keep a log of every mention.
+
+## What it costs
+
+Pay per event, prices checked on 2026-12-06 on the Actor page:
+
+- **$0.001 per new story** written to the dataset.
+- **$0.0005 per list or search** read completely, including when nothing is new. A source that cannot be read is not charged.
+
+Example: the input above uses 2 lists + 3 searches (2 keywords, 1 domain) = 5 sources, so **$0.0025 per run** plus $0.001 per new story. Run daily, that is about $0.08 per month before stories; run hourly, about $1.80 per month. Set **Maximum cost per run** to cap spending.
+
+## Limits to know
+
+- Keyword matching uses the title and URL only (not post text or comments).
+- Points and comment counts come from the Algolia index and may lag the site by a few minutes.
+- Search returns at most 1,000 stories per keyword.
+- Hacker News is a trademark of Y Combinator; this Actor is not affiliated with it.
+
+## Related tutorials
+
+- Prefer feeds? See [RSS to JSON with new-item alerts](/tutorials/rss-to-json-new-items/).
+
+**Actor page:** [Hacker News Watch on the Apify Store](https://apify.com/brainsower/hacker-news-watch)

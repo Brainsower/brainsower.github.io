@@ -1,0 +1,93 @@
+---
+title: "Monitor EU public tenders by CPV code (TED alerts)"
+description: "Search and monitor EU public tenders from the official TED API by CPV code, country, value and deadline, and get only new notices each day in Slack or a spreadsheet."
+permalink: /tutorials/eu-tenders-by-cpv-code/
+layout_type: article
+---
+
+# How to monitor EU public tenders by CPV code
+
+Every public tender above the EU thresholds is published on **TED** (Tenders Electronic Daily), about 3,000 notices per working day. If you sell to the public sector, you need the few notices that match **your CPV codes, your countries and your deal size**, and only the ones you have not seen yet.
+
+This tutorial uses **[EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor)**, an Apify Actor that queries the official TED Search API (no API key, no scraping) and returns clean, flat JSON.
+
+## What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- Your CPV codes (8 digits, or a prefix: trailing zeros mean the whole family, `72000000` = all IT services) and target countries.
+
+## Step 1: search once
+
+IT services calls for tender in France and Germany, still open:
+
+```json
+{
+  "cpvCodes": ["72000000"],
+  "countries": ["FR", "DE"],
+  "onlyCallsForCompetition": true,
+  "onlyFutureDeadline": true
+}
+```
+
+This is **search mode** (default): every matching notice of the last 7 days (`publishedWithinDays`), most recent first. Refine with `keywords` (full text, any EU language), `minValue`/`maxValue`, `procedureTypes` or deadline dates.
+
+## Step 2: turn it into a daily monitor
+
+Set `"mode": "new"`. The first run saves a baseline and outputs nothing (unless `firstRunMaxNotices` > 0). Each next run outputs **only notices not seen before for the same filters**. Changing a filter starts a new baseline, so you never get a flood of old notices.
+
+Example: works above €1M in Belgium, with a webhook:
+
+```json
+{
+  "mode": "new",
+  "cpvCodes": ["45000000"],
+  "countries": ["BE"],
+  "minValue": 1000000,
+  "currencies": ["EUR"],
+  "webhookUrl": "https://hook.eu1.make.com/your-webhook-id"
+}
+```
+
+Save it as a task and add a **Schedule**, for example `0 8 * * 1-5` (working days at 08:00): TED publishes Monday to Friday. One search per task: for several profiles, create several tasks.
+
+## Example output
+
+| Field | Example |
+|---|---|
+| `noticeId` | `846739-2026` |
+| `title` | `Germany – Software package and information systems – ITDZ Berlin: …` |
+| `buyerName` | `IT-Dienstleistungszentrum Berlin (AöR)` |
+| `buyerCountry` | `DEU` |
+| `cpvCodes`, `mainCpv` | `["48000000","72318000"]`, `48000000` |
+| `estimatedValue`, `currency` | `723800`, `EUR` |
+| `publicationDate` | `2026-12-04` |
+| `deadline` | `2026-12-21T10:00:00+01:00` |
+| `noticeType`, `procedureType`, `contractNature` | `cn-standard`, `open`, `supplies` |
+| `tedUrl`, `pdfUrl`, `xmlUrl` | links to the official notice |
+
+No contact persons: the output contains the buying organisation only, with the link to the full official notice.
+
+## Automation recipe
+
+- **Built-in webhook**: put a Make, Zapier or n8n webhook URL in `webhookUrl` (secret input, never logged). A JSON summary with the count and up to 10 notices is sent only when notices are found; your scenario then posts it to Slack, e-mail or a sheet.
+- **Slack**: on the task page open *Integrations → Slack*, event *Run succeeded*, and pick the channel.
+- **Google Sheets / CRM**: Make or Zapier (*Apify: Actor run finished* → *Get dataset items* → *Google Sheets: Create spreadsheet row*), one row per notice.
+- **n8n**: a *Webhook* node on `webhookUrl`, or the Apify community node triggered by the run, then filter and route notices.
+
+## What it costs
+
+Pay per event, prices checked on 2026-12-06 on the Actor page:
+
+- **$0.002 per notice** written to the dataset (in new mode, only new notices).
+- **$0.002 per search** in new mode, read completely and compared with your history, including the baseline run and runs with nothing new. Not charged in search mode, nor when a search fails.
+
+Example: one monitor run on working days (about 22 runs a month) costs about **$0.044 per month** in searches, plus $0.002 per new notice; with 5 new notices a day, about $0.26 per month. Set **Maximum cost per run** to cap spending.
+
+## Limits to know
+
+- Values are compared in the notice currency (no conversion); about 30 % of notices publish no value (`includeWithoutValue` keeps them).
+- In new mode, a search matching more than `maxResults` notices reports nothing: narrow the filters.
+- Notices published before eForms (November 2023) have fewer fields.
+- Data source: TED — Publications Office of the European Union. The Actor is not affiliated with the European Union. TED states that notices can be freely reused, with the source mentioned.
+
+**Actor page:** [EU Tenders (TED) Monitor on the Apify Store](https://apify.com/brainsower/eu-tenders-ted-monitor)
