@@ -1,0 +1,10 @@
+<div class="cards">
+{%- for p in site.data.products %}
+  <article class="card">
+    <h3>{{ p.name | escape }}</h3>
+    <p>{{ p.promise | escape }}</p>
+    <p class="price">{{ p.price | escape }}</p>
+    <p class="card-links"><a href="{{ p.tutorial | relative_url }}">Tutorial</a> <a href="{{ p.actor | relative_url }}">Actor details</a></p>
+  </article>
+{%- endfor %}
+</div>

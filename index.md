@@ -4,21 +4,19 @@ description: "Practical tutorials: sitemap diff, RSS to JSON, Hacker News alerts
 permalink: /
 ---
 
-# Monitoring tutorials: get only what is new
+<section class="hero">
+  <h1>Monitoring tutorials: get only what is new</h1>
+  <p class="lead">Five small tools, one pattern: <strong>give it sources, run it on a schedule, get only what changed since the last run</strong>, as clean JSON you can send to Slack, Google Sheets, Make, Zapier or n8n.</p>
+  <p><a class="button" href="{{ '/tutorials/' | relative_url }}">Browse the tutorials</a> <a class="button ghost" href="{{ '/actors/' | relative_url }}">See Actors and prices</a></p>
+</section>
 
-Five small tools, one pattern: **give it sources, run it on a schedule, get only what changed since the last run**, as clean JSON you can send to Slack, Google Sheets, Make, Zapier or n8n.
+{% include ai-notice.html %}
 
-Each tool is an [Apify](https://apify.com) Actor, **paid per result** (pay per event) on your own Apify account. The tutorials below show real inputs, real output fields and the real price, so you can estimate the cost before you run anything.
+Each tool is an [Apify](https://apify.com) Actor, **paid per result** (pay per event) on your own Apify account. Every card shows the real price, so you can estimate the cost before you run anything.
 
-## Tutorials
+## Tutorials and Actors
 
-| You want to… | Tutorial |
-|---|---|
-| List every URL of a site and see which pages were added or removed | [Sitemap URL inventory and diff](/tutorials/sitemap-url-inventory-diff/) |
-| Turn RSS or Atom feeds into JSON, new items only | [RSS to JSON with new-item alerts](/tutorials/rss-to-json-new-items/) |
-| Be notified when your keyword or domain is on Hacker News | [Hacker News alerts in Slack](/tutorials/hacker-news-alerts/) |
-| Convert PDFs to Markdown for an LLM or a RAG pipeline | [PDF to Markdown for LLMs](/tutorials/pdf-to-markdown-for-llm/) |
-| Monitor EU public tenders by CPV code and country | [EU tenders by CPV code](/tutorials/eu-tenders-by-cpv-code/) |
+{% include cards.html %}
 
 ## How these tools behave
 
