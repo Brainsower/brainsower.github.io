@@ -58,7 +58,7 @@ The first diff run has no history, so every URL is reported as `new`: that is yo
 
 ## What it costs
 
-Pay per event, prices checked on 2026-12-06 on the Actor page:
+Pay per event, prices checked on 2026-12-07 on the Actor page:
 
 - **$0.0005 per URL** returned in the dataset (in diff mode, only new and removed URLs).
 - **$0.002 per target** read successfully, including runs with no change.
@@ -74,6 +74,7 @@ Examples: the baseline of a 1,000-URL site costs $0.50 + $0.002 once. After that
 
 ## Related tutorials
 
+- Only want alerts for new pages of competitors, with path filters and a webhook? See [Competitor new pages alert](/tutorials/competitor-new-pages-alert/).
 - Found PDFs in the inventory? Convert them with [PDF to Markdown for LLMs](/tutorials/pdf-to-markdown-for-llm/).
 
 **Actor page:** [Sitemap URL Inventory & Diff on the Apify Store](https://apify.com/brainsower/sitemap-url-inventory-diff)

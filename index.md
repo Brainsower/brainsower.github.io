@@ -1,12 +1,12 @@
 ---
 title: "Website, feed and tender monitoring tutorials (Apify)"
-description: "Practical tutorials: sitemap diff, RSS to JSON, Hacker News alerts, PDF to Markdown for LLMs and EU tenders by CPV code."
+description: "Practical tutorials: competitor new pages alerts, sitemap diff, RSS to JSON, Hacker News alerts, PDF to Markdown for LLMs, EU tenders by CPV code and release notes."
 permalink: /
 ---
 
 <section class="hero">
   <h1>Monitoring tutorials: get only what is new</h1>
-  <p class="lead">Five small tools, one pattern: <strong>give it sources, run it on a schedule, get only what changed since the last run</strong>, as clean JSON you can send to Slack, Google Sheets, Make, Zapier or n8n.</p>
+  <p class="lead">Seven small tools, one pattern: <strong>give it sources, run it on a schedule, get only what changed since the last run</strong>, as clean JSON you can send to Slack, Google Sheets, Make, Zapier or n8n.</p>
   <p><a class="button" href="{{ '/tutorials/' | relative_url }}">Browse the tutorials</a> <a class="button ghost" href="{{ '/actors/' | relative_url }}">See Actors and prices</a></p>
 </section>
 

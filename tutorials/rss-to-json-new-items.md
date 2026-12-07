@@ -68,7 +68,7 @@ Links are absolute and stripped of `utm_*` parameters. Author fields are never e
 
 ## What it costs
 
-Pay per event, prices checked on 2026-12-06 on the Actor page:
+Pay per event, prices checked on 2026-12-07 on the Actor page:
 
 - **$0.001 per new item** written to the dataset.
 - **$0.001 per feed** read successfully, including feeds with no new item. Feeds that cannot be read are not charged.
@@ -83,6 +83,7 @@ Examples: 10 feeds checked daily cost **$0.01 per day** plus $0.001 per new item
 
 ## Related tutorials
 
-- Pair with [Hacker News alerts](/tutorials/hacker-news-alerts/) in the same Slack channel.
+- Following software releases? [Release notes and changelog alerts](/tutorials/release-notes-changelog-alerts/) normalises version numbers.
+- Pair with [Hacker News alerts](/tutorials/hacker-news-alerts/) and [Competitor new pages alert](/tutorials/competitor-new-pages-alert/) in the same Slack channel.
 
 **Actor page:** [RSS & Atom Feed Monitor on the Apify Store](https://apify.com/brainsower/rss-atom-monitor)

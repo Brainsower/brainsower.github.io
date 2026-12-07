@@ -12,7 +12,7 @@ Converts the PDFs you link to clean text and Markdown, one record per page: head
 - **API id:** `brainsower~pdf-to-text-markdown`
 - **Tutorial:** [step-by-step guide](/tutorials/pdf-to-markdown-for-llm/)
 
-## Pricing (pay per event, checked on 2026-12-06)
+## Pricing (pay per event, checked on 2026-12-07)
 
 | Price | Charged | Event |
 |---|---|---|

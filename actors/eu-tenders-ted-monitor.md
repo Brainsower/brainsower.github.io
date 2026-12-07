@@ -12,7 +12,7 @@ Queries the official TED Search API by CPV code, country, value, dates, notice a
 - **API id:** `brainsower~eu-tenders-ted-monitor`
 - **Tutorial:** [step-by-step guide](/tutorials/eu-tenders-by-cpv-code/)
 
-## Pricing (pay per event, checked on 2026-12-06)
+## Pricing (pay per event, checked on 2026-12-07)
 
 | Price | Charged | Event |
 |---|---|---|

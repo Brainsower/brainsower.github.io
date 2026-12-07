@@ -1,6 +1,6 @@
 ---
 title: "BrainSower Actors on Apify: prices and inputs"
-description: "The five BrainSower monitoring Actors on the Apify Store, with their pay-per-event prices, main inputs, tutorials and example API clients in Python and Node.js."
+description: "The seven BrainSower monitoring Actors on the Apify Store, with their pay-per-event prices, main inputs, tutorials and example API clients in Python and Node.js."
 permalink: /actors/
 ---
 

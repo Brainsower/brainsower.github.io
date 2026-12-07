@@ -68,7 +68,7 @@ Other routes: a webhook on *Run succeeded* to **n8n** or **Make** (read the data
 
 ## What it costs
 
-Pay per event, prices checked on 2026-12-06 on the Actor page:
+Pay per event, prices checked on 2026-12-07 on the Actor page:
 
 - **$0.001 per new story** written to the dataset.
 - **$0.0005 per list or search** read completely, including when nothing is new. A source that cannot be read is not charged.
@@ -84,6 +84,6 @@ Example: the input above uses 2 lists + 3 searches (2 keywords, 1 domain) = 5 so
 
 ## Related tutorials
 
-- Prefer feeds? See [RSS to JSON with new-item alerts](/tutorials/rss-to-json-new-items/).
+- [Competitor new pages alert](/tutorials/competitor-new-pages-alert/) and [RSS to JSON](/tutorials/rss-to-json-new-items/): the same "new items only" pattern for sites and feeds.
 
 **Actor page:** [Hacker News Watch on the Apify Store](https://apify.com/brainsower/hacker-news-watch)

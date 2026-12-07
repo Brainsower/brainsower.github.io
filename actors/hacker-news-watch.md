@@ -12,7 +12,7 @@ Watches Hacker News lists and searches (official Firebase and Algolia APIs) and 
 - **API id:** `brainsower~hacker-news-watch`
 - **Tutorial:** [step-by-step guide](/tutorials/hacker-news-alerts/)
 
-## Pricing (pay per event, checked on 2026-12-06)
+## Pricing (pay per event, checked on 2026-12-07)
 
 | Price | Charged | Event |
 |---|---|---|

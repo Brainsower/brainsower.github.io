@@ -1,5 +1,5 @@
 # One entry per Actor. Adding an entry here adds a card on the home, Tutorials and Actors pages.
-# Prices checked on 2026-12-06 (same figures as /about/).
+# Prices checked on 2026-12-07 (same figures as /about/).
 - name: "Sitemap URL Inventory & Diff"
   promise: "Every URL of a site, or only the added and removed ones."
   price: "$0.0005 / URL + $0.002 / target"
@@ -30,3 +30,15 @@
   actor: "/actors/eu-tenders-ted-monitor/"
   tutorial: "/tutorials/eu-tenders-by-cpv-code/"
   tutorial_title: "Monitor EU public tenders by CPV code (TED alerts)"
+- name: "Competitor New Pages Alert"
+  promise: "New or removed pages of chosen sites, from sitemaps, with a webhook."
+  price: "$0.001 / alert + $0.002 / domain"
+  actor: "/actors/competitor-new-pages-alert/"
+  tutorial: "/tutorials/competitor-new-pages-alert/"
+  tutorial_title: "Get an alert when a competitor publishes a new page"
+- name: "Release Notes & Changelog Monitor"
+  promise: "New releases from PyPI, GitLab and changelog feeds."
+  price: "$0.001 / release + $0.0005 / source"
+  actor: "/actors/release-notes-changelog-monitor/"
+  tutorial: "/tutorials/release-notes-changelog-alerts/"
+  tutorial_title: "Get alerts for new PyPI and GitLab releases"

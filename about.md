@@ -16,13 +16,15 @@ This site is published by BrainSower, the maker of these Actors, which are on th
 
 All Actors use Apify's **pay-per-event** pricing: you pay for results (one new page, one new feed item, one PDF page…) and for each source read, at the prices shown on the Actor page. Platform usage is included in these prices and there is no start fee. Costs are charged to **your Apify account**; check your plan and its included credit on [apify.com/pricing](https://apify.com/pricing).
 
-| Actor | What you pay for (prices checked on 2026-12-06) |
+| Actor | What you pay for (prices checked on 2026-12-07) |
 |---|---|
+| Competitor New Pages Alert | $0.001 per alert (new or removed page) · $0.002 per domain checked |
 | Sitemap URL Inventory & Diff | $0.0005 per URL returned · $0.002 per target checked |
 | RSS & Atom Feed Monitor | $0.001 per new item · $0.001 per feed checked |
 | Hacker News Watch | $0.001 per new story · $0.0005 per list or search checked |
 | PDF to Text & Markdown | $0.003 per PDF · $0.0005 per text page · $0.004 per OCR page |
 | EU Tenders (TED) Monitor | $0.002 per notice · $0.002 per search checked (new mode only) |
+| Release Notes & Changelog Monitor | $0.001 per new release · $0.0005 per source checked |
 
 Prices can change: **the Actor page on the Apify Store is the reference**. A source that cannot be read is not charged.
 

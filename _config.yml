@@ -2,14 +2,14 @@
 # Before the first push: set `url` (and `baseurl` if the site lives in a project repo).
 # Proposed: organisation "brainsower", repository "brainsower.github.io" -> url below, baseurl "".
 title: "BrainSower Monitoring — Apify Actor tutorials"
-description: "Step-by-step tutorials for small, pay-per-result monitoring tools on Apify: sitemap diff, RSS to JSON, Hacker News alerts, PDF to Markdown and EU tenders."
+description: "Step-by-step tutorials for small, pay-per-result monitoring tools on Apify: new pages alerts, RSS to JSON, Hacker News alerts, PDF to Markdown, EU tenders and release notes."
 url: "https://brainsower.github.io"
 baseurl: ""
 lang: en
 markdown: kramdown
 kramdown:
   input: GFM
-prices_checked_on: "2026-12-06"
+prices_checked_on: "2026-12-07"
 defaults:
   - scope: { path: "" }
     values: { layout: default }

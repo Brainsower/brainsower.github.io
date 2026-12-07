@@ -60,7 +60,7 @@ Or call it in one step through the API (`run-sync-get-dataset-items`), see the [
 
 ## What it costs
 
-Pay per event, prices checked on 2026-12-06 on the Actor page:
+Pay per event, prices checked on 2026-12-07 on the Actor page:
 
 - **$0.003 per PDF** opened successfully.
 - **$0.0005 per page with text**.
