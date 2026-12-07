@@ -1,0 +1,30 @@
+---
+title: "Competitor New Pages Alert: sitemap-based new page alerts"
+description: "Alerts on new (or removed) pages of the websites you choose, from their public XML sitemaps, with path filters and an optional JSON webhook."
+permalink: /actors/competitor-new-pages-alert/
+---
+
+# Competitor New Pages Alert
+
+Watches the XML sitemaps of competitor websites and reports only the pages that are new (or removed) since the previous run, with path filters and a JSON webhook.
+
+- **Apify Store page:** [apify.com/brainsower/competitor-new-pages-alert](https://apify.com/brainsower/competitor-new-pages-alert)
+- **API id:** `brainsower~competitor-new-pages-alert`
+- **Tutorial:** [step-by-step guide](/tutorials/competitor-new-pages-alert/)
+
+## Pricing (pay per event, checked on 2026-12-07)
+
+| Price | Charged | Event |
+|---|---|---|
+| $0.001 | per alert (new or removed page) | `page-alert` |
+| $0.002 | per domain whose sitemaps were read completely | `domain-checked` |
+
+Platform usage is included, no start fee. Set **Maximum cost per run** in Apify to cap spending. The Actor page is the reference if prices change.
+
+## Main inputs
+
+`domains`, `includePatterns`, `excludePatterns`, `alertOn` (`new`/`removed`/`both`), `webhookUrl`, `firstRunMaxUrlsPerDomain` (default 0 = baseline only)
+
+## Good to know
+
+First run records a baseline and sends no alert by default. Sites without a sitemap cannot be watched.

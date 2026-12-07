@@ -1,0 +1,68 @@
+---
+title: "Get alerts for new PyPI and GitLab releases (changelog monitor)"
+description: "Get notified when a PyPI package, a GitLab project or a changelog feed publishes a new release, with normalized versions and pre-release filters."
+permalink: /tutorials/release-notes-changelog-alerts/
+layout_type: article
+---
+
+# How to get notified of new PyPI and GitLab releases
+
+Dependencies ship new versions all the time, and the changelog you care about is spread across PyPI, GitLab and vendor blogs. This tutorial sets up one watch that returns **only the releases that are new since the last run**, with a normalized version number, so you can filter out pre-releases or keep only major versions.
+
+It uses **[Release Notes & Changelog Monitor](https://apify.com/brainsower/release-notes-monitor)**, an Apify Actor that reads public, machine-readable release feeds.
+
+> **GitHub is not supported.** GitHub's `robots.txt` disallows `.atom` feeds for robots and its acceptable-use policy restricts automated collection, so the Actor refuses GitHub URLs with an explanation.
+
+## What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- PyPI package names, gitlab.com projects (`group/project`) and/or changelog RSS/Atom feed URLs.
+
+## Step 1: list your sources and filters
+
+```json
+{
+  "pypiPackages": ["requests", "fastapi"],
+  "gitlabProjects": ["gitlab-org/gitlab-runner"],
+  "excludePrereleases": true
+}
+```
+
+Other filters: `majorOnly`, `minVersion`, `includeKeywords`/`excludeKeywords`, `maxItemAgeDays`, and `gitlabIncludeTags` to also read GitLab tags. Versions such as `2.0b1`, `.post1` or `INKSCAPE_1_4` are normalized to `x.y.z[-pre]` and flagged with `isPrerelease` and `semverType` (major, minor, patch).
+
+## Step 2: run once, then schedule
+
+The first run of each source outputs the 10 newest releases (`firstRunMaxItemsPerSource`) and remembers the rest without charging them; `skipExistingOnFirstRun` starts from zero. Save the input as a task and add a daily **Schedule** (`0 8 * * *`).
+
+## Example output
+
+One dataset item per new release, with the fields `source`, `sourceName`, `feedUrl`, `version`, `tag`, `title`, `url`, `publishedAt`, `isPrerelease`, `semverType`, `notes` (plain-text excerpt), `categories` and `checkedAt`. Author fields are never read, and handles and e-mail addresses are removed from titles and notes.
+
+## Automation recipe
+
+- **Webhook**: set `webhookUrl` (secret input) to receive a POST only when new releases are found: point it at **n8n**, **Make**, Zapier or your own API.
+- **Slack**: task page → *Integrations → Slack* → event *Run succeeded*.
+- **Google Sheets**: via Make or Zapier, one row per release, to keep a dependency log.
+- **Dependency review**: filter on `semverType: "major"` in your workflow to open a review ticket only for major upgrades.
+
+## What it costs
+
+Pay per event, prices checked on 2026-12-07 (price accepted on the Actor):
+
+- **$0.001 per new release** written to the dataset.
+- **$0.0005 per source** read completely, including when nothing is new. A source that fails is not charged.
+
+Example: 20 packages or projects checked daily cost **$0.01 per day** (about $0.30 per month) plus $0.001 per new release. The first run costs at most 20 × $0.01 = $0.20 in releases. Set **Maximum cost per run** to cap spending.
+
+## Limits to know
+
+- PyPI notes are the package summary (the feed carries no release notes).
+- gitlab.com only (no self-hosted instances); last 100 releases, last 20 tags.
+- For generic feeds, the version is read from the title: a blog mixing posts and releases can yield articles as "releases".
+- PyPI and GitLab are trademarks of their owners; the Actor is not affiliated with them.
+
+## Related tutorials
+
+- For feeds that are not release feeds, use [RSS to JSON with new-item alerts](/tutorials/rss-to-json-new-items/).
+
+**Actor page:** [Release Notes & Changelog Monitor on the Apify Store](https://apify.com/brainsower/release-notes-monitor)
