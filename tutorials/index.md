@@ -1,6 +1,6 @@
 ---
 title: "Tutorials: monitoring with Apify Actors, step by step"
-description: "Seven step-by-step tutorials with real inputs, outputs, automation recipes (Slack, Google Sheets, Make, n8n) and the real pay-per-result cost."
+description: "Nine step-by-step tutorials with real inputs, outputs, automation recipes (Slack, Google Sheets, Make, n8n) and the real pay-per-result cost."
 permalink: /tutorials/
 ---
 

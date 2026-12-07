@@ -14,7 +14,7 @@ This site is published by BrainSower, the maker of these Actors, which are on th
 
 ## How pricing works
 
-All Actors use Apify's **pay-per-event** pricing: you pay for results (one new page, one new feed item, one PDF page…) and for each source read, at the prices shown on the Actor page. Platform usage is included in these prices and there is no start fee. Costs are charged to **your Apify account**; check your plan and its included credit on [apify.com/pricing](https://apify.com/pricing).
+All Actors use Apify's **pay-per-event** pricing: you pay for results (one new page, one new feed item, one PDF page, one page checked, one link verified…) and, for most Actors, for each source read, at the prices shown on the Actor page. Platform usage is included in these prices and there is no start fee. Costs are charged to **your Apify account**; check your plan and its included credit on [apify.com/pricing](https://apify.com/pricing).
 
 | Actor | What you pay for (prices checked on 2026-12-07) |
 |---|---|
@@ -25,6 +25,8 @@ All Actors use Apify's **pay-per-event** pricing: you pay for results (one new p
 | PDF to Text & Markdown | $0.003 per PDF · $0.0005 per text page · $0.004 per OCR page |
 | EU Tenders (TED) Monitor | $0.002 per notice · $0.002 per search checked (new mode only) |
 | Release Notes & Changelog Monitor | $0.001 per new release · $0.0005 per source checked |
+| Schema.org Structured Data Validator | $0.003 per page checked (pages in error are free) |
+| Broken Link & Redirect Checker | $0.001 per page scanned · $0.0005 per unique link checked (skipped URLs are free) |
 
 Prices can change: **the Actor page on the Apify Store is the reference**. A source that cannot be read is not charged.
 
@@ -36,7 +38,7 @@ Prices can change: **the Actor page on the Apify Store is the reference**. A sou
 
 ## What these tools do not do
 
-- They do not crawl or render web pages, log in, use proxies or bypass anti-bot protections.
+- They do not render JavaScript, log in, use proxies or bypass anti-bot protections.
 - They do not collect personal data (no author names, usernames, contact persons or e-mails).
 - They do not detect edits inside a page's text: they detect **new items** (pages in a sitemap, items in a feed, stories, notices, releases).
 
