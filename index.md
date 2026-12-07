@@ -16,6 +16,11 @@ Each tool is an [Apify](https://apify.com) Actor, **paid per result** (pay per e
 
 {% include cards.html %}
 
+## Practical guides
+
+- [How to find broken links on a whole website and export them to CSV](/guides/find-broken-links-export-csv/): four methods, free and automated.
+- [How to find out when a competitor adds new pages to its website](/guides/monitor-competitor-sitemap-new-pages/): three methods, from a sitemap diff to a daily Slack alert.
+
 ## How these tools behave
 
 - **New items only.** The monitoring tools remember what they already returned (in a named key-value store in your account) and output only what is new.

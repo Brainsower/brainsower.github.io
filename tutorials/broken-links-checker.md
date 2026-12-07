@@ -89,6 +89,7 @@ Example: a site of 100 pages with 2,000 unique links costs about $0.10 + $1.00 =
 
 ## Related tutorials
 
+- Comparing methods first? Read [how to find broken links on a whole website and export them to CSV](/guides/find-broken-links-export-csv/).
 - Want the full list of URLs of a site first? See [Export all URLs from a sitemap](/tutorials/sitemap-url-inventory-diff/).
 - Auditing markup too? See [Validate Schema.org structured data](/tutorials/schema-org-structured-data-validator/).
 - Want to know when a competitor publishes a page? See [Competitor new pages alert](/tutorials/competitor-new-pages-alert/).

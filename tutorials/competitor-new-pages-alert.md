@@ -87,6 +87,7 @@ Example: 5 domains checked every day with no new page = 5 × $0.002 = **$0.01 pe
 
 ## Related tutorials
 
+- Comparing methods first? Read [how to find out when a competitor adds new pages](/guides/monitor-competitor-sitemap-new-pages/).
 - Need the full list of a site's URLs, not only alerts? See [Sitemap URL inventory and diff](/tutorials/sitemap-url-inventory-diff/).
 - Watch the competitor's blog feed too: [RSS to JSON with new-item alerts](/tutorials/rss-to-json-new-items/).
 - Know when their domain is posted on Hacker News: [Hacker News alerts](/tutorials/hacker-news-alerts/).
