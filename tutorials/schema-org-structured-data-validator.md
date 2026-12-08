@@ -89,6 +89,7 @@ Examples: 100 pages cost $0.30; a run of 500 pages, the default maximum, costs a
 
 ## Related tutorials
 
+- Comparing methods first? Read [how to validate Schema.org JSON-LD on every page of a website](/guides/validate-schema-org-json-ld-whole-site/).
 - Need the list of pages to audit first? See [Export all URLs from a sitemap](/tutorials/sitemap-url-inventory-diff/).
 - Want to know when new pages appear on a site? See [Competitor new pages alert](/tutorials/competitor-new-pages-alert/).
 - Checking links rather than markup? See [Find broken links and redirect chains](/tutorials/broken-links-checker/).

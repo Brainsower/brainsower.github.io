@@ -83,6 +83,7 @@ Examples: 10 feeds checked daily cost **$0.01 per day** plus $0.001 per new item
 
 ## Related tutorials
 
+- Comparing methods first? Read [how to get new RSS items as JSON in Slack or Google Sheets without duplicates](/guides/rss-feed-new-articles-slack-google-sheets/).
 - Following software releases? [Release notes and changelog alerts](/tutorials/release-notes-changelog-alerts/) normalises version numbers.
 - Pair with [Hacker News alerts](/tutorials/hacker-news-alerts/) and [Competitor new pages alert](/tutorials/competitor-new-pages-alert/) in the same Slack channel.
 

@@ -20,6 +20,8 @@ Each tool is an [Apify](https://apify.com) Actor, **paid per result** (pay per e
 
 - [How to find broken links on a whole website and export them to CSV](/guides/find-broken-links-export-csv/): four methods, free and automated.
 - [How to find out when a competitor adds new pages to its website](/guides/monitor-competitor-sitemap-new-pages/): three methods, from a sitemap diff to a daily Slack alert.
+- [How to get new RSS or Atom items as JSON, in Slack or Google Sheets, without duplicates](/guides/rss-feed-new-articles-slack-google-sheets/): four methods, free and automated.
+- [How to validate Schema.org JSON-LD on every page of a website](/guides/validate-schema-org-json-ld-whole-site/): four methods, from Search Console to a sitemap-based audit.
 
 ## How these tools behave
 
