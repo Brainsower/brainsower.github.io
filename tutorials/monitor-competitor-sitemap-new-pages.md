@@ -111,3 +111,5 @@ Pay per result on your Apify account (prices checked on 2026-12-07): **$0.002 pe
 - Follow their blog feed too: [RSS to JSON with new-item alerts](/tutorials/rss-to-json-new-items/).
 
 **Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert)
+
+> **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.

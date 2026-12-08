@@ -88,3 +88,5 @@ Examples: 10 feeds checked daily cost **$0.01 per day** plus $0.001 per new item
 - Pair with [Hacker News alerts](/tutorials/hacker-news-alerts/) and [Competitor new pages alert](/tutorials/competitor-new-pages-alert/) in the same Slack channel.
 
 **Actor page:** [RSS & Atom Feed Monitor on the Apify Store](https://apify.com/brainsower/rss-atom-monitor)
+
+> **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.

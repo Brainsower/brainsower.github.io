@@ -95,3 +95,5 @@ Examples: 100 pages cost $0.30; a run of 500 pages, the default maximum, costs a
 - Checking links rather than markup? See [Find broken links and redirect chains](/tutorials/broken-links-checker/).
 
 **Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator)
+
+> **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.

@@ -107,3 +107,5 @@ A 100-page sample costs $0.30, and the default maximum of 500 pages costs at mos
 - Checking links too? [Find broken links on a whole website](/guides/find-broken-links-export-csv/).
 
 **Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator)
+
+> **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.

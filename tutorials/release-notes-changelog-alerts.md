@@ -66,3 +66,5 @@ Example: 20 packages or projects checked daily cost **$0.01 per day** (about $0.
 - For feeds that are not release feeds, use [RSS to JSON with new-item alerts](/tutorials/rss-to-json-new-items/).
 
 **Actor page:** [Release Notes & Changelog Monitor on the Apify Store](https://apify.com/brainsower/release-notes-monitor)
+
+> **Try it on Apify:** [Release Notes & Changelog Monitor](https://apify.com/brainsower/release-notes-monitor) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.

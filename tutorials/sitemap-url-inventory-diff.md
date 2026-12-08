@@ -78,3 +78,5 @@ Examples: the baseline of a 1,000-URL site costs $0.50 + $0.002 once. After that
 - Found PDFs in the inventory? Convert them with [PDF to Markdown for LLMs](/tutorials/pdf-to-markdown-for-llm/).
 
 **Actor page:** [Sitemap URL Inventory & Diff on the Apify Store](https://apify.com/brainsower/sitemap-url-inventory-diff)
+
+> **Try it on Apify:** [Sitemap URL Inventory & Diff](https://apify.com/brainsower/sitemap-url-inventory-diff) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.

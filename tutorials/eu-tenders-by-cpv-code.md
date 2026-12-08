@@ -91,3 +91,5 @@ Example: one monitor run on working days (about 22 runs a month) costs about **$
 - Data source: TED — Publications Office of the European Union. The Actor is not affiliated with the European Union. TED states that notices can be freely reused, with the source mentioned.
 
 **Actor page:** [EU Tenders (TED) Monitor on the Apify Store](https://apify.com/brainsower/eu-tenders-ted-monitor)
+
+> **Try it on Apify:** [EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.

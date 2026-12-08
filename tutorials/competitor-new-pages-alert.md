@@ -93,3 +93,5 @@ Example: 5 domains checked every day with no new page = 5 × $0.002 = **$0.01 pe
 - Know when their domain is posted on Hacker News: [Hacker News alerts](/tutorials/hacker-news-alerts/).
 
 **Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert)
+
+> **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.

@@ -104,3 +104,5 @@ Replace `YOUR_KEY` with the key shown in your own RapidAPI account. The BASIC pl
 - [Competitor new pages alert](/tutorials/competitor-new-pages-alert/) and [RSS to JSON](/tutorials/rss-to-json-new-items/): the same "new items only" pattern for sites and feeds.
 
 **Actor page:** [Hacker News Watch on the Apify Store](https://apify.com/brainsower/hacker-news-watch)
+
+> **Try it on Apify:** [Hacker News Watch](https://apify.com/brainsower/hacker-news-watch) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
