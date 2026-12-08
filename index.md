@@ -23,6 +23,8 @@ Each tool is an [Apify](https://apify.com) Actor, **paid per result** (pay per e
 - [How to get new RSS or Atom items as JSON, in Slack or Google Sheets, without duplicates](/guides/rss-feed-new-articles-slack-google-sheets/): four methods, free and automated.
 - [How to validate Schema.org JSON-LD on every page of a website](/guides/validate-schema-org-json-ld-whole-site/): four methods, from Search Console to a sitemap-based audit.
 
+Hacker News alerts are also available as a plain REST API: [Hacker News New Stories Alerts API on RapidAPI](https://rapidapi.com/MrVrops/api/hacker-news-new-stories-alerts-api) (free plan available).
+
 ## How these tools behave
 
 - **New items only.** The monitoring tools remember what they already returned (in a named key-value store in your account) and output only what is new.

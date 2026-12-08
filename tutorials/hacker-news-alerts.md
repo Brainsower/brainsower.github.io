@@ -82,6 +82,23 @@ Example: the input above uses 2 lists + 3 searches (2 keywords, 1 domain) = 5 so
 - Search returns at most 1,000 stories per keyword.
 - Hacker News is a trademark of Y Combinator; this Actor is not affiliated with it.
 
+## Prefer a plain REST API?
+
+If you would rather call an HTTP endpoint than run an Apify Actor, the same "new stories only" idea is also available as a REST API on RapidAPI: [Hacker News New Stories Alerts API](https://rapidapi.com/MrVrops/api/hacker-news-new-stories-alerts-api). No Apify account needed.
+
+Call `GET /v1/hn/new` with `keywords` (up to 5, comma-separated) and/or `lists` (`top`, `new`, `best`, `ask`, `show`, `job`), plus optional `minPoints` and `limit`. The response contains `items`, a `cursor` and `hasMore`. Send the `cursor` back unchanged on the next call to get only what is new since then:
+
+```bash
+curl --request GET \
+  --url 'https://hacker-news-new-stories-alerts-api.p.rapidapi.com/v1/hn/new?keywords=rust,postgres&minPoints=50' \
+  --header 'X-RapidAPI-Key: YOUR_KEY' \
+  --header 'X-RapidAPI-Host: hacker-news-new-stories-alerts-api.p.rapidapi.com'
+
+# next call: add &cursor=<value returned by the previous call>
+```
+
+Replace `YOUR_KEY` with the key shown in your own RapidAPI account. The BASIC plan is free (300 requests per month); the PRO plan is $9 per month (10,000 requests per month). See the [API page](https://rapidapi.com/MrVrops/api/hacker-news-new-stories-alerts-api) for current plans.
+
 ## Related tutorials
 
 - [Competitor new pages alert](/tutorials/competitor-new-pages-alert/) and [RSS to JSON](/tutorials/rss-to-json-new-items/): the same "new items only" pattern for sites and feeds.
