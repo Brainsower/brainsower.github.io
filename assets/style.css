@@ -44,3 +44,16 @@ img { max-width:100%; height:auto; }
 .site-footer .site-line { color:var(--fg); }
 @media (max-width:560px) { body { font-size:16px; } h1 { font-size:1.6rem; } .hero { padding:1.1rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+/* Services page: flat style from the validated visuals (no gradient, no pills) */
+.svc { --svc:#2f5d50; }
+@media (prefers-color-scheme: dark) { .svc { --svc:#8cc2b0; } }
+.svc .kicker { margin:1.6rem 0 0; font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--svc); }
+.svc h1 { margin:.4rem 0 .6rem; }
+.svc .button { background:var(--svc); border-radius:6px; }
+.svc .facts { list-style:none; padding:0; margin:1rem 0; }
+.svc .facts li { border-top:1px solid var(--line); padding:.6rem 0; }
+.svc .facts li:last-child { border-bottom:1px solid var(--line); }
+.svc .plans { display:table; }
+.svc .plans th[scope="row"] { font-weight:600; white-space:nowrap; }
+.svc .plans tbody tr:first-child td { font-weight:600; font-variant-numeric:tabular-nums; }
+@media (max-width:560px) { .svc .plans { display:block; } }

@@ -3,6 +3,8 @@ title: "Merge and deduplicate Apify datasets: filter, rename fields, export CSV"
 description: "Combine several Apify datasets into one, remove duplicates on one or more fields (keep the first or last), filter rows without code, rename fields and export to CSV or JSON."
 permalink: /tutorials/merge-dedup-datasets/
 layout_type: article
+published: false
+sitemap: false
 ---
 
 # How to merge and deduplicate Apify datasets

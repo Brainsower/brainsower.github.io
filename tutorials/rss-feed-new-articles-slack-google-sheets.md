@@ -112,3 +112,5 @@ Ten feeds checked daily cost $0.01 per day, plus $0.001 per new item. With about
 **Actor page:** [RSS & Atom Feed Monitor on the Apify Store](https://apify.com/brainsower/rss-atom-monitor)
 
 > **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+Need it set up for you? See [services](/services/).

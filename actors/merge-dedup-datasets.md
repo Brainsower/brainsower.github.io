@@ -2,6 +2,8 @@
 title: "Merge, Deduplicate & Transform Datasets: combine Apify datasets"
 description: "Merges several Apify datasets, removes duplicates on one or more fields, filters rows, keeps or renames fields. Works with limited permissions through the dataset picker."
 permalink: /actors/merge-dedup-datasets/
+published: false
+sitemap: false
 ---
 
 # Merge, Deduplicate & Transform Datasets
