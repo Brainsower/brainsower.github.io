@@ -131,3 +131,13 @@
   actor: "/actors/image-compressor-converter/"
   tutorial: "/tutorials/image-compressor-converter/"
   tutorial_title: "Convert and compress images in bulk (WebP, AVIF, JPEG, PNG)"
+- name: "Bulk Lighthouse Audit & Performance Regression Alerts"
+  promise: "Run Lighthouse on a list of URLs with no Google API key or quota, and get told when a page's score drops."
+  price: "$0.004 / audited page (first 30 s included)"
+  slug: "lighthouse-bulk-audit"
+  apify_id: "lighthouse-bulk-audit"
+  price_value: 0.004
+  public: false
+  actor: "/actors/lighthouse-bulk-audit/"
+  tutorial: "/tutorials/lighthouse-bulk-audit/"
+  tutorial_title: "Run Lighthouse on many URLs and get alerted when a score drops"
