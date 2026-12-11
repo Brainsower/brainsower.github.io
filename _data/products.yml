@@ -54,6 +54,12 @@
   actor: "/actors/broken-links-checker/"
   tutorial: "/tutorials/broken-links-checker/"
   tutorial_title: "Find broken links and redirect chains on your website"
+- name: "Website Screenshot & PDF"
+  promise: "Screenshots and PDFs of many pages: full page, element, mobile. Failed pages are free."
+  price: "$0.003-0.004 / capture"
+  actor: "/actors/website-screenshot-pdf/"
+  tutorial: "/tutorials/website-screenshot-pdf/"
+  tutorial_title: "Take screenshots and PDFs of many web pages in one run"
 # Hidden until the Actor is published on the Apify Store (BRA-152). Uncomment to restore.
 # - name: "Merge, Deduplicate & Transform Datasets"
 #   promise: "Merge Apify datasets, remove duplicates, filter, rename fields, export CSV or JSON."
