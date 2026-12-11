@@ -3,6 +3,7 @@ title: "Convert PDF to Markdown for LLMs and RAG (with OCR)"
 description: "Turn your PDFs into clean Markdown page by page: headings, lists and ruled tables kept, multi-column reading order, local OCR for scans. About $0.05 for 100 pages."
 permalink: /tutorials/pdf-to-markdown-for-llm/
 layout_type: article
+product: "pdf-to-text-markdown"
 ---
 
 # How to convert PDF to Markdown for an LLM or a RAG pipeline
@@ -57,6 +58,26 @@ Or call it in one step through the API (`run-sync-get-dataset-items`), see the [
 - **Folder of new PDFs**: when a new PDF link appears (a form, a feed, a sitemap), trigger the Actor from **Make**, **Zapier** or **n8n** with the link, then write the Markdown to your vector store, Notion or a **Google Sheet**.
 - **Documents published on a site**: list a site's PDFs with [Sitemap URL Inventory & Diff](/tutorials/sitemap-url-inventory-diff/) or a feed with [RSS to JSON](/tutorials/rss-to-json-new-items/), then pass the new links here.
 - **Webhook**: add a webhook on *Run succeeded* to notify your pipeline that the dataset is ready.
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~pdf-to-text-markdown/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"pdfUrls": ["https://www.irs.gov/pub/irs-pdf/p1.pdf"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"fileName": "p1.pdf", "page": 1, "pageCount": 2, "charCount": 3905, "scanned": false}
+{"fileName": "p1.pdf", "page": 2, "pageCount": 2, "charCount": 7469, "scanned": false}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

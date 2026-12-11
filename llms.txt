@@ -1,0 +1,24 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# BrainSower Monitoring
+
+> Independent documentation for small pay-per-use Apify Actors that return structured JSON: sitemaps, feeds, tenders, release notes, PDF text, structured-data checks, broken links, screenshots and dataset tools. Each tutorial has a "Call it from code" section with a synchronous API call (`run-sync-get-dataset-items`), a minimal input and a sample output. Prices are per result, shown on each Actor page. Apify links are affiliate links.
+
+## Actors
+{% for p in site.data.products %}{% if p.public == false %}{% continue %}{% endif %}
+- [{{ p.name }}](https://apify.com/brainsower/{{ p.apify_id }}?fpr=2vk49s): {{ p.promise }} Price: {{ p.price }}. Tutorial: {{ p.tutorial | absolute_url }}
+{%- endfor %}
+
+## Tutorials
+{% for pg in site.pages %}{% if pg.product == nil %}{% continue %}{% endif %}{% assign prod = site.data.products | where: "slug", pg.product | first %}{% if prod.public == false %}{% continue %}{% endif %}
+- [{{ pg.title }}]({{ pg.url | absolute_url }}): {{ pg.description }}
+{%- endfor %}
+
+## Optional
+
+- [Full text of all tutorials in Markdown]({{ '/llms-full.txt' | absolute_url }})
+- [Actors, prices and inputs]({{ '/actors/' | absolute_url }})
+- [About and pricing]({{ '/about/' | absolute_url }})
+- [Sitemap]({{ '/sitemap.xml' | absolute_url }})

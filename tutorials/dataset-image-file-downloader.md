@@ -3,6 +3,7 @@ title: "Download all images and files from an Apify dataset (ZIP or separate fil
 description: "Save the images, PDFs and other files linked in an Apify dataset: pick the dataset, choose the URL fields or auto-detection, get separate files or ZIP, read the report, resume a run."
 permalink: /tutorials/dataset-image-file-downloader/
 layout_type: article
+product: "dataset-image-file-downloader"
 ---
 
 # How to download all the images and files of an Apify dataset
@@ -112,6 +113,25 @@ A run can stop before the end: you aborted it, it timed out, or a website refuse
 This is also the way to finish after `host-refusing-requests`: after 5 refusals in a row (403 or 429) from one website, the Actor stops asking that host and skips its other URLs instead of hammering it. Wait, then resume.
 
 If the platform moves a run to another server during the run, the Actor continues on its own and does not charge the saved files twice.
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~dataset-image-file-downloader/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urls": ["https://www.w3.org/Icons/w3c_home.png"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.w3.org/Icons/w3c_home.png", "status": "saved", "httpStatus": 200, "contentType": "image/png", "sizeBytes": 1848}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

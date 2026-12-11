@@ -3,6 +3,7 @@ title: "Get an alert when a competitor publishes a new page"
 description: "Watch competitors' XML sitemaps and get a Slack or webhook alert for each new blog post, landing or pricing page. Path filters, about $0.01 a day for 5 sites."
 permalink: /tutorials/competitor-new-pages-alert/
 layout_type: article
+product: "competitor-new-pages-alert"
 ---
 
 # How to get an alert when a competitor publishes a new page
@@ -68,6 +69,27 @@ Add a `webhookUrl` to the input. When at least one page is new, the Actor sends 
 - **n8n**: a *Webhook* node receives the POST; branch to Slack, Sheets or your database.
 
 You can also skip the built-in webhook and use Apify's own integrations on the task (*Integrations* tab: Slack, webhooks on *Run succeeded*, Make, Zapier, n8n).
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~competitor-new-pages-alert/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"domains": ["nodejs.org"], "firstRunMaxUrlsPerDomain": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download/alpha", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download/current", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

@@ -16,6 +16,29 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   <meta name="color-scheme" content="light dark">
+{%- if page.product %}
+  {%- assign prod = site.data.products | where: "slug", page.product | first %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": {{ prod.name | jsonify }},
+    "description": {{ prod.promise | jsonify }},
+    "url": "https://apify.com/brainsower/{{ prod.apify_id }}",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web (Apify platform)",
+    "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+    "publisher": { "@type": "Organization", "name": "BrainSower", "url": "https://brainsower.github.io/" },
+    "offers": {
+      "@type": "Offer",
+      "price": "{{ prod.price_value }}",
+      "priceCurrency": "USD",
+      "description": {{ prod.price | prepend: "Pay per use on the Apify platform: " | jsonify }},
+      "url": "https://apify.com/brainsower/{{ prod.apify_id }}"
+    }
+  }
+  </script>
+{%- endif %}
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>

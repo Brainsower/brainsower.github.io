@@ -3,6 +3,7 @@ title: "Validate Schema.org structured data (JSON-LD) on all your pages"
 description: "Audit the JSON-LD, Microdata and RDFa of your site in bulk from a sitemap: missing required properties, JSON syntax errors by line and column, and a summary per domain."
 permalink: /tutorials/schema-org-structured-data-validator/
 layout_type: article
+product: "schema-org-structured-data-validator"
 ---
 
 # How to validate Schema.org structured data on all your pages
@@ -68,6 +69,25 @@ One dataset row per page:
 - **Slack or e-mail**: on the task page open *Integrations*, pick the event *Run succeeded*. To alert only on problems, read the `OUTPUT` record in a webhook workflow and notify when `errorCount` is above zero.
 - **Make, Zapier, n8n**: trigger on *Actor run finished*, fetch the dataset items, filter on `validation` equal to `errors`.
 - **Code**: call the Actor through the Apify API, see the [example clients](/actors/#example-code).
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~schema-org-structured-data-validator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urls": ["https://www.python.org/"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.python.org/", "status": "ok", "validation": "valid", "types": ["WebSite"], "errorCount": 0, "warningCount": 0}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

@@ -1,0 +1,1633 @@
+# BrainSower Monitoring: full tutorials
+
+> Full text of the tutorials for the BrainSower Actors on the Apify Store. Index: https://brainsower.github.io/llms.txt
+
+---
+
+# Find broken links and redirect chains on your website
+
+Source: https://brainsower.github.io/tutorials/broken-links-checker/
+
+## How to find broken links and redirect chains on your website
+
+Links break slowly: a page is renamed, a partner site closes, an old redirect points to another redirect. Visitors hit 404s and every extra redirect hop adds a delay. Checking by hand does not scale beyond a few pages.
+
+This tutorial uses **[Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)**, an Apify Actor that reads the pages of **your** site, collects every link and checks each target once, then returns the problems with the pages that contain them.
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- A site you own or manage: a home page, a list of pages or a sitemap.
+
+### Step 1: run a first audit
+
+Quick audit of a small site:
+
+```json
+{ "startUrls": [{ "url": "https://www.example.com/" }], "maxPages": 200 }
+```
+
+The Actor reads your pages (the given URLs, sitemap pages, then internal links, breadth first) up to `maxPages`. Only your own host (with or without `www`) is read. Every other link target is verified **once**, however many pages link to it.
+
+For a site with a sitemap, with outbound links included and only broken ones returned:
+
+```json
+{ "sitemaps": ["example.com"], "followInternalLinks": false, "checkExternalLinks": true, "include": "broken" }
+```
+
+`checkExternalLinks` is off by default. When on, each outbound link gets one light request (`HEAD`, or a `GET` whose body is not downloaded) and those sites are never crawled.
+
+### Step 2: read the result
+
+One dataset row per checked URL (with `include: problems`, the default, only the problems):
+
+| Field | Meaning |
+|---|---|
+| `url`, `finalUrl` | the link, and where it ends up after redirects |
+| `status` | `broken`, `redirect`, `blocked`, `ok` or `skipped` |
+| `httpStatus`, `errorCode` | for example `404` / `http-404`, `dns`, `timeout`, `tls`, `redirect-loop` |
+| `redirectChain`, `redirectCount`, `redirectLoop` | each hop with its status code |
+| `foundOn`, `foundOnCount` | the pages of your site that contain the link |
+
+How to read `status`:
+
+- **broken**: 4xx or 5xx, host not found, connection refused, timeout, TLS error, redirect loop, more than 10 redirects.
+- **redirect**: it works, but only after one or more hops. Update the link to the final URL.
+- **blocked**: the server answered 401, 403 or 429, so it refuses automated checks. The Actor does **not** claim the link is broken: open it in a browser.
+- **skipped**: not requested because robots.txt disallows it or a limit was reached.
+
+The `OUTPUT` record holds a summary per domain: links checked, counts per status and error code, redirect loops, chains longer than one hop, and whether the run was complete.
+
+### Step 3: monitor, and get only new problems
+
+```json
+{ "startUrls": [{ "url": "https://www.example.com/" }], "onlyNew": true, "include": "broken" }
+```
+
+With `onlyNew`, the first run returns every current problem, which is your baseline. Later runs return only problems absent from the previous state. A problem not seen again is remembered for 30 days, so a page that is briefly down is not reported as new twice. Save the input as a task and add a **Schedule** (for example `0 6 * * *`).
+
+### Automation recipe
+
+- **Slack or e-mail**: on the task page open *Integrations*, pick *Run succeeded*. With `onlyNew`, a run that returns rows means new broken links.
+- **Webhook / n8n / Make / Zapier**: trigger on *Actor run finished*, fetch the dataset items and notify only when there is at least one.
+- **Google Sheets**: through Make or Zapier, one row per problem with its `foundOn` pages.
+- **Code**: call the Actor through the Apify API, see the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~broken-links-checker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urlsToCheck": ["https://www.sitemaps.org/this-page-does-not-exist"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.sitemaps.org/this-page-does-not-exist", "status": "broken", "httpStatus": 404, "errorCode": "http-404", "linkType": "listed"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event, prices checked on 2026-12-07 on the Actor page:
+
+- **$0.001 per page** of your site read and scanned (`page-scanned`).
+- **$0.0005 per unique link target** verified (`link-checked`): ok, redirected, broken or blocked. Skipped URLs are not billed.
+
+Example: a site of 100 pages with 2,000 unique links costs about $0.10 + $1.00 = **$1.10** for a full check. Note that you pay for each link verified, **even on a healthy site**, because the work is the verification, not the number of rows returned. Set **Maximum cost per run**, and use `maxPages` and `maxLinksToCheck` to bound the run.
+
+### Limits to know
+
+- Politeness sets the speed: one request per second to your site, one every two seconds per external host. 2,000 internal links take about 35 minutes. `maxRunSecs` (default 1,800) stops the run cleanly; what was not checked stays `skipped` and the run is marked incomplete.
+- Links produced by JavaScript are not seen: it reads the HTML only.
+- Sites that block automated requests show up as `blocked`, never bypassed. No proxy, no browser disguise.
+- `mailto:` and `tel:` links are ignored, and no link text is kept.
+- Use it on websites you own or manage.
+
+### Related tutorials
+
+- Comparing methods first? Read [how to find broken links on a whole website and export them to CSV](https://brainsower.github.io/guides/find-broken-links-export-csv/).
+- Want the full list of URLs of a site first? See [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
+- Auditing markup too? See [Validate Schema.org structured data](https://brainsower.github.io/tutorials/schema-org-structured-data-validator/).
+- Want to know when a competitor publishes a page? See [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
+
+**Actor page:** [Broken Link & Redirect Checker on the Apify Store](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)
+
+> **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+Prefer a ready-made report? [Order a broken link audit](https://brainsower.github.io/services/#broken-link-audit).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+**Need it done for you?** We can run the check and send you the report: [see the Fiverr offer](https://www.fiverr.com/s/yedya4A).
+
+---
+
+# Get an alert when a competitor publishes a new page
+
+Source: https://brainsower.github.io/tutorials/competitor-new-pages-alert/
+
+## How to get an alert when a competitor publishes a new page
+
+New landing pages, pricing pages, integrations and blog posts are often the first public sign of a competitor's next move. Most websites list every public page in an **XML sitemap** for search engines. If you compare that list every day, you see each new page the day it appears in the sitemap, without crawling the site.
+
+This tutorial uses **[Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)**, an Apify Actor that reads public sitemaps, remembers the previous list and reports only the pages that are new (or removed).
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- The domains you want to watch, for example `competitor-a.com`.
+- Optional: a Slack, Make, Zapier or n8n webhook URL.
+
+### Step 1: configure the watch list
+
+Open the Actor, then fill in the input. Use path filters to keep only the pages you care about:
+
+```json
+{
+  "domains": ["competitor-a.com", "competitor-b.io"],
+  "includePatterns": ["/blog/", "/pricing", "/integrations/"],
+  "excludePatterns": ["/tag/", "/author/"],
+  "alertOn": "new"
+}
+```
+
+Pattern syntax: `/blog/` is a path prefix, `/docs/*/api*` a wildcard on the path, `*pricing*` a wildcard on the full URL, and `pricing` plain text in the URL. Filters apply to the output only: the stored history always covers the whole site, so changing a filter later does not produce a flood of old pages.
+
+### Step 2: run it once to create the baseline
+
+The first run reads every sitemap of each domain and records the current pages. **It sends no alert by default** (`firstRunMaxUrlsPerDomain` = 0), so you pay only the domain checks. If you want a preview, set `firstRunMaxUrlsPerDomain` to `20`: you get the 20 most recent pages per domain (by sitemap `lastmod`).
+
+Check the `OUTPUT` record of the run: each domain should have the status `baseline`. A site without a sitemap gets the status `error`; this method cannot watch it.
+
+### Step 3: schedule it every day
+
+In Apify Console, save your input as a **task**, then create a **Schedule** with a cron expression such as `0 7 * * *` (every day at 07:00, time zone of your choice). Keep the same `stateStoreName` for the same watch list; use another name for an unrelated list.
+
+### Example output
+
+One dataset item per new page:
+
+```json
+{
+  "domain": "competitor-a.com",
+  "url": "https://competitor-a.com/blog/launching-our-new-api",
+  "status": "new",
+  "lastmod": "2026-12-05T09:12:00Z",
+  "sitemap": "https://competitor-a.com/sitemap-posts.xml",
+  "detectedAt": "2026-12-06T07:00:03.512Z",
+  "firstRun": false
+}
+```
+
+### Automation recipe: Slack, Google Sheets, Make, n8n
+
+Add a `webhookUrl` to the input. When at least one page is new, the Actor sends **one POST** with a JSON summary, including a ready-to-post `text` line such as `Competitor New Pages Alert: 3 new on competitor-a.com; 1 new on competitor-b.io.`, the totals and up to 10 example URLs per domain. The webhook URL is a secret input and is never written to logs.
+
+- **Make**: create a scenario with a *Custom webhook* trigger, paste its URL into `webhookUrl`, run the Actor once with `webhookOnlyOnChanges: false` so Make learns the structure, then add a Slack, e-mail or **Google Sheets** module using `text` or `domains[]`.
+- **Zapier**: *Webhooks by Zapier → Catch Hook*, then *Slack → Send Channel Message* with the `text` field, or *Google Sheets → Create spreadsheet row*.
+- **Slack only**: a Slack *Workflow Builder* webhook trigger can read the `text` variable and post it in a channel.
+- **n8n**: a *Webhook* node receives the POST; branch to Slack, Sheets or your database.
+
+You can also skip the built-in webhook and use Apify's own integrations on the task (*Integrations* tab: Slack, webhooks on *Run succeeded*, Make, Zapier, n8n).
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~competitor-new-pages-alert/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"domains": ["nodejs.org"], "firstRunMaxUrlsPerDomain": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download/alpha", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download/current", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event, prices checked on 2026-12-07 on the Actor page:
+
+- **$0.002 per domain checked** (sitemaps read completely, even when nothing changed). A domain that cannot be read or is truncated is not charged.
+- **$0.001 per alert** (one new or removed page in the dataset).
+
+Example: 5 domains checked every day with no new page = 5 × $0.002 = **$0.01 per day** (about $0.30 per month). Each new page adds $0.001. Set **Maximum cost per run** in the run options to cap spending.
+
+### Limits to know
+
+- Only sites that publish an XML sitemap can be watched; a page is detected when the site adds it to its sitemap, which can lag.
+- If a competitor migrates its URLs, all new URLs are reported once. A cost cap and path filters limit the surprise.
+- A site larger than `maxUrlsPerDomain` (100,000 by default) is reported as `truncated` and gets no alert until you raise the limit.
+- It detects new pages, not edits to existing pages.
+
+### Related tutorials
+
+- Comparing methods first? Read [how to find out when a competitor adds new pages](https://brainsower.github.io/guides/monitor-competitor-sitemap-new-pages/).
+- Need the full list of a site's URLs, not only alerts? See [Sitemap URL inventory and diff](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
+- Watch the competitor's blog feed too: [RSS to JSON with new-item alerts](https://brainsower.github.io/tutorials/rss-to-json-new-items/).
+- Know when their domain is posted on Hacker News: [Hacker News alerts](https://brainsower.github.io/tutorials/hacker-news-alerts/).
+
+**Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)
+
+> **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+---
+
+# Monitor EU public tenders by CPV code (TED alerts)
+
+Source: https://brainsower.github.io/tutorials/eu-tenders-by-cpv-code/
+
+## How to monitor EU public tenders by CPV code
+
+Every public tender above the EU thresholds is published on **TED** (Tenders Electronic Daily), about 3,000 notices per working day. If you sell to the public sector, you need the few notices that match **your CPV codes, your countries and your deal size**, and only the ones you have not seen yet.
+
+This tutorial uses **[EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s)**, an Apify Actor that queries the official TED Search API (no API key, no scraping) and returns clean, flat JSON.
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- Your CPV codes (8 digits, or a prefix: trailing zeros mean the whole family, `72000000` = all IT services) and target countries.
+
+### Step 1: search once
+
+IT services calls for tender in France and Germany, still open:
+
+```json
+{
+  "cpvCodes": ["72000000"],
+  "countries": ["FR", "DE"],
+  "onlyCallsForCompetition": true,
+  "onlyFutureDeadline": true
+}
+```
+
+This is **search mode** (default): every matching notice of the last 7 days (`publishedWithinDays`), most recent first. Refine with `keywords` (full text, any EU language), `minValue`/`maxValue`, `procedureTypes` or deadline dates.
+
+### Step 2: turn it into a daily monitor
+
+Set `"mode": "new"`. The first run saves a baseline and outputs nothing (unless `firstRunMaxNotices` > 0). Each next run outputs **only notices not seen before for the same filters**. Changing a filter starts a new baseline, so you never get a flood of old notices.
+
+Example: works above €1M in Belgium, with a webhook:
+
+```json
+{
+  "mode": "new",
+  "cpvCodes": ["45000000"],
+  "countries": ["BE"],
+  "minValue": 1000000,
+  "currencies": ["EUR"],
+  "webhookUrl": "https://hook.eu1.make.com/your-webhook-id"
+}
+```
+
+Save it as a task and add a **Schedule**, for example `0 8 * * 1-5` (working days at 08:00): TED publishes Monday to Friday. One search per task: for several profiles, create several tasks.
+
+### Example output
+
+| Field | Example |
+|---|---|
+| `noticeId` | `846739-2026` |
+| `title` | `Germany – Software package and information systems – ITDZ Berlin: …` |
+| `buyerName` | `IT-Dienstleistungszentrum Berlin (AöR)` |
+| `buyerCountry` | `DEU` |
+| `cpvCodes`, `mainCpv` | `["48000000","72318000"]`, `48000000` |
+| `estimatedValue`, `currency` | `723800`, `EUR` |
+| `publicationDate` | `2026-12-04` |
+| `deadline` | `2026-12-21T10:00:00+01:00` |
+| `noticeType`, `procedureType`, `contractNature` | `cn-standard`, `open`, `supplies` |
+| `tedUrl`, `pdfUrl`, `xmlUrl` | links to the official notice |
+
+No contact persons: the output contains the buying organisation only, with the link to the full official notice.
+
+### Automation recipe
+
+- **Built-in webhook**: put a Make, Zapier or n8n webhook URL in `webhookUrl` (secret input, never logged). A JSON summary with the count and up to 10 notices is sent only when notices are found; your scenario then posts it to Slack, e-mail or a sheet.
+- **Slack**: on the task page open *Integrations → Slack*, event *Run succeeded*, and pick the channel.
+- **Google Sheets / CRM**: Make or Zapier (*Apify: Actor run finished* → *Get dataset items* → *Google Sheets: Create spreadsheet row*), one row per notice.
+- **n8n**: a *Webhook* node on `webhookUrl`, or the Apify community node triggered by the run, then filter and route notices.
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~eu-tenders-ted-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"cpvCodes": ["72000000"], "publishedWithinDays": 7, "maxResults": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"noticeId": "864458-2026", "buyerCountry": "GRC", "mainCpv": "72212000", "publicationDate": "2026-12-11", "deadline": "2026-12-18T13:59:00+02:00", "tedUrl": "https://ted.europa.eu/en/notice/-/detail/864458-2026"}
+{"noticeId": "864454-2026", "buyerCountry": "CZE", "mainCpv": "48814000", "publicationDate": "2026-12-11", "deadline": "2027-01-11T10:00:00+01:00", "tedUrl": "https://ted.europa.eu/en/notice/-/detail/864454-2026"}
+{"noticeId": "864440-2026", "buyerCountry": "DEU", "mainCpv": "72000000", "publicationDate": "2026-12-11", "deadline": "2026-12-29", "tedUrl": "https://ted.europa.eu/en/notice/-/detail/864440-2026"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event, prices checked on 2026-12-07 on the Actor page:
+
+- **$0.002 per notice** written to the dataset (in new mode, only new notices).
+- **$0.002 per search** in new mode, read completely and compared with your history, including the baseline run and runs with nothing new. Not charged in search mode, nor when a search fails.
+
+Example: one monitor run on working days (about 22 runs a month) costs about **$0.044 per month** in searches, plus $0.002 per new notice; with 5 new notices a day, about $0.26 per month. Set **Maximum cost per run** to cap spending.
+
+### Limits to know
+
+- Values are compared in the notice currency (no conversion); about 30 % of notices publish no value (`includeWithoutValue` keeps them).
+- In new mode, a search matching more than `maxResults` notices reports nothing: narrow the filters.
+- Notices published before eForms (November 2023) have fewer fields.
+- Data source: TED — Publications Office of the European Union. The Actor is not affiliated with the European Union. TED states that notices can be freely reused, with the source mentioned.
+
+**Actor page:** [EU Tenders (TED) Monitor on the Apify Store](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s)
+
+> **Try it on Apify:** [EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+---
+
+# Find broken links on a whole website and export them to CSV
+
+Source: https://brainsower.github.io/guides/find-broken-links-export-csv/
+
+## How to find broken links on an entire website and export them to CSV
+
+Checking one page for dead links is easy. Checking **every page of a site**, listing each broken URL together with the pages that link to it, and keeping the result in a spreadsheet is the real job. This guide compares four ways to do it, from free to automated, so you can pick the one that fits the size of your site.
+
+A good result has one row per bad link, with: the link, the HTTP status (404, 410, 500...) or the network error, where it redirects, and **which of your pages contain it**. That last column is what lets you fix the link instead of only knowing it exists.
+
+### Method 1: a free online checker
+
+Tools such as the W3C Link Checker or free web-based checkers work well for **one page or a small site**. Paste a URL, read the report.
+
+- Good for: a quick look at a handful of pages, no install.
+- Limits: most online checkers cap the number of pages or links per run, and exporting to a file is often missing or paid.
+
+### Method 2: a desktop crawler
+
+Desktop SEO crawlers (Screaming Frog is the best known; its free version crawls up to 500 URLs) list every link with its status code and let you export tabs to CSV.
+
+- Good for: a full audit on your own machine, with many extra SEO columns.
+- Limits: the free tier stops at 500 URLs, you must run it by hand, and it is not a scheduled check.
+
+### Method 3: a command line checker
+
+If you are comfortable in a terminal, the open source `linkchecker` (a Python tool) crawls a site and can write CSV directly:
+
+```bash
+pip install linkchecker
+linkchecker --check-extern -ocsv https://www.example.com/ > links.csv
+```
+
+- Good for: free, scriptable, runs on your own server or CI.
+- Limits: you maintain it, it checks everything in one pass (no "only new problems" memory unless you build one), and the CSV contains all links, not just the broken ones, so you filter it yourself.
+
+### Method 4: Broken Link & Redirect Checker on Apify
+
+**[Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)** is an Apify Actor made for exactly this report. It reads the pages of **your** site (a start page, a list of pages or your sitemap), collects every link, checks each target **once**, and returns one row per problem. The result is stored in a dataset that you can download as CSV, Excel, JSON or HTML, or fetch by API.
+
+Only use it on sites you own or manage: it respects `robots.txt`, uses no proxy and does not disguise itself.
+
+#### Step 1: run it with a ready input
+
+Open the Actor, paste this input and start the run:
+
+```json
+{
+  "startUrls": [{ "url": "https://www.example.com/" }],
+  "maxPages": 200,
+  "checkExternalLinks": true,
+  "include": "problems"
+}
+```
+
+- `maxPages` limits how many of your pages are read.
+- `checkExternalLinks` also verifies links that point to other websites (one light request each; those sites are never crawled).
+- `include: "problems"` returns only broken links, redirects and blocked links, not the healthy ones.
+
+If your site has a sitemap, you can start from it instead: `{ "sitemaps": ["example.com"], "followInternalLinks": false }`.
+
+#### Step 2: read a real output row
+
+This is a row returned by a run on `sitemaps.org` (the Actor's prefilled example), shortened:
+
+```json
+{
+  "url": "http://asg.web.cmu.edu/rfc/rfc3986.php",
+  "status": "broken",
+  "errorCode": "dns",
+  "linkType": "external",
+  "foundOn": [{ "page": "https://www.sitemaps.org/faq.php", "tag": "a" }],
+  "foundOnCount": 1
+}
+```
+
+The link points to a host that no longer exists (`dns`), and `foundOn` tells you the page to edit. A second kind of row is a **redirect chain**:
+
+```json
+{
+  "url": "http://www.sitemaps.org/protocol.php",
+  "finalUrl": "https://www.sitemaps.org/protocol.html",
+  "status": "redirect",
+  "redirectChain": [
+    { "url": "http://www.sitemaps.org/protocol.php", "status": 307 },
+    { "url": "https://www.sitemaps.org/protocol.php", "status": 301 }
+  ]
+}
+```
+
+The link works, but only after two hops. Replace it with `finalUrl` and visitors save two requests.
+
+`status` is one of `broken`, `redirect`, `blocked`, `ok` or `skipped`. A server that answers 401, 403 or 429 is reported as `blocked`, not `broken`: it refuses automated checks, so open the link in a browser before deciding.
+
+#### Step 3: export to CSV
+
+When the run has finished, open the **Output** tab, choose **Export**, then **CSV** (pick the columns you want, for example `url`, `status`, `httpStatus`, `errorCode`, `finalUrl`, `foundOn`). To download it by API, add `?format=csv` to the dataset items URL.
+
+#### Step 4 (optional): only new problems, every day
+
+Add `"onlyNew": true` and create a **Schedule** in Apify. The first run returns all current problems as your baseline; later runs return only links that broke since the previous run, so a run with rows means "something new to fix".
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~broken-links-checker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urlsToCheck": ["https://www.sitemaps.org/this-page-does-not-exist"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.sitemaps.org/this-page-does-not-exist", "status": "broken", "httpStatus": 404, "errorCode": "http-404", "linkType": "listed"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+The Actor is paid per result on your Apify account (prices checked on 2026-12-07):
+
+- **$0.001 per page** of your site read (`page-scanned`);
+- **$0.0005 per unique link** checked (`link-checked`), billed once however many pages contain it.
+
+Real example: a run on a government site with 100 pages and 2,087 unique links checked cost 100 × $0.001 + 2,087 × $0.0005 = **about $1.14**. A small site of 50 pages and 300 unique links costs about **$0.20**. You pay for each link verified, including the healthy ones, because the check is the work. Set **Maximum cost per run** in the run options to cap the spending.
+
+### How long does it take?
+
+The Actor is polite: about one request per second to your site and one every two seconds per external host. The 100-page, 2,087-link run above took about 36 minutes. A site of a few dozen pages takes a few minutes.
+
+### Which method should you choose?
+
+- A few pages, once: **method 1**.
+- A one-off audit with SEO columns on your computer: **method 2**.
+- You like scripts and run your own server: **method 3**.
+- A CSV without installing anything, or a daily check that tells you only about new broken links: **method 4**.
+
+### FAQ
+
+**Does it find broken links created by JavaScript?** No. It reads the HTML, like most link checkers that do not run a browser. Links added only by scripts are not seen.
+
+**Does it check images, scripts and stylesheets?** Not by default. Set `includeResources` to check them too.
+
+**Can I check a site that is not mine?** Please do not. The Actor is meant for sites you own or manage, and it will not bypass a site that blocks automated requests.
+
+**What is the difference between "broken" and "blocked"?** `broken` means the link failed (4xx/5xx, host not found, timeout, TLS error, redirect loop). `blocked` means the server refused the automated check; the link may work in a browser.
+
+**Can I send the result to Google Sheets or Slack?** Yes: add an Apify integration on the task, or follow the automation recipes in the [full tutorial](https://brainsower.github.io/tutorials/broken-links-checker/).
+
+### Go further
+
+- Step-by-step tutorial with all options: [Find broken links and redirect chains on your website](https://brainsower.github.io/tutorials/broken-links-checker/).
+- Get the list of every URL of your site first: [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
+
+**Actor page:** [Broken Link & Redirect Checker on the Apify Store](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)
+
+> **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+Need it set up for you? See [services](https://brainsower.github.io/services/).
+
+Prefer a ready-made report? [Order a broken link audit](https://brainsower.github.io/services/#broken-link-audit).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+**Need it done for you?** We can run the check and send you the report: [see the Fiverr offer](https://www.fiverr.com/s/yedya4A).
+
+---
+
+# Hacker News alerts for your keywords or domain, in Slack
+
+Source: https://brainsower.github.io/tutorials/hacker-news-alerts/
+
+## How to get Hacker News alerts for a keyword or a domain
+
+When your product, your company or a competitor's domain is posted on Hacker News, the discussion moves fast. This tutorial sets up an alert that returns **only the stories that are new since the last run** and match your keywords, domains and points threshold, then sends them to Slack.
+
+It uses **[Hacker News Watch](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s)**, an Apify Actor that reads the official public Hacker News APIs (Firebase and Algolia). No scraping, no login.
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- The keywords and/or domains you want to watch.
+
+### Step 1: choose what to watch
+
+Example: watch the front page and Show HN, plus every story mentioning two technologies or linking to a domain, with at least 50 points:
+
+```json
+{
+  "lists": ["top", "show"],
+  "keywords": ["rust", "postgres"],
+  "domains": ["github.com"],
+  "minPoints": 50
+}
+```
+
+- **Domain watch** includes subdomains. Keywords and domains are combined with OR.
+- With `searchAllStories` (on by default), each keyword and each domain also runs one search over all HN stories, newest first.
+- A story below your points threshold is not forgotten: it is output on the run where it reaches the threshold.
+
+### Step 2: run once, then schedule
+
+The first run of each list or search outputs at most 20 stories (`firstRunMaxItemsPerSource`) and remembers the rest without charging them. Then save the input as a task and add a **Schedule** (hourly `0 * * * *` or daily `0 8 * * *`).
+
+### Example output
+
+```json
+{
+  "id": 50781297,
+  "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+  "url": "https://github.com/openssh/openssh-portable/commit/fc6f2653…",
+  "domain": "github.com",
+  "points": 167,
+  "numComments": 30,
+  "createdAt": "2026-12-06T05:37:18.000Z",
+  "type": "story",
+  "hnUrl": "https://news.ycombinator.com/item?id=50781297",
+  "sources": ["top", "domain:github.com"],
+  "listRank": 1,
+  "checkedAt": "2026-12-06T10:22:08.254Z"
+}
+```
+
+No usernames, post text or comments are collected: only story metadata.
+
+### Automation recipe: Slack
+
+1. On the task page open *Integrations → Slack* and log in with your Slack account.
+2. Pick the event *Run succeeded*, the workspace and the channel.
+3. Customise the message (Handlebars template); link to the run's dataset.
+
+Other routes: a webhook on *Run succeeded* to **n8n** or **Make** (read the dataset, post one message per story), or **Google Sheets** through Make or Zapier to keep a log of every mention.
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~hacker-news-watch/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"lists": ["top"], "firstRunMaxItemsPerSource": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"id": 50854703, "title": "Stop the STOP CSAM Act", "domain": "blog.cryptographyengineering.com", "points": 274, "hnUrl": "https://news.ycombinator.com/item?id=50854703"}
+{"id": 50850418, "title": "OpenFace – a permanent archive for open-source AI models", "domain": "openface.co", "points": 372, "hnUrl": "https://news.ycombinator.com/item?id=50850418"}
+{"id": 50853931, "title": "Radius", "domain": "earendil.com", "points": 126, "hnUrl": "https://news.ycombinator.com/item?id=50853931"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event, prices checked on 2026-12-07 on the Actor page:
+
+- **$0.001 per new story** written to the dataset.
+- **$0.0005 per list or search** read completely, including when nothing is new. A source that cannot be read is not charged.
+
+Example: the input above uses 2 lists + 3 searches (2 keywords, 1 domain) = 5 sources, so **$0.0025 per run** plus $0.001 per new story. Run daily, that is about $0.08 per month before stories; run hourly, about $1.80 per month. Set **Maximum cost per run** to cap spending.
+
+### Limits to know
+
+- Keyword matching uses the title and URL only (not post text or comments).
+- Points and comment counts come from the Algolia index and may lag the site by a few minutes.
+- Search returns at most 1,000 stories per keyword.
+- Hacker News is a trademark of Y Combinator; this Actor is not affiliated with it.
+
+### Prefer a plain REST API?
+
+If you would rather call an HTTP endpoint than run an Apify Actor, the same "new stories only" idea is also available as a REST API on RapidAPI: [Hacker News New Stories Alerts API](https://rapidapi.com/MrVrops/api/hacker-news-new-stories-alerts-api). No Apify account needed.
+
+Call `GET /v1/hn/new` with `keywords` (up to 5, comma-separated) and/or `lists` (`top`, `new`, `best`, `ask`, `show`, `job`), plus optional `minPoints` and `limit`. The response contains `items`, a `cursor` and `hasMore`. Send the `cursor` back unchanged on the next call to get only what is new since then:
+
+```bash
+curl --request GET \
+  --url 'https://hacker-news-new-stories-alerts-api.p.rapidapi.com/v1/hn/new?keywords=rust,postgres&minPoints=50' \
+  --header 'X-RapidAPI-Key: YOUR_KEY' \
+  --header 'X-RapidAPI-Host: hacker-news-new-stories-alerts-api.p.rapidapi.com'
+
+## next call: add &cursor=<value returned by the previous call>
+```
+
+Replace `YOUR_KEY` with the key shown in your own RapidAPI account. The BASIC plan is free (300 requests per month); the PRO plan is $9 per month (10,000 requests per month). See the [API page](https://rapidapi.com/MrVrops/api/hacker-news-new-stories-alerts-api) for current plans.
+
+### Related tutorials
+
+- [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/) and [RSS to JSON](https://brainsower.github.io/tutorials/rss-to-json-new-items/): the same "new items only" pattern for sites and feeds.
+
+**Actor page:** [Hacker News Watch on the Apify Store](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s)
+
+> **Try it on Apify:** [Hacker News Watch](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+---
+
+# How to find out when a competitor adds new pages to its website
+
+Source: https://brainsower.github.io/guides/monitor-competitor-sitemap-new-pages/
+
+## How to find out when a competitor adds new pages to its website
+
+A competitor's new landing page, integration page or pricing page is often the first public sign of what they will announce next. Nobody visits a competitor's site every morning, so the question is how to get told **the day a page appears**, without checking by hand.
+
+Most sites publish an **XML sitemap**, a file for search engines that lists their public URLs. If you keep yesterday's list and compare it with today's, the difference is the list of new pages. This guide shows three ways to do that.
+
+### Method 1: compare the sitemap yourself (free)
+
+A sitemap lives at `/sitemap.xml` (or is listed in `/robots.txt`). With a terminal you can save the list and compare it each day:
+
+```bash
+curl -s https://competitor.com/sitemap.xml \
+  | grep -o '<loc>[^<]*' | sed 's/<loc>//' | sort > today.txt
+
+## new pages = lines that are in today.txt but not in yesterday.txt
+comm -13 yesterday.txt today.txt
+```
+
+Then `mv today.txt yesterday.txt` and run it again tomorrow, for example from a cron job. On our own site this prints exactly the URLs that were added between the two files.
+
+Limits you will meet quickly:
+
+- Many large sites use a **sitemap index** pointing to dozens of child sitemaps (one per section or per thousand URLs). You must read each one.
+- Some child sitemaps are compressed (`.xml.gz`).
+- If the sitemap is unreachable one day, a naive script reports the next day's whole site as "new". You need a rule to avoid false alerts.
+- You still have to send the result to Slack or e-mail.
+
+This is a fine method for one or two simple sites.
+
+### Method 2: search and feed alerts (free, less precise)
+
+- A saved search such as a `site:competitor.com` query in a search alert tool can notify you of new indexed pages, but it depends on when the search engine crawls them, which can take days.
+- If the competitor has a blog, subscribe to its RSS or Atom feed (look for the feed icon or `/feed`). This covers blog posts only, not landing or pricing pages.
+
+Good for: blog posts and big announcements. Not reliable for quiet pages.
+
+### Method 3: Competitor New Pages Alert on Apify
+
+**[Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)** is an Apify Actor that does the comparison of method 1 for you: it reads the public sitemaps of the domains you give it (including sitemap indexes), remembers the previous list, and outputs only the pages that are new or removed. It respects `robots.txt`, uses no proxy and reads sitemaps only, never the pages themselves.
+
+#### Step 1: fill in the watch list
+
+```json
+{
+  "domains": ["competitor-a.com", "competitor-b.io"],
+  "includePatterns": ["/blog/", "/pricing", "/integrations/"],
+  "excludePatterns": ["/tag/", "/author/"],
+  "alertOn": "new"
+}
+```
+
+`includePatterns` and `excludePatterns` filter what you see, so you are alerted about pricing and integrations but not tag pages. The stored history always covers the whole site, so changing a filter later does not produce a flood of old pages.
+
+#### Step 2: run once for the baseline
+
+The first run records the current pages and sends **no alert** by default, so you pay only for the domains checked. Each domain should show the status `baseline` in the run's `OUTPUT`. A site without a sitemap shows `error`: this method cannot watch it.
+
+#### Step 3: schedule it daily
+
+Save the input as a task and add an Apify **Schedule**, for example `0 7 * * *` for 07:00 every day. From then on, each run returns one row per new page:
+
+```json
+{
+  "domain": "competitor-a.com",
+  "url": "https://competitor-a.com/blog/launching-our-new-api",
+  "status": "new",
+  "lastmod": "2026-12-05T09:12:00Z",
+  "detectedAt": "2026-12-06T07:00:03.512Z"
+}
+```
+
+The URL above is an illustrative example, since we do not publish real competitors' pages.
+
+#### Step 4: get the alert in Slack or any tool
+
+Add a `webhookUrl` (a Slack Workflow, Make, Zapier or n8n webhook) and the Actor sends **one POST per run** with a ready-to-post summary such as `3 new on competitor-a.com; 1 new on competitor-b.io`. The webhook URL is stored as a secret and never appears in logs. By default nothing is sent when nothing changed.
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~competitor-new-pages-alert/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"domains": ["nodejs.org"], "firstRunMaxUrlsPerDomain": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download/alpha", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download/current", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per result on your Apify account (prices checked on 2026-12-07): **$0.002 per domain read in full** and **$0.001 per alert**. Watching 5 domains every day with no new page costs 5 × $0.002 = **$0.01 per day, about $0.30 per month**, and each new page adds $0.001. A domain whose sitemap cannot be read completely is not charged. You can cap any run with **Maximum cost per run**.
+
+### Which method should you choose?
+
+- One or two simple sites and you like scripts: **method 1**.
+- Only the blog matters: **method 2** (the feed).
+- Several competitors, filters, a daily schedule and a Slack message without maintaining code: **method 3**.
+
+### FAQ
+
+**Does it work on any website?** Only on sites that publish an XML sitemap. Without one, there is nothing to compare.
+
+**Will it tell me when a page is edited?** No, only when a page is added to or removed from the sitemap. An edit to an existing page is not a new page.
+
+**Is there a delay?** A page is detected when the site adds it to its sitemap, which is usually the day it is published but can lag.
+
+**What if a competitor changes all its URLs?** Every new URL is reported once. Path filters and a maximum cost per run limit the surprise.
+
+**Is it allowed?** It reads public sitemap files that sites publish for machines, respects `robots.txt`, collects no personal data and does not bypass any protection.
+
+### Go further
+
+- Full tutorial with automation recipes and limits: [Get an alert when a competitor publishes a new page](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
+- Want the full URL list of a site, not only the changes? [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
+- Follow their blog feed too: [RSS to JSON with new-item alerts](https://brainsower.github.io/tutorials/rss-to-json-new-items/).
+
+**Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)
+
+> **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+Need it set up for you? See [services](https://brainsower.github.io/services/).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+---
+
+# Convert PDF to Markdown for LLMs and RAG (with OCR)
+
+Source: https://brainsower.github.io/tutorials/pdf-to-markdown-for-llm/
+
+## How to convert PDF to Markdown for an LLM or a RAG pipeline
+
+Language models and vector databases work much better with **Markdown** than with raw PDF text: headings give natural split points, tables stay readable, and multi-column pages come out in the right order. This tutorial converts your PDFs to Markdown, one record per page, ready to chunk and embed.
+
+It uses **[PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s)**, an Apify Actor that extracts text locally (OCR included, no third-party OCR service).
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- **Direct, public links to PDFs you have the right to process.** Private storage, local network addresses and pages behind a login are refused.
+
+### Step 1: give it your PDF links
+
+```json
+{
+  "pdfUrls": ["https://www.irs.gov/pub/irs-pdf/p1.pdf"],
+  "outputFormat": "markdown",
+  "ocr": true
+}
+```
+
+Useful options:
+
+- `pageRange`: for example `1-5,8,10-` (empty = all pages).
+- `maxPagesPerPdf`: hard cap per file (default 100).
+- `ocrLanguages`: `eng`, `fra`, `deu`, `spa`, `ita`, `por`, `nld`.
+- `pdfPassword`: for protected files (secret input, never logged).
+
+### Step 2: read the result
+
+Each page becomes one dataset record with `source`, `fileName`, `page`, `pageCount`, `text`, `markdown`, `charCount`, `tableCount`, `hasTextLayer`, `scanned`, `ocrApplied`, `warning` and the `document` metadata (title, creator, dates, encrypted, size, PDF version). A file that cannot be read gives one `error` record (for example `password-required` or `not-a-pdf`) and is not charged.
+
+### Step 3: chunk for RAG
+
+Use the `markdown` field and split on headings (`\n\n#`). A minimal Python example, after downloading the dataset items as JSON:
+
+```python
+import json, re
+
+pages = json.load(open("dataset.json"))
+doc = "\n\n".join(p["markdown"] for p in pages if p.get("type") == "page" and p.get("markdown"))
+chunks = [c.strip() for c in re.split(r"\n\n(?=#)", doc) if c.strip()]
+print(len(chunks), "chunks")
+```
+
+Or call it in one step through the API (`run-sync-get-dataset-items`), see the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### Automation recipe
+
+- **Folder of new PDFs**: when a new PDF link appears (a form, a feed, a sitemap), trigger the Actor from **Make**, **Zapier** or **n8n** with the link, then write the Markdown to your vector store, Notion or a **Google Sheet**.
+- **Documents published on a site**: list a site's PDFs with [Sitemap URL Inventory & Diff](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/) or a feed with [RSS to JSON](https://brainsower.github.io/tutorials/rss-to-json-new-items/), then pass the new links here.
+- **Webhook**: add a webhook on *Run succeeded* to notify your pipeline that the dataset is ready.
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~pdf-to-text-markdown/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"pdfUrls": ["https://www.irs.gov/pub/irs-pdf/p1.pdf"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"fileName": "p1.pdf", "page": 1, "pageCount": 2, "charCount": 3905, "scanned": false}
+{"fileName": "p1.pdf", "page": 2, "pageCount": 2, "charCount": 7469, "scanned": false}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event, prices checked on 2026-12-07 on the Actor page:
+
+- **$0.003 per PDF** opened successfully.
+- **$0.0005 per page with text**.
+- **$0.004 per page read by OCR** (instead of the text price, never both).
+- Files that fail and pages without any text are not charged.
+
+Examples: a 100-page text PDF costs $0.003 + 100 × $0.0005 = **$0.053**; a 10-page scan costs $0.003 + 10 × $0.004 = **$0.043**. Set **Maximum cost per run** to cap spending; OCR is skipped (page flagged) when its budget is used up.
+
+### Limits to know
+
+- Tables are detected from ruling lines; tables drawn without lines come out as aligned text.
+- Headings are inferred from font size and bold; OCR pages give plain paragraphs.
+- OCR takes a few seconds to about 20 seconds per page: plan for about 150 OCR pages per run with the default 1-hour timeout.
+- Forms, annotations, images and charts are not extracted. PDFs may contain personal data: you are responsible for having the right to process them.
+
+**Actor page:** [PDF to Text & Markdown on the Apify Store](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s)
+
+> **Try it on Apify:** [PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+---
+
+# Get alerts for new PyPI and GitLab releases (changelog monitor)
+
+Source: https://brainsower.github.io/tutorials/release-notes-changelog-alerts/
+
+## How to get notified of new PyPI and GitLab releases
+
+Dependencies ship new versions all the time, and the changelog you care about is spread across PyPI, GitLab and vendor blogs. This tutorial sets up one watch that returns **only the releases that are new since the last run**, with a normalized version number, so you can filter out pre-releases or keep only major versions.
+
+It uses **[Release Notes & Changelog Monitor](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s)**, an Apify Actor that reads public, machine-readable release feeds.
+
+> **GitHub is not supported.** GitHub's `robots.txt` disallows `.atom` feeds for robots and its acceptable-use policy restricts automated collection, so the Actor refuses GitHub URLs with an explanation.
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- PyPI package names, gitlab.com projects (`group/project`) and/or changelog RSS/Atom feed URLs.
+
+### Step 1: list your sources and filters
+
+```json
+{
+  "pypiPackages": ["requests", "fastapi"],
+  "gitlabProjects": ["gitlab-org/gitlab-runner"],
+  "excludePrereleases": true
+}
+```
+
+Other filters: `majorOnly`, `minVersion`, `includeKeywords`/`excludeKeywords`, `maxItemAgeDays`, and `gitlabIncludeTags` to also read GitLab tags. Versions such as `2.0b1`, `.post1` or `INKSCAPE_1_4` are normalized to `x.y.z[-pre]` and flagged with `isPrerelease` and `semverType` (major, minor, patch).
+
+### Step 2: run once, then schedule
+
+The first run of each source outputs the 10 newest releases (`firstRunMaxItemsPerSource`) and remembers the rest without charging them; `skipExistingOnFirstRun` starts from zero. Save the input as a task and add a daily **Schedule** (`0 8 * * *`).
+
+### Example output
+
+One dataset item per new release, with the fields `source`, `sourceName`, `feedUrl`, `version`, `tag`, `title`, `url`, `publishedAt`, `isPrerelease`, `semverType`, `notes` (plain-text excerpt), `categories` and `checkedAt`. Author fields are never read, and handles and e-mail addresses are removed from titles and notes.
+
+### Automation recipe
+
+- **Webhook**: set `webhookUrl` (secret input) to receive a POST only when new releases are found: point it at **n8n**, **Make**, Zapier or your own API.
+- **Slack**: task page → *Integrations → Slack* → event *Run succeeded*.
+- **Google Sheets**: via Make or Zapier, one row per release, to keep a dependency log.
+- **Dependency review**: filter on `semverType: "major"` in your workflow to open a review ticket only for major upgrades.
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~release-notes-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"pypiPackages": ["requests"], "firstRunMaxItemsPerSource": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"sourceName": "requests", "version": "2.34.2", "publishedAt": "2026-05-14T19:25:26.000Z", "isPrerelease": false, "url": "https://pypi.org/project/requests/2.34.2/"}
+{"sourceName": "requests", "version": "2.34.1", "publishedAt": "2026-05-13T19:20:22.000Z", "isPrerelease": false, "url": "https://pypi.org/project/requests/2.34.1/"}
+{"sourceName": "requests", "version": "2.34.0", "publishedAt": "2026-05-11T19:29:49.000Z", "isPrerelease": false, "url": "https://pypi.org/project/requests/2.34.0/"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event, prices checked on 2026-12-07 (price accepted on the Actor):
+
+- **$0.001 per new release** written to the dataset.
+- **$0.0005 per source** read completely, including when nothing is new. A source that fails is not charged.
+
+Example: 20 packages or projects checked daily cost **$0.01 per day** (about $0.30 per month) plus $0.001 per new release. The first run costs at most 20 × $0.01 = $0.20 in releases. Set **Maximum cost per run** to cap spending.
+
+### Limits to know
+
+- PyPI notes are the package summary (the feed carries no release notes).
+- gitlab.com only (no self-hosted instances); last 100 releases, last 20 tags.
+- For generic feeds, the version is read from the title: a blog mixing posts and releases can yield articles as "releases".
+- PyPI and GitLab are trademarks of their owners; the Actor is not affiliated with them.
+
+### Related tutorials
+
+- For feeds that are not release feeds, use [RSS to JSON with new-item alerts](https://brainsower.github.io/tutorials/rss-to-json-new-items/).
+
+**Actor page:** [Release Notes & Changelog Monitor on the Apify Store](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s)
+
+> **Try it on Apify:** [Release Notes & Changelog Monitor](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+---
+
+# How to get new RSS or Atom items as JSON, in Slack or Google Sheets, without duplicates
+
+Source: https://brainsower.github.io/guides/rss-feed-new-articles-slack-google-sheets/
+
+## How to get new RSS or Atom items as JSON, in Slack or Google Sheets, without duplicates
+
+You follow a few blogs, release feeds or security bulletins, and you want each **new** article as a clean row or message, once. Converting a feed to JSON is the easy half. The hard half is **remembering what you already saw**, because feeds repeat items, change their IDs and sometimes disappear for a day.
+
+This guide compares four ways, from free to automated.
+
+### Method 1: a shell script (free)
+
+An Atom feed is plain XML. This prints the ID of each entry, and `comm` keeps only the ones you have not seen:
+
+```bash
+curl -s https://blog.rust-lang.org/feed.xml \
+  | grep -o '<id>[^<]*' | sed 's/<id>//' | sort > today.txt
+
+## new items = in today.txt but not in seen.txt
+comm -13 seen.txt today.txt
+cat today.txt seen.txt | sort -u > seen.new && mv seen.new seen.txt
+```
+
+Run it from cron. On that feed it prints the entry URLs, for example `https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/`. Limits: RSS 2.0 uses `<guid>` or `<link>` instead of `<id>`, you must handle each format, and you still have to send the result somewhere. Good for one feed you control.
+
+### Method 2: Slack's built-in feed app (free)
+
+In Slack, the RSS app lets you run `/feed subscribe https://example.com/feed.xml` in a channel, and new items are posted there. It is the quickest way to get articles in Slack. It posts links, not JSON, you cannot filter by keyword, and on a free Slack plan the number of apps is limited.
+
+### Method 3: Google Sheets `IMPORTFEED` (free)
+
+In a sheet, `=IMPORTFEED("https://blog.rust-lang.org/feed.xml", "items", TRUE)` fills a table with the latest items. It is a **live view, not a history**: when the feed rotates old items out, they disappear from the sheet, and refresh timing is not under your control. To keep a log you need a script that copies new rows. Good for a quick look, weak for a record.
+
+### Method 4: RSS & Atom Feed Monitor on Apify
+
+**[RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)** reads RSS 2.0, Atom 1.0 and RSS 1.0 feeds, stores which items it already returned, and outputs **only new items as JSON**. If a feed cannot be read completely, it outputs nothing for it and keeps its history, so the next run does not invent "new" items.
+
+#### Step 1: fill in the input
+
+```json
+{
+  "feeds": ["https://blog.rust-lang.org/feed.xml", "https://www.debian.org/security/dsa-long"],
+  "includeKeywords": ["security"]
+}
+```
+
+You can also give a web page URL: if it declares its feed with `<link rel="alternate">`, the feed is detected. Keywords match title, summary and categories, ignoring case and accents.
+
+#### Step 2: the first run
+
+By default the first run returns the **20 most recent items per feed** and records the rest as seen, so you do not pay for years of archive. Set `skipExistingOnFirstRun` to start from zero.
+
+#### Step 3: schedule it
+
+Save the input as a task and add an Apify **Schedule**, for example `0 8 * * *` for every morning. Each new item is one row:
+
+```json
+{
+  "feedUrl": "https://www.debian.org/security/dsa-long",
+  "feedTitle": "Debian Security",
+  "id": "https://lists.debian.org/debian-security-announce/2026/msg00605.html",
+  "title": "DSA-6683-1 rtpengine - security update",
+  "link": "https://lists.debian.org/debian-security-announce/2026/msg00605.html",
+  "published": "2026-12-04T00:00:00.000Z",
+  "categories": [],
+  "checkedAt": "2026-12-06T09:35:20.614Z"
+}
+```
+
+This is a real row from one of our runs (trimmed to the main fields). Links are absolute and stripped of `utm_*` tracking parameters, and author fields are never extracted.
+
+#### Step 4: send it to Slack or Google Sheets
+
+- **Slack:** on the task page open *Integrations*, choose *Slack*, event *Run succeeded*, and pick a channel.
+- **Google Sheets:** with Zapier use *Apify: Actor run finished*, then *Apify: Get dataset items*, then *Google Sheets: Create spreadsheet row*. Make works the same way. The sheet receives each new item once and keeps the full history.
+- **n8n:** use the Apify community node to trigger on the run and fetch the dataset items.
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~rss-atom-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"feeds": ["https://blog.rust-lang.org/feed.xml"], "firstRunMaxItemsPerFeed": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"feedTitle": "Rust Blog", "title": "Announcing Rust 1.100.1", "link": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/", "published": "2026-11-27T00:00:00.000Z"}
+{"feedTitle": "Rust Blog", "title": "Enabling the parallel frontend on nightly", "link": "https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/", "published": "2026-11-16T00:00:00.000Z"}
+{"feedTitle": "Rust Blog", "title": "Announcing Rust 1.100.0", "link": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/", "published": "2026-11-12T00:00:00.000Z"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event on your Apify account (prices checked on 2026-12-07): **$0.001 per new item** and **$0.001 per feed read successfully**. These figures are computed from the published prices, not measured on a long run.
+
+Ten feeds checked daily cost $0.01 per day, plus $0.001 per new item. With about 5 new items a day that is roughly **$0.45 per month**. The first run of those ten feeds costs at most $0.21. Unreadable feeds are not charged, and **Maximum cost per run** caps any run.
+
+### Which method should you choose?
+
+- One feed, you like scripts: **method 1**.
+- Links in a Slack channel are enough: **method 2**.
+- A throwaway look at a feed: **method 3**.
+- Many feeds, keyword filters, JSON output, a durable history in Sheets or a database: **method 4**.
+
+### FAQ
+
+**Does it support JSON Feed?** No, only RSS 2.0, Atom 1.0 and RSS 1.0 (RDF).
+
+**Will I get duplicates if a feed changes its IDs?** The Actor tracks items it has seen and is built to avoid repeats, but a publisher that rewrites every ID and link at once can make old items look new. The first-run cap and Maximum cost per run limit that surprise.
+
+**Can it read paywalled or logged-in feeds?** No. Public feeds only.
+
+**Does keyword matching handle word forms?** No, it is a substring match without stemming. Use short stems such as `secur`.
+
+**Is it allowed?** Feeds are published for machines to read. The Actor respects `robots.txt`, uses no proxy and collects no personal data.
+
+### Go further
+
+- Full tutorial with filters and limits: [RSS to JSON: get only new feed items](https://brainsower.github.io/tutorials/rss-to-json-new-items/).
+- Tracking software versions? [Release notes and changelog alerts](https://brainsower.github.io/tutorials/release-notes-changelog-alerts/).
+- Want pages, not posts? [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
+
+**Actor page:** [RSS & Atom Feed Monitor on the Apify Store](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)
+
+> **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+Need it set up for you? See [services](https://brainsower.github.io/services/).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+---
+
+# RSS to JSON: get only new feed items, with keyword filters
+
+Source: https://brainsower.github.io/tutorials/rss-to-json-new-items/
+
+## How to convert RSS to JSON and get only new items
+
+Converting a feed to JSON is easy. The hard part is **not getting the same items again on every run**: GUIDs change, aggregators repeat articles, feeds break. This tutorial sets up a feed watch that returns **only the items you have not seen yet**, filtered by keyword, on a schedule.
+
+It uses **[RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)**, an Apify Actor that reads RSS 2.0, Atom 1.0 and RSS 1.0 (RDF) feeds and remembers which items it already returned.
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- Feed URLs, or web pages that declare their feed with `<link rel="alternate">` (they are detected automatically).
+
+### Step 1: list your feeds and keywords
+
+Example: security announcements from two sources, keeping only items that mention security:
+
+```json
+{
+  "feeds": ["https://blog.rust-lang.org/feed.xml", "https://www.debian.org/security/dsa-long"],
+  "includeKeywords": ["security"]
+}
+```
+
+Keyword filters apply to the title, summary and categories, and ignore case and accents. Use `excludeKeywords` to drop noise.
+
+### Step 2: run it once
+
+A feed can hold thousands of items, and each item returned is billed. By default the first run returns only the **20 most recent items per feed** (`firstRunMaxItemsPerFeed`) and records the others as seen. Set it to `0` for everything, or turn on `skipExistingOnFirstRun` to start from zero.
+
+### Step 3: schedule it
+
+Save the input as a task and create a **Schedule** (hourly: `0 * * * *`, daily: `0 8 * * *`). Unchanged feeds answer `304 Not Modified` and cost almost nothing in platform time.
+
+### Example output
+
+```json
+{
+  "feedUrl": "https://www.debian.org/security/dsa-long",
+  "feedTitle": "Debian Security",
+  "feedFormat": "rss1",
+  "id": "https://lists.debian.org/debian-security-announce/2026/msg00605.html",
+  "title": "DSA-6683-1 rtpengine - security update",
+  "link": "https://lists.debian.org/debian-security-announce/2026/msg00605.html",
+  "published": "2026-12-04T00:00:00.000Z",
+  "updated": null,
+  "summary": "It was discovered that incorrect origin validation in the rtpengine…",
+  "categories": [],
+  "enclosures": [],
+  "checkedAt": "2026-12-06T09:35:20.614Z"
+}
+```
+
+Links are absolute and stripped of `utm_*` parameters. Author fields are never extracted.
+
+### Automation recipe
+
+- **Slack**: task page → *Integrations → Slack* → event *Run succeeded* → channel. Customise the message with the Handlebars template.
+- **Google Sheets**: via Zapier (*Apify: Actor run finished* → *Apify: Get dataset items* → *Google Sheets: Create spreadsheet row*) or Make.
+- **n8n**: install the Apify community node, trigger on the task's run, fetch the dataset items, then post them where you need.
+- **Make**: Apify module, trigger on Actor runs plus an action that gets the dataset items.
+- **Newsletter or LLM summary**: feed the dataset (new items only, no duplicates) to your summariser.
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~rss-atom-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"feeds": ["https://blog.rust-lang.org/feed.xml"], "firstRunMaxItemsPerFeed": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"feedTitle": "Rust Blog", "title": "Announcing Rust 1.100.1", "link": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/", "published": "2026-11-27T00:00:00.000Z"}
+{"feedTitle": "Rust Blog", "title": "Enabling the parallel frontend on nightly", "link": "https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/", "published": "2026-11-16T00:00:00.000Z"}
+{"feedTitle": "Rust Blog", "title": "Announcing Rust 1.100.0", "link": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/", "published": "2026-11-12T00:00:00.000Z"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event, prices checked on 2026-12-07 on the Actor page:
+
+- **$0.001 per new item** written to the dataset.
+- **$0.001 per feed** read successfully, including feeds with no new item. Feeds that cannot be read are not charged.
+
+Examples: 10 feeds checked daily cost **$0.01 per day** plus $0.001 per new item; with about 5 new items a day, that is about $0.45 per month. The first run of those 10 feeds costs at most 10 × $0.001 + 200 × $0.001 = $0.21. Set **Maximum cost per run** to cap spending.
+
+### Limits to know
+
+- JSON Feed is not supported; no JavaScript rendering, no login, no paywalled feeds.
+- Keyword matching is substring-based (no stemming).
+- A feed that cannot be read completely produces no output and no charge, and its history is untouched.
+
+### Related tutorials
+
+- Comparing methods first? Read [how to get new RSS items as JSON in Slack or Google Sheets without duplicates](https://brainsower.github.io/guides/rss-feed-new-articles-slack-google-sheets/).
+- Following software releases? [Release notes and changelog alerts](https://brainsower.github.io/tutorials/release-notes-changelog-alerts/) normalises version numbers.
+- Pair with [Hacker News alerts](https://brainsower.github.io/tutorials/hacker-news-alerts/) and [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/) in the same Slack channel.
+
+**Actor page:** [RSS & Atom Feed Monitor on the Apify Store](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)
+
+> **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+---
+
+# Validate Schema.org structured data (JSON-LD) on all your pages
+
+Source: https://brainsower.github.io/tutorials/schema-org-structured-data-validator/
+
+## How to validate Schema.org structured data on all your pages
+
+Testing one page at a time in a validator does not scale to a shop with 500 products or a blog with 300 articles. Structured data (JSON-LD, Microdata, RDFa) breaks quietly: a template change drops a `price`, a stray comma invalidates a whole JSON-LD block, and nobody notices until the rich results disappear.
+
+This tutorial uses **[Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)**, an Apify Actor that reads your pages, extracts the structured data and lists what is missing or malformed, page by page and per domain.
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- Page URLs of a site you own or are allowed to audit, or its sitemap.
+
+### Step 1: give it pages or a sitemap
+
+```json
+{
+  "urls": ["https://example.com/", "https://example.com/product/1"],
+  "sitemaps": ["https://example.com/sitemap.xml"],
+  "maxPagesPerSitemap": 100
+}
+```
+
+`sitemaps` accepts a sitemap URL or a bare domain. Only pages of the **same site** are read, up to `maxPagesPerSitemap` (default 100) per sitemap and `maxPages` (default 500) per run. Start with a small sample: one page of each template (product, article, FAQ, event, store page) is usually enough to find systematic problems.
+
+### Step 2: read the result
+
+One dataset row per page:
+
+```json
+{
+  "url": "https://example.com/product/1",
+  "status": "ok",
+  "validation": "errors",
+  "formats": { "jsonLd": 2, "microdata": 0, "rdfa": 0 },
+  "types": ["Product", "BreadcrumbList"],
+  "errorCount": 1,
+  "warningCount": 2,
+  "jsonSyntaxErrors": [],
+  "entities": [
+    {
+      "validatedAs": "Product",
+      "missingRecommended": ["sku", "gtin|gtin8|gtin12|gtin13|gtin14|mpn"],
+      "issues": [
+        { "severity": "error", "path": "$.offers.price", "code": "missing-required", "message": "Offer: missing price (or priceSpecification)" }
+      ]
+    }
+  ]
+}
+```
+
+`validation` is `valid`, `warnings`, `errors` or `no-data`. Broken JSON is reported in `jsonSyntaxErrors` with the **line and column** of the problem. The `OUTPUT` record of the run holds a **summary per domain**: pages with structured data, pages valid / with warnings / with errors, types found, and the most frequent missing properties. Start there: one property missing on 68 pages is one template to fix, not 68 pages.
+
+### What it checks
+
+- **Types validated:** Article (and subtypes such as NewsArticle, BlogPosting), Product with Offer, Organization, BreadcrumbList, FAQPage, Event, and LocalBusiness with about 100 subtypes. The rules follow Google Search Central's required and recommended properties.
+- **Common mistakes:** dates that are not ISO 8601, relative URLs where an absolute URL is expected, prices with a currency symbol, currencies that are not ISO 4217 codes, a missing or non-schema.org `@context`, entities without `@type`.
+- **Other types** are extracted and listed, but not validated.
+
+### Automation recipe
+
+- **Weekly audit**: save the input as a task and add a **Schedule** (for example `0 7 * * 1`).
+- **Slack or e-mail**: on the task page open *Integrations*, pick the event *Run succeeded*. To alert only on problems, read the `OUTPUT` record in a webhook workflow and notify when `errorCount` is above zero.
+- **Make, Zapier, n8n**: trigger on *Actor run finished*, fetch the dataset items, filter on `validation` equal to `errors`.
+- **Code**: call the Actor through the Apify API, see the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~schema-org-structured-data-validator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urls": ["https://www.python.org/"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.python.org/", "status": "ok", "validation": "valid", "types": ["WebSite"], "errorCount": 0, "warningCount": 0}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event, prices checked on 2026-12-07 on the Actor page:
+
+- **$0.003 per page** read and analysed (event `page-checked`).
+- Pages that cannot be read (404, not HTML, blocked by robots.txt, network error) are **free**. No start fee.
+
+Examples: 100 pages cost $0.30; a run of 500 pages, the default maximum, costs at most $1.50. Set **Maximum cost per run** to cap spending.
+
+### Limits to know
+
+- It reads the HTML **as served**. Structured data injected by JavaScript after page load, for example by a tag manager, is not seen.
+- RDFa support is RDFa Lite with the schema.org vocabulary. JSON-LD is not expanded: remote `@context` files are not fetched and `@id` references are not followed.
+- Pages larger than 5 MB are skipped (`too-large`).
+- Sites that answer 403 to automated requests are reported as `http-403`: the Actor respects robots.txt, uses no proxy and never tries to bypass bot protection.
+- It checks a subset of Schema.org based on Google's documentation. A page marked `valid` here can still be judged differently by a search engine: it is a bulk audit tool, not a ranking guarantee.
+- Personal data is never output: `Person` nodes are reduced to their property names, and e-mail addresses, phone numbers and plain-text author names are masked.
+
+### Related tutorials
+
+- Comparing methods first? Read [how to validate Schema.org JSON-LD on every page of a website](https://brainsower.github.io/guides/validate-schema-org-json-ld-whole-site/).
+- Need the list of pages to audit first? See [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
+- Want to know when new pages appear on a site? See [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
+- Checking links rather than markup? See [Find broken links and redirect chains](https://brainsower.github.io/tutorials/broken-links-checker/).
+
+**Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)
+
+> **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+---
+
+# Export all URLs from a sitemap and track added or removed pages
+
+Source: https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/
+
+## How to export all URLs from a sitemap and track added or removed pages
+
+Before an SEO migration, after a CMS change, or to build a seed list for a crawler, you often need **the complete list of URLs a site publishes**, then the list of pages that were **added or removed** since last time. Sitemaps hold that list, but they are split into indexes, gzip files and dozens of sub-sitemaps.
+
+This tutorial uses **[Sitemap URL Inventory & Diff](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s)**, an Apify Actor that discovers sitemaps from `robots.txt`, follows indexes and `.gz` files, and returns either the full inventory or only the differences.
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- A domain (`example.com`) or a sitemap URL.
+
+### Step 1: get the full inventory
+
+```json
+{ "targets": ["example.com"], "mode": "inventory" }
+```
+
+The Actor reads `robots.txt` for `Sitemap:` lines, falls back to `/sitemap.xml` then `/sitemap_index.xml`, follows nested indexes and reads gzip and plain-text sitemaps. Every URL becomes one dataset item. Export the dataset as JSON, CSV or Excel from the run page.
+
+### Step 2: switch to diff mode and schedule it
+
+```json
+{ "targets": ["example.com", "https://www.example.org/sitemap_index.xml"], "mode": "diff" }
+```
+
+The first diff run has no history, so every URL is reported as `new`: that is your baseline. Each later run returns **only `new` and `removed` URLs**. Save the input as a task and add a **Schedule** (for example `0 8 * * *`). Keep the same `stateStoreName` so each run compares with the previous one.
+
+### Example output
+
+```json
+{
+  "url": "https://www.example.com/products/blue-widget",
+  "lastmod": "2026-09-30T10:33:54+01:00",
+  "changefreq": null,
+  "priority": 0.5,
+  "sitemap": "https://www.example.com/sitemap_1.xml",
+  "status": "new",
+  "target": "https://www.example.com",
+  "checkedAt": "2026-12-06T06:52:07.597Z"
+}
+```
+
+`status` is `new`, `removed`, or `unchanged` (inventory mode only). A summary per target (discovery method, sitemap files read, URL counts, errors, completeness) is saved under `OUTPUT`.
+
+### Automation recipe
+
+- **Slack**: on the task page open *Integrations → Slack*, pick the event *Run succeeded* and a channel.
+- **Webhook / n8n / Make**: add a webhook on *Run succeeded*; your workflow reads the run's default dataset and acts only when the item count is above zero. In n8n, the Apify community node can trigger on the run and fetch the dataset items; in Make, use the Apify module.
+- **Google Sheets**: through Make or Zapier (*Apify: Actor run finished* → *Get dataset items* → *Google Sheets: Create spreadsheet row*), or save results as files with the Google Drive integration.
+- **Code**: call the Actor through the Apify API, see the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~sitemap-url-inventory-diff/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"targets": ["www.sitemaps.org"], "mode": "inventory", "maxUrlsPerTarget": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.sitemaps.org/", "lastmod": "2016-11-21", "status": "unchanged", "target": "https://www.sitemaps.org"}
+{"url": "https://www.sitemaps.org/protocol.html", "lastmod": "2022-12-15", "status": "unchanged", "target": "https://www.sitemaps.org"}
+{"url": "https://www.sitemaps.org/faq.html", "lastmod": "2016-11-21", "status": "unchanged", "target": "https://www.sitemaps.org"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event, prices checked on 2026-12-07 on the Actor page:
+
+- **$0.0005 per URL** returned in the dataset (in diff mode, only new and removed URLs).
+- **$0.002 per target** read successfully, including runs with no change.
+
+Examples: the baseline of a 1,000-URL site costs $0.50 + $0.002 once. After that, a quiet day costs **$0.002** per site, and each new or removed URL adds $0.0005. Set **Maximum cost per run** to cap spending.
+
+### Limits to know
+
+- Only URLs published in sitemaps are listed: the Actor does not crawl HTML pages, and some sites publish no sitemap.
+- If any sitemap of a target fails, no URL is reported as `removed` for that run (no false alarms).
+- If a limit (`maxUrlsPerTarget`, `maxSitemapsPerTarget`, `maxRunSecs`) cuts a target short, diff mode reports nothing for it and keeps the history: raise the limit to cover the whole site.
+- It detects pages added to or removed from sitemaps, not edits to page text.
+
+### Related tutorials
+
+- Only want alerts for new pages of competitors, with path filters and a webhook? See [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
+- Found PDFs in the inventory? Convert them with [PDF to Markdown for LLMs](https://brainsower.github.io/tutorials/pdf-to-markdown-for-llm/).
+
+**Actor page:** [Sitemap URL Inventory & Diff on the Apify Store](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s)
+
+> **Try it on Apify:** [Sitemap URL Inventory & Diff](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+---
+
+# How to validate Schema.org JSON-LD on every page of a website
+
+Source: https://brainsower.github.io/guides/validate-schema-org-json-ld-whole-site/
+
+## How to validate Schema.org JSON-LD on every page of a website
+
+Google's Rich Results Test and the Schema Markup Validator check **one URL at a time**. That is fine for a new template, but not for a shop with 500 products, where a template change can silently drop a `price` on all of them. This guide compares four ways to audit structured data across a whole site and export the errors.
+
+### Method 1: Google Search Console (free, your own site only)
+
+Search Console's *Enhancements* reports list, per type (Product, FAQ, Breadcrumb and others), the number of valid items, items with warnings and items with errors, grouped by issue. It covers a whole site at no cost, but only for **sites you have verified**, only for the types Google supports, and with a delay of days. It also does not let you audit a site you do not own, such as a client prospect.
+
+### Method 2: a free script (syntax only)
+
+The most common failure is plain invalid JSON, such as a trailing comma. This checks that every JSON-LD block on a list of pages parses:
+
+```python
+import re, sys, json, urllib.request
+for u in sys.stdin.read().split():
+    html = urllib.request.urlopen(u, timeout=20).read().decode("utf8", "replace")
+    pattern = r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>'
+    for i, block in enumerate(re.findall(pattern, html, re.S | re.I)):
+        try:
+            json.loads(block); print("ok   ", u, i)
+        except Exception as e:
+            print("ERROR", u, i, e)
+```
+
+Feed it your sitemap URLs (`curl -s https://example.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | python3 check.py`). On a block containing `{"@type":"Product",}` it prints `ERROR ... Illegal trailing comma before end of object: line 1 column 19`. It **does not check required properties** such as `offers.price`, which is where most real problems are.
+
+### Method 3: a desktop crawler
+
+Crawlers such as Screaming Frog can extract and validate structured data while crawling a whole site, and export the issues to CSV. Check which structured-data features your licence includes, as some are limited in the free version. A good choice if you already crawl sites on your machine.
+
+### Method 4: Schema.org Structured Data Validator on Apify
+
+**[Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)** takes a sitemap, reads the pages of the same site, extracts JSON-LD, Microdata and RDFa, and checks required and recommended properties following Google Search Central's documentation. The result is one row per page plus a summary per domain, exportable as CSV, Excel or JSON.
+
+#### Step 1: fill in the input
+
+```json
+{
+  "sitemaps": ["https://example.com/sitemap.xml"],
+  "maxPagesPerSitemap": 100,
+  "maxPages": 500
+}
+```
+
+Start with a sample: one page per template (product, article, FAQ, event) usually reveals the systematic problems. Only pages of the **same site** are read.
+
+#### Step 2: read the result
+
+Each page gets a `validation` of `valid`, `warnings`, `errors` or `no-data`. An illustrative row (the URL is a placeholder, not a real site):
+
+```json
+{
+  "url": "https://example.com/product/1",
+  "validation": "errors",
+  "types": ["Product", "BreadcrumbList"],
+  "errorCount": 1,
+  "jsonSyntaxErrors": [],
+  "entities": [{
+    "validatedAs": "Product",
+    "issues": [{ "severity": "error", "path": "$.offers.price", "code": "missing-required", "message": "Offer: missing price (or priceSpecification)" }]
+  }]
+}
+```
+
+Broken JSON is reported with the **line and column**. The run's `OUTPUT` record holds the summary per domain, including the most frequent missing properties: one property missing on 68 pages is one template to fix, not 68 pages.
+
+#### Step 3: export the errors
+
+Open the dataset, filter on `validation` equal to `errors`, and download CSV or Excel. For a weekly audit, save the input as a task and add a **Schedule** (for example `0 7 * * 1`), then use *Integrations* for Slack or e-mail on *Run succeeded*.
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~schema-org-structured-data-validator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urls": ["https://www.python.org/"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.python.org/", "status": "ok", "validation": "valid", "types": ["WebSite"], "errorCount": 0, "warningCount": 0}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+
+### What it costs
+
+Pay per event on your Apify account (price checked on 2026-12-07): **$0.003 per page** read and analysed. Pages that cannot be read (404, not HTML, blocked by robots.txt) are free. These figures come from the published price, not from a measured large run.
+
+A 100-page sample costs $0.30, and the default maximum of 500 pages costs at most **$1.50**. **Maximum cost per run** caps any run.
+
+### Which method should you choose?
+
+- Your own site, Google's supported types, no budget: **method 1**.
+- You only want to catch broken JSON: **method 2**.
+- You already use a desktop crawler: **method 3**.
+- Any site you are allowed to audit, a per-page and per-domain report, repeatable on a schedule: **method 4**.
+
+### FAQ
+
+**Does it see JSON-LD added by JavaScript or a tag manager?** No. It reads the HTML as served, so markup injected after page load is not seen.
+
+**Which types are validated?** Article and subtypes, Product with Offer, Organization, BreadcrumbList, FAQPage, Event and LocalBusiness with about 100 subtypes. Other types are listed but not validated.
+
+**Does "valid" mean Google will show a rich result?** No. It is a bulk audit tool based on a subset of Google's rules, not a ranking guarantee.
+
+**What if a site answers 403?** The page is reported as `http-403`. The Actor respects `robots.txt`, uses no proxy and does not bypass bot protection.
+
+**Does it output personal data?** No. `Person` nodes are reduced to property names, and e-mail addresses, phone numbers and plain-text author names are masked.
+
+### Go further
+
+- Full tutorial and limits: [Validate Schema.org structured data on all your pages](https://brainsower.github.io/tutorials/schema-org-structured-data-validator/).
+- Need the page list first? [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
+- Checking links too? [Find broken links on a whole website](https://brainsower.github.io/guides/find-broken-links-export-csv/).
+
+**Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)
+
+> **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+Need it set up for you? See [services](https://brainsower.github.io/services/).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).

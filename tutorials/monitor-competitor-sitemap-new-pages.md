@@ -3,6 +3,7 @@ title: "How to find out when a competitor adds new pages to its website"
 description: "Three ways to spot a competitor's new blog posts, landing pages and pricing pages: a free command line sitemap diff, search alerts, and a scheduled Apify Actor with Slack or webhook alerts."
 permalink: /guides/monitor-competitor-sitemap-new-pages/
 layout_type: article
+product: "competitor-new-pages-alert"
 ---
 
 # How to find out when a competitor adds new pages to its website
@@ -81,6 +82,27 @@ The URL above is an illustrative example, since we do not publish real competito
 ### Step 4: get the alert in Slack or any tool
 
 Add a `webhookUrl` (a Slack Workflow, Make, Zapier or n8n webhook) and the Actor sends **one POST per run** with a ready-to-post summary such as `3 new on competitor-a.com; 1 new on competitor-b.io`. The webhook URL is stored as a secret and never appears in logs. By default nothing is sent when nothing changed.
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~competitor-new-pages-alert/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"domains": ["nodejs.org"], "firstRunMaxUrlsPerDomain": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download/alpha", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download/current", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+{"domain": "nodejs.org", "url": "https://nodejs.org/en/download", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

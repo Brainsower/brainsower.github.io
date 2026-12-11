@@ -3,6 +3,7 @@ title: "How to validate Schema.org JSON-LD on every page of a website"
 description: "Four ways to check structured data across a whole site, not one URL at a time: Google's tools, a free script, a desktop crawler, and a sitemap-based Apify Actor that exports the errors."
 permalink: /guides/validate-schema-org-json-ld-whole-site/
 layout_type: article
+product: "schema-org-structured-data-validator"
 ---
 
 # How to validate Schema.org JSON-LD on every page of a website
@@ -74,6 +75,25 @@ Broken JSON is reported with the **line and column**. The run's `OUTPUT` record 
 ### Step 3: export the errors
 
 Open the dataset, filter on `validation` equal to `errors`, and download CSV or Excel. For a weekly audit, save the input as a task and add a **Schedule** (for example `0 7 * * 1`), then use *Integrations* for Slack or e-mail on *Run succeeded*.
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~schema-org-structured-data-validator/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urls": ["https://www.python.org/"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.python.org/", "status": "ok", "validation": "valid", "types": ["WebSite"], "errorCount": 0, "warningCount": 0}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

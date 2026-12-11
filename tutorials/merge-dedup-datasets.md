@@ -3,6 +3,7 @@ title: "Merge and deduplicate Apify datasets: filter, rename fields, export CSV"
 description: "Combine several Apify datasets into one, remove duplicates on one or more fields (keep the first or last), filter rows without code, rename fields and export to CSV or JSON."
 permalink: /tutorials/merge-dedup-datasets/
 layout_type: article
+product: "merge-dedup-datasets"
 ---
 
 # How to merge and deduplicate Apify datasets
@@ -114,6 +115,26 @@ If a dataset ID is wrong, a dataset is not shared with the run or a filter is in
 - **Schedule**: save the input as a task and add a **Schedule** to rebuild the clean dataset after your scraper runs.
 - **Make, Zapier, n8n**: trigger on *Actor run finished*, then fetch the dataset items of the merge run and send them to a sheet, a database or a CRM.
 - **Another Actor**: pass the output dataset to the next Actor in your pipeline.
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~merge-dedup-datasets/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"items": [{"sku": "A-100", "name": "Desk lamp"}, {"sku": "A-100", "name": "Desk lamp"}, {"sku": "A-101", "name": "Chair"}], "dedupFields": ["sku"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"sku": "A-100", "name": "Desk lamp"}
+{"sku": "A-101", "name": "Chair"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

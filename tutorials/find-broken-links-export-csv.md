@@ -3,6 +3,7 @@ title: "Find broken links on a whole website and export them to CSV"
 description: "Four ways to check every link of a website and get a CSV of the 404s, redirect chains and dead hosts, with the pages that contain them: free tools, a command line, and a pay-per-result Apify Actor."
 permalink: /guides/find-broken-links-export-csv/
 layout_type: article
+product: "broken-links-checker"
 ---
 
 # How to find broken links on an entire website and export them to CSV
@@ -102,6 +103,25 @@ When the run has finished, open the **Output** tab, choose **Export**, then **CS
 ### Step 4 (optional): only new problems, every day
 
 Add `"onlyNew": true` and create a **Schedule** in Apify. The first run returns all current problems as your baseline; later runs return only links that broke since the previous run, so a run with rows means "something new to fix".
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~broken-links-checker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urlsToCheck": ["https://www.sitemaps.org/this-page-does-not-exist"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.sitemaps.org/this-page-does-not-exist", "status": "broken", "httpStatus": 404, "errorCode": "http-404", "linkType": "listed"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

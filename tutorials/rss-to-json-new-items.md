@@ -3,6 +3,7 @@ title: "RSS to JSON: get only new feed items, with keyword filters"
 description: "Convert RSS and Atom feeds to clean JSON and receive only the items that are new since the last run, filtered by keyword and sent to Slack, Sheets, Make or n8n."
 permalink: /tutorials/rss-to-json-new-items/
 layout_type: article
+product: "rss-atom-monitor"
 ---
 
 # How to convert RSS to JSON and get only new items
@@ -65,6 +66,27 @@ Links are absolute and stripped of `utm_*` parameters. Author fields are never e
 - **n8n**: install the Apify community node, trigger on the task's run, fetch the dataset items, then post them where you need.
 - **Make**: Apify module, trigger on Actor runs plus an action that gets the dataset items.
 - **Newsletter or LLM summary**: feed the dataset (new items only, no duplicates) to your summariser.
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~rss-atom-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"feeds": ["https://blog.rust-lang.org/feed.xml"], "firstRunMaxItemsPerFeed": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"feedTitle": "Rust Blog", "title": "Announcing Rust 1.100.1", "link": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/", "published": "2026-11-27T00:00:00.000Z"}
+{"feedTitle": "Rust Blog", "title": "Enabling the parallel frontend on nightly", "link": "https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/", "published": "2026-11-16T00:00:00.000Z"}
+{"feedTitle": "Rust Blog", "title": "Announcing Rust 1.100.0", "link": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/", "published": "2026-11-12T00:00:00.000Z"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

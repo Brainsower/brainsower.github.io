@@ -3,6 +3,7 @@ title: "Take screenshots and PDFs of many web pages in one run (full page, eleme
 description: "Capture the viewport, the full page, one element or a PDF for a list of URLs at a fixed price per successful capture, with desktop, tablet and mobile presets."
 permalink: /tutorials/website-screenshot-pdf/
 layout_type: article
+product: "website-screenshot-pdf"
 ---
 
 # How to take screenshots and PDFs of many web pages
@@ -58,6 +59,25 @@ One dataset row per URL, with a link to each file:
 - **Weekly visual archive**: save the input as a task and add a **Schedule** (for example `0 7 * * 1`).
 - **Make, Zapier, n8n**: trigger on *Actor run finished*, fetch the dataset items and use the file links.
 - **Code**: call the Actor with the Apify API, see the [example clients](/actors/).
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~website-screenshot-pdf/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urls": ["https://example.com/"], "formats": ["viewport"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://example.com/", "status": "ok", "httpStatus": 200, "title": "Example Domain"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

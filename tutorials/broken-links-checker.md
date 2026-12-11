@@ -3,6 +3,7 @@ title: "Find broken links and redirect chains on your website"
 description: "Check every link of your site from a page or a sitemap: 404s, redirect chains, redirect loops and DNS or TLS errors, then schedule it to get only the new problems."
 permalink: /tutorials/broken-links-checker/
 layout_type: article
+product: "broken-links-checker"
 ---
 
 # How to find broken links and redirect chains on your website
@@ -69,6 +70,25 @@ With `onlyNew`, the first run returns every current problem, which is your basel
 - **Webhook / n8n / Make / Zapier**: trigger on *Actor run finished*, fetch the dataset items and notify only when there is at least one.
 - **Google Sheets**: through Make or Zapier, one row per problem with its `foundOn` pages.
 - **Code**: call the Actor through the Apify API, see the [example clients](/actors/#example-code).
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~broken-links-checker/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urlsToCheck": ["https://www.sitemaps.org/this-page-does-not-exist"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.sitemaps.org/this-page-does-not-exist", "status": "broken", "httpStatus": 404, "errorCode": "http-404", "linkType": "listed"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

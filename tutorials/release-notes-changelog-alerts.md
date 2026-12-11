@@ -3,6 +3,7 @@ title: "Get alerts for new PyPI and GitLab releases (changelog monitor)"
 description: "Get notified when a PyPI package, a GitLab project or a changelog feed publishes a new release, with normalized versions and pre-release filters."
 permalink: /tutorials/release-notes-changelog-alerts/
 layout_type: article
+product: "release-notes-changelog-monitor"
 ---
 
 # How to get notified of new PyPI and GitLab releases
@@ -44,6 +45,27 @@ One dataset item per new release, with the fields `source`, `sourceName`, `feedU
 - **Slack**: task page → *Integrations → Slack* → event *Run succeeded*.
 - **Google Sheets**: via Make or Zapier, one row per release, to keep a dependency log.
 - **Dependency review**: filter on `semverType: "major"` in your workflow to open a review ticket only for major upgrades.
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~release-notes-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"pypiPackages": ["requests"], "firstRunMaxItemsPerSource": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"sourceName": "requests", "version": "2.34.2", "publishedAt": "2026-05-14T19:25:26.000Z", "isPrerelease": false, "url": "https://pypi.org/project/requests/2.34.2/"}
+{"sourceName": "requests", "version": "2.34.1", "publishedAt": "2026-05-13T19:20:22.000Z", "isPrerelease": false, "url": "https://pypi.org/project/requests/2.34.1/"}
+{"sourceName": "requests", "version": "2.34.0", "publishedAt": "2026-05-11T19:29:49.000Z", "isPrerelease": false, "url": "https://pypi.org/project/requests/2.34.0/"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

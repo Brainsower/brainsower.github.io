@@ -3,6 +3,7 @@ title: "How to get new RSS or Atom items as JSON, in Slack or Google Sheets, wit
 description: "Four ways to turn an RSS or Atom feed into JSON and get only the new articles in Slack or Google Sheets: a free shell script, Slack's feed app, IMPORTFEED, and a scheduled Apify Actor."
 permalink: /guides/rss-feed-new-articles-slack-google-sheets/
 layout_type: article
+product: "rss-atom-monitor"
 ---
 
 # How to get new RSS or Atom items as JSON, in Slack or Google Sheets, without duplicates
@@ -77,6 +78,27 @@ This is a real row from one of our runs (trimmed to the main fields). Links are 
 - **Slack:** on the task page open *Integrations*, choose *Slack*, event *Run succeeded*, and pick a channel.
 - **Google Sheets:** with Zapier use *Apify: Actor run finished*, then *Apify: Get dataset items*, then *Google Sheets: Create spreadsheet row*. Make works the same way. The sheet receives each new item once and keeps the full history.
 - **n8n:** use the Apify community node to trigger on the run and fetch the dataset items.
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~rss-atom-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"feeds": ["https://blog.rust-lang.org/feed.xml"], "firstRunMaxItemsPerFeed": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"feedTitle": "Rust Blog", "title": "Announcing Rust 1.100.1", "link": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/", "published": "2026-11-27T00:00:00.000Z"}
+{"feedTitle": "Rust Blog", "title": "Enabling the parallel frontend on nightly", "link": "https://blog.rust-lang.org/2026/11/16/enabling-parallel-frontend-on-nightly/", "published": "2026-11-16T00:00:00.000Z"}
+{"feedTitle": "Rust Blog", "title": "Announcing Rust 1.100.0", "link": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/", "published": "2026-11-12T00:00:00.000Z"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

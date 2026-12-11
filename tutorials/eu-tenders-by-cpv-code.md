@@ -3,6 +3,7 @@ title: "Monitor EU public tenders by CPV code (TED alerts)"
 description: "Search and monitor EU public tenders from the official TED API by CPV code, country, value and deadline, and get only new notices each day in Slack or a spreadsheet."
 permalink: /tutorials/eu-tenders-by-cpv-code/
 layout_type: article
+product: "eu-tenders-ted-monitor"
 ---
 
 # How to monitor EU public tenders by CPV code
@@ -73,6 +74,27 @@ No contact persons: the output contains the buying organisation only, with the l
 - **Slack**: on the task page open *Integrations → Slack*, event *Run succeeded*, and pick the channel.
 - **Google Sheets / CRM**: Make or Zapier (*Apify: Actor run finished* → *Get dataset items* → *Google Sheets: Create spreadsheet row*), one row per notice.
 - **n8n**: a *Webhook* node on `webhookUrl`, or the Apify community node triggered by the run, then filter and route notices.
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~eu-tenders-ted-monitor/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"cpvCodes": ["72000000"], "publishedWithinDays": 7, "maxResults": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"noticeId": "864458-2026", "buyerCountry": "GRC", "mainCpv": "72212000", "publicationDate": "2026-12-11", "deadline": "2026-12-18T13:59:00+02:00", "tedUrl": "https://ted.europa.eu/en/notice/-/detail/864458-2026"}
+{"noticeId": "864454-2026", "buyerCountry": "CZE", "mainCpv": "48814000", "publicationDate": "2026-12-11", "deadline": "2027-01-11T10:00:00+01:00", "tedUrl": "https://ted.europa.eu/en/notice/-/detail/864454-2026"}
+{"noticeId": "864440-2026", "buyerCountry": "DEU", "mainCpv": "72000000", "publicationDate": "2026-12-11", "deadline": "2026-12-29", "tedUrl": "https://ted.europa.eu/en/notice/-/detail/864440-2026"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

@@ -3,6 +3,7 @@ title: "Hacker News alerts for your keywords or domain, in Slack"
 description: "Get notified when your product, a competitor's domain or a topic appears on Hacker News, with a points threshold. Official HN APIs, new stories only, pay per story."
 permalink: /tutorials/hacker-news-alerts/
 layout_type: article
+product: "hacker-news-watch"
 ---
 
 # How to get Hacker News alerts for a keyword or a domain
@@ -65,6 +66,27 @@ No usernames, post text or comments are collected: only story metadata.
 3. Customise the message (Handlebars template); link to the run's dataset.
 
 Other routes: a webhook on *Run succeeded* to **n8n** or **Make** (read the dataset, post one message per story), or **Google Sheets** through Make or Zapier to keep a log of every mention.
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~hacker-news-watch/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"lists": ["top"], "firstRunMaxItemsPerSource": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"id": 50854703, "title": "Stop the STOP CSAM Act", "domain": "blog.cryptographyengineering.com", "points": 274, "hnUrl": "https://news.ycombinator.com/item?id=50854703"}
+{"id": 50850418, "title": "OpenFace – a permanent archive for open-source AI models", "domain": "openface.co", "points": 372, "hnUrl": "https://news.ycombinator.com/item?id=50850418"}
+{"id": 50853931, "title": "Radius", "domain": "earendil.com", "points": 126, "hnUrl": "https://news.ycombinator.com/item?id=50853931"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 

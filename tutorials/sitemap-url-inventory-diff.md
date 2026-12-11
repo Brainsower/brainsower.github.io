@@ -3,6 +3,7 @@ title: "Export all URLs from a sitemap and track added or removed pages"
 description: "List every URL a website publishes in its sitemaps (indexes and .gz included), export it as JSON or CSV, and get only the added or removed pages on each run."
 permalink: /tutorials/sitemap-url-inventory-diff/
 layout_type: article
+product: "sitemap-url-inventory-diff"
 ---
 
 # How to export all URLs from a sitemap and track added or removed pages
@@ -55,6 +56,27 @@ The first diff run has no history, so every URL is reported as `new`: that is yo
 - **Webhook / n8n / Make**: add a webhook on *Run succeeded*; your workflow reads the run's default dataset and acts only when the item count is above zero. In n8n, the Apify community node can trigger on the run and fetch the dataset items; in Make, use the Apify module.
 - **Google Sheets**: through Make or Zapier (*Apify: Actor run finished* → *Get dataset items* → *Google Sheets: Create spreadsheet row*), or save results as files with the Google Drive integration.
 - **Code**: call the Actor through the Apify API, see the [example clients](/actors/#example-code).
+
+## Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~sitemap-url-inventory-diff/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"targets": ["www.sitemaps.org"], "mode": "inventory", "maxUrlsPerTarget": 3}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://www.sitemaps.org/", "lastmod": "2016-11-21", "status": "unchanged", "target": "https://www.sitemaps.org"}
+{"url": "https://www.sitemaps.org/protocol.html", "lastmod": "2022-12-15", "status": "unchanged", "target": "https://www.sitemaps.org"}
+{"url": "https://www.sitemaps.org/faq.html", "lastmod": "2016-11-21", "status": "unchanged", "target": "https://www.sitemaps.org"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](/actors/#example-code).
 
 ## What it costs
 
