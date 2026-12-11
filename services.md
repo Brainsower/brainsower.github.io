@@ -11,7 +11,7 @@ permalink: /services/
 
 <p class="lead">Don't want to configure an Actor yourself? We do it for you: we set up the monitor, test it on real data and hand it over with a short guide.</p>
 
-<p><a class="button" href="https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets">Order on Fiverr</a></p>
+<p><a class="button" href="https://www.fiverr.com/s/WeomXL7">Order on Fiverr</a></p>
 
 <h2>What we set up</h2>
 
@@ -58,7 +58,7 @@ permalink: /services/
 
 <p class="price">Option: 500 extra pages for $15. Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
 
-<p><a class="button" href="https://www.fiverr.com/s/RVBGk7l">Order on Fiverr</a></p>
+<p><a class="button" href="https://www.fiverr.com/s/yedya4A">Order on Fiverr</a></p>
 
 <h2>Rules we keep</h2>
 
@@ -68,9 +68,9 @@ permalink: /services/
 
 <p>Send a message on Fiverr before ordering, with your sources and what counts as "new" for you. We confirm that the sources are feasible, then you pick a package.</p>
 
-<p><a class="button" href="https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets">Order on Fiverr</a></p>
+<p><a class="button" href="https://www.fiverr.com/s/WeomXL7">Order on Fiverr</a></p>
 
 <p>Prefer to do it yourself? Every tool has a <a href="/tutorials/">step-by-step tutorial</a>.</p>
 </div>
 
-<p><strong>Need it done for you?</strong> Two offers on Fiverr: <a href="https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets">website change alerts and data export</a> and <a href="https://www.fiverr.com/s/RVBGk7l">broken link audit</a>.</p>
+<p><strong>Need it done for you?</strong> Two offers on Fiverr: <a href="https://www.fiverr.com/s/WeomXL7">website change alerts and data export</a> and <a href="https://www.fiverr.com/s/yedya4A">broken link audit</a>.</p>
