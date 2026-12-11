@@ -2,15 +2,13 @@
 title: "Merge, Deduplicate & Transform Datasets: combine Apify datasets"
 description: "Merges several Apify datasets, removes duplicates on one or more fields, filters rows, keeps or renames fields. Works with limited permissions through the dataset picker."
 permalink: /actors/merge-dedup-datasets/
-published: false
-sitemap: false
 ---
 
 # Merge, Deduplicate & Transform Datasets
 
 Combines several Apify datasets into one clean dataset: deduplication on one or more fields (keep first or last), filters without code, keep/drop/rename fields, then export as CSV, JSON, Excel, XML or HTML.
 
-- **Apify Store page:** coming soon (not published yet)
+- **Apify Store page:** [apify.com/brainsower/merge-dedup-datasets](https://apify.com/brainsower/merge-dedup-datasets)
 - **API id:** `brainsower~merge-dedup-datasets`
 - **Tutorial:** [step-by-step guide](/tutorials/merge-dedup-datasets/)
 
