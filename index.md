@@ -6,7 +6,7 @@ permalink: /
 
 <section class="hero">
   <h1>Monitoring tutorials: get only what is new</h1>
-  <p class="lead">Fifteen small tools, one pattern: <strong>give it sources, run it on a schedule, get results</strong> (for most of them, only what changed since the last run), as clean JSON you can send to Slack, Google Sheets, Make, Zapier or n8n.</p>
+  <p class="lead">Sixteen small tools, one pattern: <strong>give it sources, run it on a schedule, get results</strong> (for most of them, only what changed since the last run), as clean JSON you can send to Slack, Google Sheets, Make, Zapier or n8n.</p>
   <p><a class="button" href="{{ '/tutorials/' | relative_url }}">Browse the tutorials</a> <a class="button ghost" href="{{ '/actors/' | relative_url }}">See Actors and prices</a></p>
 </section>
 
