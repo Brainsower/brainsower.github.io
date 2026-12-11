@@ -1,6 +1,6 @@
 ---
 title: "Custom monitoring setup: website, tender and feed alerts"
-description: "Need a monitor configured for you? We set up website change alerts, EU tender alerts and public data exports to Google Sheets, Slack or CSV. Order on Fiverr from $55."
+description: "Need a monitor configured for you? We set up website change alerts, EU tender alerts and public data exports to Google Sheets, Slack or CSV. Order on Fiverr from $55, or a one-time broken link audit from $30."
 permalink: /services/
 ---
 
@@ -19,7 +19,7 @@ permalink: /services/
   <li><strong>Competitor new pages</strong>: alerts when chosen websites publish or remove pages, from their public sitemaps.</li>
   <li><strong>EU public tenders</strong>: new TED notices by CPV code, country and value, in Google Sheets or by email.</li>
   <li><strong>Feeds and releases</strong>: RSS/Atom, changelogs, PyPI and GitLab releases, Hacker News mentions.</li>
-  <li><strong>Your own website</strong>: broken links, redirect chains and Schema.org errors, new problems only.</li>
+  <li><strong>Your own website</strong>: broken links, redirect chains and Schema.org errors, new problems only. Need a one-time report? See the <a href="#broken-link-audit">broken link audit</a>.</li>
 </ul>
 
 <h2>Packages</h2>
@@ -39,6 +39,26 @@ permalink: /services/
 </table>
 
 <p class="price">Prices as listed on Fiverr. Fiverr adds its own service fee at checkout. The monitoring tools run on your own Apify account, paid per use (often a few cents a month).</p>
+
+<h2 id="broken-link-audit">Broken link audit</h2>
+
+<p>A one-time report for your own website: every page crawled, every internal and outbound link checked (404, 410, 5xx, timeouts, DNS and SSL errors), redirect chains hop by hop and redirect loops. For each problem, you get the page where the link sits and the URL to use instead. We report the problems; we don't edit your website.</p>
+
+<table class="plans">
+  <thead>
+    <tr><th scope="col"></th><th scope="col">Quick audit</th><th scope="col">Full audit + re-check</th><th scope="col">Large site + 2 re-checks</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Price</th><td>$30</td><td>$60</td><td>$120</td></tr>
+    <tr><th scope="row">Pages crawled</th><td>up to 100</td><td>up to 500</td><td>up to 2,000</td></tr>
+    <tr><th scope="row">Report</th><td>CSV file</td><td>Google Sheet</td><td>Google Sheet</td></tr>
+    <tr><th scope="row">Re-check after your fixes</th><td>none</td><td>1</td><td>2, within 30 days</td></tr>
+  </tbody>
+</table>
+
+<p class="price">Option: 500 extra pages for $15. Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
+
+<p><a class="button" href="https://www.fiverr.com/s/RVBGk7l">Order on Fiverr</a></p>
 
 <h2>Rules we keep</h2>
 

@@ -145,3 +145,5 @@ The Actor is polite: about one request per second to your site and one every two
 > **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 Need it set up for you? See [services](/services/).
+
+Prefer a ready-made report? [Order a broken link audit](/services/#broken-link-audit).
