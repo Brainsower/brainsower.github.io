@@ -111,3 +111,13 @@
   actor: "/actors/dataset-image-file-downloader/"
   tutorial: "/tutorials/dataset-image-file-downloader/"
   tutorial_title: "Download all images and files from an Apify dataset (ZIP or separate files)"
+- name: "Website Tech Stack Detector & Change Tracker"
+  promise: "Find the CMS, frameworks, analytics and hosting of any website, and get told when they change."
+  price: "$0.0015 / website analyzed"
+  slug: "tech-stack-detector"
+  apify_id: "tech-stack-detector"
+  price_value: 0.0015
+  public: false
+  actor: "/actors/tech-stack-detector/"
+  tutorial: "/tutorials/tech-stack-detector/"
+  tutorial_title: "Find which technologies a website uses (and track when they change)"
