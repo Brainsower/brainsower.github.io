@@ -9,7 +9,7 @@ layout_type: article
 
 Links break slowly: a page is renamed, a partner site closes, an old redirect points to another redirect. Visitors hit 404s and every extra redirect hop adds a delay. Checking by hand does not scale beyond a few pages.
 
-This tutorial uses **[Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker)**, an Apify Actor that reads the pages of **your** site, collects every link and checks each target once, then returns the problems with the pages that contain them.
+This tutorial uses **[Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)**, an Apify Actor that reads the pages of **your** site, collects every link and checks each target once, then returns the problems with the pages that contain them.
 
 ## What you need
 
@@ -94,8 +94,12 @@ Example: a site of 100 pages with 2,000 unique links costs about $0.10 + $1.00 =
 - Auditing markup too? See [Validate Schema.org structured data](/tutorials/schema-org-structured-data-validator/).
 - Want to know when a competitor publishes a page? See [Competitor new pages alert](/tutorials/competitor-new-pages-alert/).
 
-**Actor page:** [Broken Link & Redirect Checker on the Apify Store](https://apify.com/brainsower/broken-links-checker)
+**Actor page:** [Broken Link & Redirect Checker on the Apify Store](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)
 
-> **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 Prefer a ready-made report? [Order a broken link audit](/services/#broken-link-audit).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+**Need it done for you?** We can run the check and send you the report: [see the Fiverr offer](https://www.fiverr.com/s/RVBGk7l).

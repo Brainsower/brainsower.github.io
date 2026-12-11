@@ -8,7 +8,7 @@ permalink: /actors/schema-org-structured-data-validator/
 
 Reads the pages you give it (a list of URLs and/or a sitemap), extracts JSON-LD, Microdata and RDFa, and checks Article, Product, Organization, BreadcrumbList, FAQPage, Event and LocalBusiness data against the required and recommended properties of Google Search Central. JSON syntax errors are reported with line and column.
 
-- **Apify Store page:** [apify.com/brainsower/schema-org-structured-data-validator](https://apify.com/brainsower/schema-org-structured-data-validator)
+- **Apify Store page:** [apify.com/brainsower/schema-org-structured-data-validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)
 - **API id:** `brainsower~schema-org-structured-data-validator`
 - **Tutorial:** [step-by-step guide](/tutorials/schema-org-structured-data-validator/)
 

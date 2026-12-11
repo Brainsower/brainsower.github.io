@@ -9,7 +9,7 @@ layout_type: article
 
 Language models and vector databases work much better with **Markdown** than with raw PDF text: headings give natural split points, tables stay readable, and multi-column pages come out in the right order. This tutorial converts your PDFs to Markdown, one record per page, ready to chunk and embed.
 
-It uses **[PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown)**, an Apify Actor that extracts text locally (OCR included, no third-party OCR service).
+It uses **[PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s)**, an Apify Actor that extracts text locally (OCR included, no third-party OCR service).
 
 ## What you need
 
@@ -76,6 +76,8 @@ Examples: a 100-page text PDF costs $0.003 + 100 × $0.0005 = **$0.053**; a 10-p
 - OCR takes a few seconds to about 20 seconds per page: plan for about 150 OCR pages per run with the default 1-hour timeout.
 - Forms, annotations, images and charts are not extracted. PDFs may contain personal data: you are responsible for having the right to process them.
 
-**Actor page:** [PDF to Text & Markdown on the Apify Store](https://apify.com/brainsower/pdf-to-text-markdown)
+**Actor page:** [PDF to Text & Markdown on the Apify Store](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s)
 
-> **Try it on Apify:** [PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).

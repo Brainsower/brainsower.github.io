@@ -43,7 +43,7 @@ Good for: blog posts and big announcements. Not reliable for quiet pages.
 
 ## Method 3: Competitor New Pages Alert on Apify
 
-**[Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert)** is an Apify Actor that does the comparison of method 1 for you: it reads the public sitemaps of the domains you give it (including sitemap indexes), remembers the previous list, and outputs only the pages that are new or removed. It respects `robots.txt`, uses no proxy and reads sitemaps only, never the pages themselves.
+**[Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)** is an Apify Actor that does the comparison of method 1 for you: it reads the public sitemaps of the domains you give it (including sitemap indexes), remembers the previous list, and outputs only the pages that are new or removed. It respects `robots.txt`, uses no proxy and reads sitemaps only, never the pages themselves.
 
 ### Step 1: fill in the watch list
 
@@ -110,8 +110,12 @@ Pay per result on your Apify account (prices checked on 2026-12-07): **$0.002 pe
 - Want the full URL list of a site, not only the changes? [Export all URLs from a sitemap](/tutorials/sitemap-url-inventory-diff/).
 - Follow their blog feed too: [RSS to JSON with new-item alerts](/tutorials/rss-to-json-new-items/).
 
-**Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert)
+**Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)
 
-> **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 Need it set up for you? See [services](/services/).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets).

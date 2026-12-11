@@ -8,7 +8,7 @@ permalink: /actors/release-notes-changelog-monitor/
 
 Watches PyPI packages, gitlab.com projects and changelog RSS/Atom feeds and returns only new releases, with normalized versions, semverType and version filters.
 
-- **Apify Store page:** [apify.com/brainsower/release-notes-monitor](https://apify.com/brainsower/release-notes-monitor)
+- **Apify Store page:** [apify.com/brainsower/release-notes-monitor](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s)
 - **API id:** `brainsower~release-notes-monitor`
 - **Tutorial:** [step-by-step guide](/tutorials/release-notes-changelog-alerts/)
 

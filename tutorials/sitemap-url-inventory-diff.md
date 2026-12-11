@@ -9,7 +9,7 @@ layout_type: article
 
 Before an SEO migration, after a CMS change, or to build a seed list for a crawler, you often need **the complete list of URLs a site publishes**, then the list of pages that were **added or removed** since last time. Sitemaps hold that list, but they are split into indexes, gzip files and dozens of sub-sitemaps.
 
-This tutorial uses **[Sitemap URL Inventory & Diff](https://apify.com/brainsower/sitemap-url-inventory-diff)**, an Apify Actor that discovers sitemaps from `robots.txt`, follows indexes and `.gz` files, and returns either the full inventory or only the differences.
+This tutorial uses **[Sitemap URL Inventory & Diff](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s)**, an Apify Actor that discovers sitemaps from `robots.txt`, follows indexes and `.gz` files, and returns either the full inventory or only the differences.
 
 ## What you need
 
@@ -77,6 +77,10 @@ Examples: the baseline of a 1,000-URL site costs $0.50 + $0.002 once. After that
 - Only want alerts for new pages of competitors, with path filters and a webhook? See [Competitor new pages alert](/tutorials/competitor-new-pages-alert/).
 - Found PDFs in the inventory? Convert them with [PDF to Markdown for LLMs](/tutorials/pdf-to-markdown-for-llm/).
 
-**Actor page:** [Sitemap URL Inventory & Diff on the Apify Store](https://apify.com/brainsower/sitemap-url-inventory-diff)
+**Actor page:** [Sitemap URL Inventory & Diff on the Apify Store](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s)
 
-> **Try it on Apify:** [Sitemap URL Inventory & Diff](https://apify.com/brainsower/sitemap-url-inventory-diff) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Sitemap URL Inventory & Diff](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets).

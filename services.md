@@ -72,3 +72,5 @@ permalink: /services/
 
 <p>Prefer to do it yourself? Every tool has a <a href="/tutorials/">step-by-step tutorial</a>.</p>
 </div>
+
+<p><strong>Need it done for you?</strong> Two offers on Fiverr: <a href="https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets">website change alerts and data export</a> and <a href="https://www.fiverr.com/s/RVBGk7l">broken link audit</a>.</p>

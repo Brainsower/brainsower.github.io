@@ -8,7 +8,7 @@ permalink: /actors/pdf-to-text-markdown/
 
 Converts the PDFs you link to clean text and Markdown, one record per page: headings, lists, ruled tables, multi-column reading order, local OCR for scans.
 
-- **Apify Store page:** [apify.com/brainsower/pdf-to-text-markdown](https://apify.com/brainsower/pdf-to-text-markdown)
+- **Apify Store page:** [apify.com/brainsower/pdf-to-text-markdown](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s)
 - **API id:** `brainsower~pdf-to-text-markdown`
 - **Tutorial:** [step-by-step guide](/tutorials/pdf-to-markdown-for-llm/)
 

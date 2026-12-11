@@ -37,7 +37,7 @@ Crawlers such as Screaming Frog can extract and validate structured data while c
 
 ## Method 4: Schema.org Structured Data Validator on Apify
 
-**[Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator)** takes a sitemap, reads the pages of the same site, extracts JSON-LD, Microdata and RDFa, and checks required and recommended properties following Google Search Central's documentation. The result is one row per page plus a summary per domain, exportable as CSV, Excel or JSON.
+**[Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)** takes a sitemap, reads the pages of the same site, extracts JSON-LD, Microdata and RDFa, and checks required and recommended properties following Google Search Central's documentation. The result is one row per page plus a summary per domain, exportable as CSV, Excel or JSON.
 
 ### Step 1: fill in the input
 
@@ -106,8 +106,10 @@ A 100-page sample costs $0.30, and the default maximum of 500 pages costs at mos
 - Need the page list first? [Export all URLs from a sitemap](/tutorials/sitemap-url-inventory-diff/).
 - Checking links too? [Find broken links on a whole website](/guides/find-broken-links-export-csv/).
 
-**Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator)
+**Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)
 
-> **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 Need it set up for you? See [services](/services/).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).

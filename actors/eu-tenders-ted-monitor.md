@@ -8,7 +8,7 @@ permalink: /actors/eu-tenders-ted-monitor/
 
 Queries the official TED Search API by CPV code, country, value, dates, notice and procedure type, and in new mode returns only notices not seen before.
 
-- **Apify Store page:** [apify.com/brainsower/eu-tenders-ted-monitor](https://apify.com/brainsower/eu-tenders-ted-monitor)
+- **Apify Store page:** [apify.com/brainsower/eu-tenders-ted-monitor](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s)
 - **API id:** `brainsower~eu-tenders-ted-monitor`
 - **Tutorial:** [step-by-step guide](/tutorials/eu-tenders-by-cpv-code/)
 

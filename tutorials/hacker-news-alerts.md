@@ -9,7 +9,7 @@ layout_type: article
 
 When your product, your company or a competitor's domain is posted on Hacker News, the discussion moves fast. This tutorial sets up an alert that returns **only the stories that are new since the last run** and match your keywords, domains and points threshold, then sends them to Slack.
 
-It uses **[Hacker News Watch](https://apify.com/brainsower/hacker-news-watch)**, an Apify Actor that reads the official public Hacker News APIs (Firebase and Algolia). No scraping, no login.
+It uses **[Hacker News Watch](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s)**, an Apify Actor that reads the official public Hacker News APIs (Firebase and Algolia). No scraping, no login.
 
 ## What you need
 
@@ -103,6 +103,10 @@ Replace `YOUR_KEY` with the key shown in your own RapidAPI account. The BASIC pl
 
 - [Competitor new pages alert](/tutorials/competitor-new-pages-alert/) and [RSS to JSON](/tutorials/rss-to-json-new-items/): the same "new items only" pattern for sites and feeds.
 
-**Actor page:** [Hacker News Watch on the Apify Store](https://apify.com/brainsower/hacker-news-watch)
+**Actor page:** [Hacker News Watch on the Apify Store](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s)
 
-> **Try it on Apify:** [Hacker News Watch](https://apify.com/brainsower/hacker-news-watch) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Hacker News Watch](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets).

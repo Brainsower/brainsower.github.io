@@ -9,7 +9,7 @@ layout_type: article
 
 You ran the same scraper several times and now you have five datasets with overlapping rows. You want **one clean dataset**: no duplicates, only the rows you care about, the fields you need, ready to download as CSV or JSON.
 
-This tutorial does that with **[Merge, Deduplicate & Transform Datasets](https://apify.com/brainsower/merge-dedup-datasets)**, an Apify Actor that reads your datasets page by page and writes one new dataset. Nothing is written back to your source datasets.
+This tutorial does that with **[Merge, Deduplicate & Transform Datasets](https://apify.com/brainsower/merge-dedup-datasets?fpr=2vk49s)**, an Apify Actor that reads your datasets page by page and writes one new dataset. Nothing is written back to your source datasets.
 
 ## What you need
 
@@ -136,6 +136,8 @@ Example: three datasets of about 3,300 rows each (10,000 rows read, a single pas
 - Exporting audit results from several sites? [Find broken links and export them to CSV](/guides/find-broken-links-export-csv/), then merge the runs.
 - Watching feeds? [RSS to JSON, new items only](/tutorials/rss-to-json-new-items/).
 
-**Actor page:** [Merge, Deduplicate & Transform Datasets on the Apify Store](https://apify.com/brainsower/merge-dedup-datasets)
+**Actor page:** [Merge, Deduplicate & Transform Datasets on the Apify Store](https://apify.com/brainsower/merge-dedup-datasets?fpr=2vk49s)
 
-> **Try it on Apify:** [Merge, Deduplicate & Transform Datasets](https://apify.com/brainsower/merge-dedup-datasets) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Merge, Deduplicate & Transform Datasets](https://apify.com/brainsower/merge-dedup-datasets?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).

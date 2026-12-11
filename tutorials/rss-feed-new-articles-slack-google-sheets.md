@@ -36,7 +36,7 @@ In a sheet, `=IMPORTFEED("https://blog.rust-lang.org/feed.xml", "items", TRUE)` 
 
 ## Method 4: RSS & Atom Feed Monitor on Apify
 
-**[RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor)** reads RSS 2.0, Atom 1.0 and RSS 1.0 feeds, stores which items it already returned, and outputs **only new items as JSON**. If a feed cannot be read completely, it outputs nothing for it and keeps its history, so the next run does not invent "new" items.
+**[RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)** reads RSS 2.0, Atom 1.0 and RSS 1.0 feeds, stores which items it already returned, and outputs **only new items as JSON**. If a feed cannot be read completely, it outputs nothing for it and keeps its history, so the next run does not invent "new" items.
 
 ### Step 1: fill in the input
 
@@ -109,8 +109,12 @@ Ten feeds checked daily cost $0.01 per day, plus $0.001 per new item. With about
 - Tracking software versions? [Release notes and changelog alerts](/tutorials/release-notes-changelog-alerts/).
 - Want pages, not posts? [Competitor new pages alert](/tutorials/competitor-new-pages-alert/).
 
-**Actor page:** [RSS & Atom Feed Monitor on the Apify Store](https://apify.com/brainsower/rss-atom-monitor)
+**Actor page:** [RSS & Atom Feed Monitor on the Apify Store](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)
 
-> **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 Need it set up for you? See [services](/services/).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets).

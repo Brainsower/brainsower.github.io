@@ -8,7 +8,7 @@ permalink: /actors/hacker-news-watch/
 
 Watches Hacker News lists and searches (official Firebase and Algolia APIs) and returns only new stories matching your keywords, domains, points and story types.
 
-- **Apify Store page:** [apify.com/brainsower/hacker-news-watch](https://apify.com/brainsower/hacker-news-watch)
+- **Apify Store page:** [apify.com/brainsower/hacker-news-watch](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s)
 - **API id:** `brainsower~hacker-news-watch`
 - **Tutorial:** [step-by-step guide](/tutorials/hacker-news-alerts/)
 - **Also available as an API on RapidAPI:** [Hacker News New Stories Alerts API](https://rapidapi.com/MrVrops/api/hacker-news-new-stories-alerts-api)

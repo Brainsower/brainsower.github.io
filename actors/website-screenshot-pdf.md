@@ -8,7 +8,7 @@ permalink: /actors/website-screenshot-pdf/
 
 Turns a list of URLs into image and PDF files with a direct link to each file: visible area, full page, one element picked by CSS selector, or a print PDF. Desktop, tablet and mobile presets, cookie banners hidden. You pay per successful capture; pages that fail, are blocked or are skipped by robots.txt are free, and the Actor never bypasses a block.
 
-- **Apify Store page:** [apify.com/brainsower/website-screenshot-pdf](https://apify.com/brainsower/website-screenshot-pdf)
+- **Apify Store page:** [apify.com/brainsower/website-screenshot-pdf](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s)
 - **API id:** `brainsower~website-screenshot-pdf`
 - **Tutorial:** [step-by-step guide](/tutorials/website-screenshot-pdf/)
 

@@ -10,7 +10,7 @@ permalink: /
   <p><a class="button" href="{{ '/tutorials/' | relative_url }}">Browse the tutorials</a> <a class="button ghost" href="{{ '/actors/' | relative_url }}">See Actors and prices</a></p>
 </section>
 
-Each tool is an [Apify](https://apify.com) Actor, **paid per result** (pay per event) on your own Apify account. Every card shows the real price, so you can estimate the cost before you run anything.
+Each tool is an [Apify](https://apify.com?fpr=2vk49s) Actor, **paid per result** (pay per event) on your own Apify account. Every card shows the real price, so you can estimate the cost before you run anything.
 
 ## Tutorials and Actors
 

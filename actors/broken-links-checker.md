@@ -8,7 +8,7 @@ permalink: /actors/broken-links-checker/
 
 Reads your pages, collects every link and checks each target once: HTTP status, every redirect hop, loops, DNS, timeout and TLS errors. In monitoring mode (`onlyNew`) a scheduled run returns only the problems not reported before.
 
-- **Apify Store page:** [apify.com/brainsower/broken-links-checker](https://apify.com/brainsower/broken-links-checker)
+- **Apify Store page:** [apify.com/brainsower/broken-links-checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)
 - **API id:** `brainsower~broken-links-checker`
 - **Tutorial:** [step-by-step guide](/tutorials/broken-links-checker/)
 

@@ -9,7 +9,7 @@ layout_type: article
 
 New landing pages, pricing pages, integrations and blog posts are often the first public sign of a competitor's next move. Most websites list every public page in an **XML sitemap** for search engines. If you compare that list every day, you see each new page the day it appears in the sitemap, without crawling the site.
 
-This tutorial uses **[Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert)**, an Apify Actor that reads public sitemaps, remembers the previous list and reports only the pages that are new (or removed).
+This tutorial uses **[Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)**, an Apify Actor that reads public sitemaps, remembers the previous list and reports only the pages that are new (or removed).
 
 ## What you need
 
@@ -92,6 +92,10 @@ Example: 5 domains checked every day with no new page = 5 × $0.002 = **$0.01 pe
 - Watch the competitor's blog feed too: [RSS to JSON with new-item alerts](/tutorials/rss-to-json-new-items/).
 - Know when their domain is posted on Hacker News: [Hacker News alerts](/tutorials/hacker-news-alerts/).
 
-**Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert)
+**Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)
 
-> **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets).

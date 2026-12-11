@@ -8,7 +8,7 @@ permalink: /actors/competitor-new-pages-alert/
 
 Watches the XML sitemaps of competitor websites and reports only the pages that are new (or removed) since the previous run, with path filters and a JSON webhook.
 
-- **Apify Store page:** [apify.com/brainsower/competitor-new-pages-alert](https://apify.com/brainsower/competitor-new-pages-alert)
+- **Apify Store page:** [apify.com/brainsower/competitor-new-pages-alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)
 - **API id:** `brainsower~competitor-new-pages-alert`
 - **Tutorial:** [step-by-step guide](/tutorials/competitor-new-pages-alert/)
 

@@ -39,7 +39,7 @@ linkchecker --check-extern -ocsv https://www.example.com/ > links.csv
 
 ## Method 4: Broken Link & Redirect Checker on Apify
 
-**[Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker)** is an Apify Actor made for exactly this report. It reads the pages of **your** site (a start page, a list of pages or your sitemap), collects every link, checks each target **once**, and returns one row per problem. The result is stored in a dataset that you can download as CSV, Excel, JSON or HTML, or fetch by API.
+**[Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)** is an Apify Actor made for exactly this report. It reads the pages of **your** site (a start page, a list of pages or your sitemap), collects every link, checks each target **once**, and returns one row per problem. The result is stored in a dataset that you can download as CSV, Excel, JSON or HTML, or fetch by API.
 
 Only use it on sites you own or manage: it respects `robots.txt`, uses no proxy and does not disguise itself.
 
@@ -140,10 +140,14 @@ The Actor is polite: about one request per second to your site and one every two
 - Step-by-step tutorial with all options: [Find broken links and redirect chains on your website](/tutorials/broken-links-checker/).
 - Get the list of every URL of your site first: [Export all URLs from a sitemap](/tutorials/sitemap-url-inventory-diff/).
 
-**Actor page:** [Broken Link & Redirect Checker on the Apify Store](https://apify.com/brainsower/broken-links-checker)
+**Actor page:** [Broken Link & Redirect Checker on the Apify Store](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)
 
-> **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 Need it set up for you? See [services](/services/).
 
 Prefer a ready-made report? [Order a broken link audit](/services/#broken-link-audit).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+**Need it done for you?** We can run the check and send you the report: [see the Fiverr offer](https://www.fiverr.com/s/RVBGk7l).

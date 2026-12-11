@@ -14,7 +14,7 @@ This site is published by BrainSower, the maker of these Actors, which are on th
 
 ## How pricing works
 
-All Actors use Apify's **pay-per-event** pricing: you pay for results (one new page, one new feed item, one PDF page, one page checked, one link verified…) and, for most Actors, for each source read, at the prices shown on the Actor page. Platform usage is included in these prices and there is no start fee. Costs are charged to **your Apify account**; check your plan and its included credit on [apify.com/pricing](https://apify.com/pricing).
+All Actors use Apify's **pay-per-event** pricing: you pay for results (one new page, one new feed item, one PDF page, one page checked, one link verified…) and, for most Actors, for each source read, at the prices shown on the Actor page. Platform usage is included in these prices and there is no start fee. Costs are charged to **your Apify account**; check your plan and its included credit on [apify.com/pricing](https://apify.com/pricing?fpr=2vk49s).
 
 | Actor | What you pay for (prices checked on 2026-12-07) |
 |---|---|
@@ -45,3 +45,7 @@ Prices can change: **the Actor page on the Apify Store is the reference**. A sou
 ## Support
 
 Questions and bug reports: open an issue on the Actor page on the Apify Store. For the example clients, open an issue in their repository.
+
+<h2 id="affiliate-links">Affiliate links</h2>
+
+Links to Apify on this site include our referral code. If you create an Apify account through them, BrainSower may receive a commission from Apify, at no extra cost to you. Prices are the same with or without the code.

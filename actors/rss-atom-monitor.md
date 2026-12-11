@@ -8,7 +8,7 @@ permalink: /actors/rss-atom-monitor/
 
 Reads RSS 2.0, Atom 1.0 and RSS 1.0 feeds, remembers what it already returned, and outputs only new items as JSON, with include/exclude keyword filters.
 
-- **Apify Store page:** [apify.com/brainsower/rss-atom-monitor](https://apify.com/brainsower/rss-atom-monitor)
+- **Apify Store page:** [apify.com/brainsower/rss-atom-monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)
 - **API id:** `brainsower~rss-atom-monitor`
 - **Tutorial:** [step-by-step guide](/tutorials/rss-to-json-new-items/)
 

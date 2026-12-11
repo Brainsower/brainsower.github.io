@@ -9,7 +9,7 @@ layout_type: article
 
 Every public tender above the EU thresholds is published on **TED** (Tenders Electronic Daily), about 3,000 notices per working day. If you sell to the public sector, you need the few notices that match **your CPV codes, your countries and your deal size**, and only the ones you have not seen yet.
 
-This tutorial uses **[EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor)**, an Apify Actor that queries the official TED Search API (no API key, no scraping) and returns clean, flat JSON.
+This tutorial uses **[EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s)**, an Apify Actor that queries the official TED Search API (no API key, no scraping) and returns clean, flat JSON.
 
 ## What you need
 
@@ -90,6 +90,10 @@ Example: one monitor run on working days (about 22 runs a month) costs about **$
 - Notices published before eForms (November 2023) have fewer fields.
 - Data source: TED — Publications Office of the European Union. The Actor is not affiliated with the European Union. TED states that notices can be freely reused, with the source mentioned.
 
-**Actor page:** [EU Tenders (TED) Monitor on the Apify Store](https://apify.com/brainsower/eu-tenders-ted-monitor)
+**Actor page:** [EU Tenders (TED) Monitor on the Apify Store](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s)
 
-> **Try it on Apify:** [EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets).

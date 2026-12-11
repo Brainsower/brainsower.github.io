@@ -9,7 +9,7 @@ layout_type: article
 
 Testing one page at a time in a validator does not scale to a shop with 500 products or a blog with 300 articles. Structured data (JSON-LD, Microdata, RDFa) breaks quietly: a template change drops a `price`, a stray comma invalidates a whole JSON-LD block, and nobody notices until the rich results disappear.
 
-This tutorial uses **[Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator)**, an Apify Actor that reads your pages, extracts the structured data and lists what is missing or malformed, page by page and per domain.
+This tutorial uses **[Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)**, an Apify Actor that reads your pages, extracts the structured data and lists what is missing or malformed, page by page and per domain.
 
 ## What you need
 
@@ -94,6 +94,8 @@ Examples: 100 pages cost $0.30; a run of 500 pages, the default maximum, costs a
 - Want to know when new pages appear on a site? See [Competitor new pages alert](/tutorials/competitor-new-pages-alert/).
 - Checking links rather than markup? See [Find broken links and redirect chains](/tutorials/broken-links-checker/).
 
-**Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator)
+**Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)
 
-> **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).

@@ -8,7 +8,7 @@ permalink: /actors/merge-dedup-datasets/
 
 Combines several Apify datasets into one clean dataset: deduplication on one or more fields (keep first or last), filters without code, keep/drop/rename fields, then export as CSV, JSON, Excel, XML or HTML.
 
-- **Apify Store page:** [apify.com/brainsower/merge-dedup-datasets](https://apify.com/brainsower/merge-dedup-datasets)
+- **Apify Store page:** [apify.com/brainsower/merge-dedup-datasets](https://apify.com/brainsower/merge-dedup-datasets?fpr=2vk49s)
 - **API id:** `brainsower~merge-dedup-datasets`
 - **Tutorial:** [step-by-step guide](/tutorials/merge-dedup-datasets/)
 

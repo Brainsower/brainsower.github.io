@@ -8,7 +8,7 @@ permalink: /actors/sitemap-url-inventory-diff/
 
 Reads robots.txt and sitemaps (indexes, gzip, plain text), lists every URL (inventory mode) or only the URLs added or removed since the last run (diff mode).
 
-- **Apify Store page:** [apify.com/brainsower/sitemap-url-inventory-diff](https://apify.com/brainsower/sitemap-url-inventory-diff)
+- **Apify Store page:** [apify.com/brainsower/sitemap-url-inventory-diff](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s)
 - **API id:** `brainsower~sitemap-url-inventory-diff`
 - **Tutorial:** [step-by-step guide](/tutorials/sitemap-url-inventory-diff/)
 

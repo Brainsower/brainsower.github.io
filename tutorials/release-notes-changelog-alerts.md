@@ -9,7 +9,7 @@ layout_type: article
 
 Dependencies ship new versions all the time, and the changelog you care about is spread across PyPI, GitLab and vendor blogs. This tutorial sets up one watch that returns **only the releases that are new since the last run**, with a normalized version number, so you can filter out pre-releases or keep only major versions.
 
-It uses **[Release Notes & Changelog Monitor](https://apify.com/brainsower/release-notes-monitor)**, an Apify Actor that reads public, machine-readable release feeds.
+It uses **[Release Notes & Changelog Monitor](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s)**, an Apify Actor that reads public, machine-readable release feeds.
 
 > **GitHub is not supported.** GitHub's `robots.txt` disallows `.atom` feeds for robots and its acceptable-use policy restricts automated collection, so the Actor refuses GitHub URLs with an explanation.
 
@@ -65,6 +65,10 @@ Example: 20 packages or projects checked daily cost **$0.01 per day** (about $0.
 
 - For feeds that are not release feeds, use [RSS to JSON with new-item alerts](/tutorials/rss-to-json-new-items/).
 
-**Actor page:** [Release Notes & Changelog Monitor on the Apify Store](https://apify.com/brainsower/release-notes-monitor)
+**Actor page:** [Release Notes & Changelog Monitor on the Apify Store](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s)
 
-> **Try it on Apify:** [Release Notes & Changelog Monitor](https://apify.com/brainsower/release-notes-monitor) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Release Notes & Changelog Monitor](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/vroops/set-up-website-change-alerts-and-public-data-extraction-to-csv-or-sheets).

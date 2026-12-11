@@ -7,7 +7,7 @@ layout_type: article
 
 # How to take screenshots and PDFs of many web pages
 
-Taking one screenshot by hand is easy. Taking 200, every week, on desktop and mobile, with the same size each time, is not. This tutorial uses **[Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf)**, an Apify Actor that turns a list of URLs into image and PDF files, with a direct link to each file.
+Taking one screenshot by hand is easy. Taking 200, every week, on desktop and mobile, with the same size each time, is not. This tutorial uses **[Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s)**, an Apify Actor that turns a list of URLs into image and PDF files, with a direct link to each file.
 
 ## What you need
 
@@ -83,6 +83,8 @@ Example: 100 pages, each as viewport + full page + PDF = 300 captures = $1.10. S
 - [Find broken links on your website](/tutorials/broken-links-checker/)
 - [Validate Schema.org structured data on all your pages](/tutorials/schema-org-structured-data-validator/)
 
-**Actor page:** [Website Screenshot & PDF on the Apify Store](https://apify.com/brainsower/website-screenshot-pdf)
+**Actor page:** [Website Screenshot & PDF on the Apify Store](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s)
 
-> **Try it on Apify:** [Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
