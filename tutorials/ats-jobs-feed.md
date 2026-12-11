@@ -108,7 +108,7 @@ The Actor stores, **for each company board**, the list of jobs seen at the last 
 
 Extend the list to 50 lines the same way. Day 1 returns the baseline (all open jobs); from day 2, you get only what was published since the previous run. In a real test on 8 companies, the first run read 1,128 open jobs in about 6 seconds, and a second run right after returned **0 new and 0 removed jobs**: no false alarms.
 
-If you only want a fresh start without the initial flood, add `"postedWithinDays": 7` or `"maxJobsPerCompany": 20` to the first run.
+If you only want a fresh start without the initial flood, add `"postedWithinDays": 7` to the first run: older jobs are skipped for good. `"maxJobsPerCompany": 20` only spreads the backlog: jobs over the cap stay "new" and come (and are charged) in the next runs.
 
 ## Step 5: filters
 
@@ -163,7 +163,7 @@ Prices as set for the Actor in December 2026 (the Actor page is the reference).
 | Day 2, 12 new jobs among your 50 companies, 3 closed | 12 new + 3 removed | $0.012 |
 | A quiet day | 0 | $0 (platform usage only) |
 
-Use `maxJobsPerCompany` and Apify's **Maximum cost per run** to cap the first run.
+Use `postedWithinDays` to skip older jobs, and Apify's **Maximum cost per run** to cap what one run can cost (`maxJobsPerCompany` caps a run too, but the jobs over the cap come in the next runs).
 
 ## Good to know
 
