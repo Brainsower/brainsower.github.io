@@ -121,3 +121,13 @@
   actor: "/actors/tech-stack-detector/"
   tutorial: "/tutorials/tech-stack-detector/"
   tutorial_title: "Find which technologies a website uses (and track when they change)"
+- name: "Image Converter & Compressor"
+  promise: "Convert and compress images in bulk to WebP, AVIF, JPEG or PNG, resize them and remove EXIF."
+  price: "$0.002 / converted image (up to 25 MB)"
+  slug: "image-compressor-converter"
+  apify_id: "image-compressor-converter"
+  price_value: 0.002
+  public: false
+  actor: "/actors/image-compressor-converter/"
+  tutorial: "/tutorials/image-compressor-converter/"
+  tutorial_title: "Convert and compress images in bulk (WebP, AVIF, JPEG, PNG)"
