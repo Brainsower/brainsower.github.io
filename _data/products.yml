@@ -117,7 +117,6 @@
   slug: "tech-stack-detector"
   apify_id: "tech-stack-detector"
   price_value: 0.0015
-  public: false
   actor: "/actors/tech-stack-detector/"
   tutorial: "/tutorials/tech-stack-detector/"
   tutorial_title: "Find which technologies a website uses (and track when they change)"
