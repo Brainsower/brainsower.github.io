@@ -1,6 +1,7 @@
 ---
 title: "Dataset Image & File Downloader: save the files linked in a dataset"
 description: "Downloads the images, PDFs and other files linked in your Apify datasets or URL lists, as separate files or ZIP, with a report per URL. Failed downloads are free."
+published: false  # Actor not public yet: remove this line when it is on the Apify Store
 permalink: /actors/dataset-image-file-downloader/
 ---
 

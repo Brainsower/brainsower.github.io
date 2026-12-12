@@ -1,6 +1,7 @@
 ---
 title: "Extract text from many images at once (bulk OCR to text and Markdown)"
 description: "Read the text of hundreds of images in one run: URLs, an Apify dataset or uploaded files. Plain text, Markdown, language and confidence per image, with a clear cost and the limits of OCR."
+published: false  # Actor not public yet: remove this line when it is on the Apify Store
 permalink: /tutorials/image-ocr-text-extractor/
 layout_type: article
 ---

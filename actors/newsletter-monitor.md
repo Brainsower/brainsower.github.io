@@ -1,6 +1,7 @@
 ---
 title: "Newsletter Monitor: new articles from Substack, Ghost and Beehiiv as LLM-ready Markdown"
 description: "Get only the new articles of the newsletters you follow, from their public feeds, as clean Markdown. Paid previews flagged. No author names, comments or subscriber data. $0.001 per new article."
+published: false  # Actor not public yet: remove this line when it is on the Apify Store
 permalink: /actors/newsletter-monitor/
 ---
 

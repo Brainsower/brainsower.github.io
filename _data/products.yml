@@ -87,7 +87,6 @@
   slug: "website-screenshot-pdf"
   apify_id: "website-screenshot-pdf"
   price_value: 0.003
-  public: false
   actor: "/actors/website-screenshot-pdf/"
   tutorial: "/tutorials/website-screenshot-pdf/"
   tutorial_title: "Take screenshots and PDFs of many web pages in one run"
@@ -97,7 +96,6 @@
   slug: "merge-dedup-datasets"
   apify_id: "merge-dedup-datasets"
   price_value: 0.0002
-  public: false
   actor: "/actors/merge-dedup-datasets/"
   tutorial: "/tutorials/merge-dedup-datasets/"
   tutorial_title: "Merge and deduplicate Apify datasets: filter, rename fields, export CSV"

@@ -1,6 +1,7 @@
 ---
 title: "Get the new articles of your newsletters (Substack, Ghost, Beehiiv) as Markdown"
 description: "Follow Substack, Ghost and Beehiiv newsletters and receive only the new articles, as clean LLM-ready Markdown, on a schedule. Paid previews flagged, no author names, comments or subscriber data."
+published: false  # Actor not public yet: remove this line when it is on the Apify Store
 permalink: /tutorials/newsletter-monitor/
 layout_type: article
 product: "newsletter-monitor"

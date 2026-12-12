@@ -1,6 +1,7 @@
 ---
 title: "Bulk Lighthouse Audit & Performance Regression Alerts: Lighthouse on many URLs, no API key"
 description: "Run Google Lighthouse on a list of URLs: performance, accessibility, best practices and SEO scores, Core Web Vitals, page weight and top fixes. No Google API key or quota. Optional tracking flags score drops between runs. Failed pages are free."
+published: false  # Actor not public yet: remove this line when it is on the Apify Store
 permalink: /actors/lighthouse-bulk-audit/
 ---
 

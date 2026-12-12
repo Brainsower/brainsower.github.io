@@ -1,6 +1,7 @@
 ---
 title: "Run Lighthouse on many URLs and get alerted when a score drops"
 description: "Audit a list of pages with Lighthouse without a Google API key or quota: scores, Core Web Vitals and top fixes per URL, then schedule regression tracking to catch pages that got slower or less accessible."
+published: false  # Actor not public yet: remove this line when it is on the Apify Store
 permalink: /tutorials/lighthouse-bulk-audit/
 layout_type: article
 product: "lighthouse-bulk-audit"

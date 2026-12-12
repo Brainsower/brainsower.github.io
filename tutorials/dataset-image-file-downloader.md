@@ -1,6 +1,7 @@
 ---
 title: "Download all images and files from an Apify dataset (ZIP or separate files)"
 description: "Save the images, PDFs and other files linked in an Apify dataset: pick the dataset, choose the URL fields or auto-detection, get separate files or ZIP, read the report, resume a run."
+published: false  # Actor not public yet: remove this line when it is on the Apify Store
 permalink: /tutorials/dataset-image-file-downloader/
 layout_type: article
 product: "dataset-image-file-downloader"

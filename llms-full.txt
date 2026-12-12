@@ -1520,13 +1520,175 @@ Use **Max images to convert** or **Maximum cost per run** to cap spending: the r
 
 ### Related tutorials
 
-- Need the images first? [Download all images and files from a dataset](https://tools.brainsower.com/tutorials/dataset-image-file-downloader/), then convert them.
 - Several scrapes with overlapping rows? [Merge and deduplicate datasets](https://tools.brainsower.com/tutorials/merge-dedup-datasets/) before converting.
 - Need the page links first? [Export all URLs from a sitemap](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/).
 
 **Actor page:** [Image Converter & Compressor on the Apify Store](https://apify.com/brainsower/image-compressor-converter?fpr=2vk49s)
 
 > **Try it on Apify:** [Image Converter & Compressor](https://apify.com/brainsower/image-compressor-converter?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
+
+---
+
+# Merge and deduplicate Apify datasets: filter, rename fields, export CSV
+
+Source: https://tools.brainsower.com/tutorials/merge-dedup-datasets/
+
+## How to merge and deduplicate Apify datasets
+
+You ran the same scraper several times and now you have five datasets with overlapping rows. You want **one clean dataset**: no duplicates, only the rows you care about, the fields you need, ready to download as CSV or JSON.
+
+This tutorial does that with **[Merge, Deduplicate & Transform Datasets](https://apify.com/brainsower/merge-dedup-datasets?fpr=2vk49s)**, an Apify Actor that reads your datasets page by page and writes one new dataset. Nothing is written back to your source datasets.
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- Two or more datasets in that account, for example the results of several runs of the same Actor.
+
+### Step 1: pick your datasets
+
+Open the Actor and click **Try for free**. The input is prefilled with six sample rows (two are duplicates), so you can run it once and see the result before using your own data.
+
+In **Datasets to merge**, use the **dataset picker** and select your datasets. They are read in the order you pick them.
+
+**Why use the picker instead of pasting IDs?** The Actor runs with *limited permissions*: it cannot read everything in your account, only what you explicitly give it. Selecting a dataset in the picker grants read access to that dataset, for this run only. If you type an ID of a private dataset instead, Apify refuses the read and the run stops with a clear message. (Datasets that are readable by anyone with the ID can go in `datasetUrls`, as an ID, `username~dataset-name` or a dataset URL.)
+
+### Step 2: choose how to deduplicate
+
+Enter the field(s) that identify a row in **Deduplicate by fields**. Rows with the same values in **all** these fields are duplicates. Use dots for nested fields (`address.city`).
+
+```json
+{
+  "dedupFields": ["url"],
+  "keep": "last",
+  "trimWhitespace": true,
+  "caseInsensitive": true
+}
+```
+
+- **One field or several**: `["url"]`, or `["sku", "country"]` to treat a product as a duplicate only if both match.
+- **Keep first or last**: `first` keeps the earliest occurrence. `last` keeps the most recent one, which is what you want when later runs have fresher data. The row stays at its reading position; only the last occurrence per key is written. (`last` reads the datasets twice, see [cost](#what-it-costs).)
+- **Whitespace and case**: with the two options above, `" A-100 "`, `"a-100"` and `"A-100"` count as the same value. The output keeps the original text.
+- **Rows without a key**: if all the deduplication fields are empty, the row is kept and never counted as a duplicate of another empty one. The summary reports how many.
+- **Just audit**: set `output` to `duplicates` to get only the rows that would be removed.
+
+Leave `dedupFields` empty to only merge.
+
+### Step 3: filter rows, no code
+
+Filters are conditions on a field. Rows must match all of them (`AND`) or any of them (`OR`, via `filterMode`). They are applied **before** deduplication.
+
+```json
+{
+  "filters": [
+    { "field": "price", "operator": "lessThan", "value": 100 },
+    { "field": "title", "operator": "isNotEmpty" }
+  ]
+}
+```
+
+Operators: `equals`, `notEquals`, `contains` (text, or a value inside a list), `notContains`, `startsWith`, `endsWith`, `isEmpty`, `isNotEmpty`, `greaterThan`, `greaterOrEqual`, `lessThan`, `lessOrEqual` (numbers, also when stored as text, and ISO dates) and `matchesRegex`. Text comparisons ignore case unless you add `"caseSensitive": true`.
+
+### Step 4: keep, drop and rename fields
+
+```json
+{
+  "fields": ["url", "title", "price"],
+  "renameFields": { "title": "product_name" },
+  "sourceField": "_source"
+}
+```
+
+- `fields` keeps only these fields; `omitFields` drops some instead.
+- `renameFields` changes column names, handy before importing into another tool.
+- `sourceField` adds the ID of the source dataset to every row, so you can tell where each row came from.
+
+### Step 5: run and export
+
+Run the Actor, then open the **Output** tab. The merged rows are in the run's default dataset, in the order of your source datasets. Use the standard **Export** button to download **CSV, JSON, Excel, XML or HTML**, or read the dataset through the API.
+
+A summary is saved in the `OUTPUT` record of the key-value store:
+
+```json
+{
+  "read": 484, "output": 284, "duplicates": 200, "filteredOut": 0,
+  "invalid": 0, "noKey": 0, "stoppedBy": null,
+  "sources": [{ "id": "…", "itemCount": 200, "read": 200 }]
+}
+```
+
+If a dataset ID is wrong, a dataset is not shared with the run or a filter is invalid, the run stops **before writing anything** and tells you what to fix.
+
+### Full input example
+
+```json
+{
+  "datasetIds": ["<your dataset ID>", "<another dataset ID>"],
+  "dedupFields": ["url"],
+  "keep": "last",
+  "caseInsensitive": true,
+  "filters": [
+    { "field": "price", "operator": "lessThan", "value": 100 },
+    { "field": "title", "operator": "isNotEmpty" }
+  ],
+  "fields": ["url", "title", "price"],
+  "renameFields": { "title": "product_name" },
+  "sourceField": "_source",
+  "maxOutputRows": 100000
+}
+```
+
+### Automation recipe
+
+- **Schedule**: save the input as a task and add a **Schedule** to rebuild the clean dataset after your scraper runs.
+- **Make, Zapier, n8n**: trigger on *Actor run finished*, then fetch the dataset items of the merge run and send them to a sheet, a database or a CRM.
+- **Another Actor**: pass the output dataset to the next Actor in your pipeline.
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~merge-dedup-datasets/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"items": [{"sku": "A-100", "name": "Desk lamp"}, {"sku": "A-100", "name": "Desk lamp"}, {"sku": "A-101", "name": "Chair"}], "dedupFields": ["sku"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"sku": "A-100", "name": "Desk lamp"}
+{"sku": "A-101", "name": "Chair"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
+
+### What it costs
+
+Pay per event, no start fee. Prices as set for the Actor on 2026-12-10 (the Actor page is the reference):
+
+- **$0.0002 per row written** to the output dataset. Rows removed as duplicates or filtered out are not charged as output.
+- **$0.001 per block of 1,000 rows read** (each started block counts). With `keep: last` the datasets are read twice; the first pass only loads the key fields.
+
+Example: three datasets of about 3,300 rows each (10,000 rows read, a single pass) with 8,000 unique rows written cost 8,000 × $0.0002 + about 12 blocks × $0.001 = **about $1.61**. Rows you paste in `items` are not counted as reads. Use `maxOutputRows` or **Maximum cost per run** to cap spending: the run stops cleanly when the cap is reached.
+
+### Limits to know
+
+- The result goes to the run's default dataset. Writing into an existing dataset is not supported in this version.
+- Memory grows with the number of distinct keys (about 100 bytes each). The default 512 MB is enough for a few million unique keys; raise the memory for more.
+- Deduplication is exact on the chosen fields (after the optional trim and case normalisation). It does not match "similar" rows.
+
+### Related tutorials
+
+- Collecting URLs first? [Export all URLs from a sitemap](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/) gives you a dataset to merge and compare.
+- Exporting audit results from several sites? [Find broken links and export them to CSV](https://tools.brainsower.com/guides/find-broken-links-export-csv/), then merge the runs.
+- Watching feeds? [RSS to JSON, new items only](https://tools.brainsower.com/tutorials/rss-to-json-new-items/).
+
+**Actor page:** [Merge, Deduplicate & Transform Datasets on the Apify Store](https://apify.com/brainsower/merge-dedup-datasets?fpr=2vk49s)
+
+> **Try it on Apify:** [Merge, Deduplicate & Transform Datasets](https://apify.com/brainsower/merge-dedup-datasets?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
@@ -3152,5 +3314,114 @@ A 100-page sample costs $0.30, and the default maximum of 500 pages costs at mos
 > **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 Need it set up for you? See [services](https://tools.brainsower.com/services/).
+
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
+
+---
+
+# Take screenshots and PDFs of many web pages in one run (full page, element, mobile)
+
+Source: https://tools.brainsower.com/tutorials/website-screenshot-pdf/
+
+## How to take screenshots and PDFs of many web pages
+
+Taking one screenshot by hand is easy. Taking 200, every week, on desktop and mobile, with the same size each time, is not. This tutorial uses **[Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s)**, an Apify Actor that turns a list of URLs into image and PDF files, with a direct link to each file.
+
+### What you need
+
+- An Apify account (the run is billed to it, see [cost](#what-it-costs)).
+- URLs of pages you own or are allowed to capture.
+
+### Step 1: give it URLs and pick formats
+
+```json
+{
+  "urls": ["https://example.com/", "https://example.com/pricing"],
+  "formats": ["viewport", "fullPage", "pdf"],
+  "device": "desktop",
+  "imageType": "png"
+}
+```
+
+- `viewport`: the visible area. `fullPage`: the whole page, cut at `maxFullPageHeight` (default 15 000 px, flagged `truncated: true`). `element`: one element picked by `elementSelector` (`#pricing`, `.hero`). `pdf`: print version.
+- `device`: `desktop` (1280×800), `desktop-hd`, `laptop`, `tablet`, `mobile`, or `custom` width, height and pixel density.
+
+### Step 2: read the result
+
+One dataset row per URL, with a link to each file:
+
+```json
+{
+  "url": "https://example.com/",
+  "status": "ok",
+  "httpStatus": 200,
+  "captures": [
+    { "format": "viewport", "url": "https://api.apify.com/v2/key-value-stores/…/records/example-com-viewport.png", "width": 1280, "height": 800 },
+    { "format": "pdf", "url": "…-pdf.pdf", "pages": 2 }
+  ],
+  "failedCaptures": []
+}
+```
+
+`status` is `ok`, `partial` (some formats made), `failed`, `blocked` or `skipped`. The `OUTPUT` record has a summary: counts per status and format, error codes, billable captures.
+
+### Make the capture clean
+
+- **Cookie banners** are hidden with CSS by default. Nothing is accepted or refused for you. Add your own selectors in `hideSelectors` to hide chat widgets or popups.
+- **Lazy images**: the Actor scrolls once before a full-page capture or PDF. Add `waitForSelector` or `delaySecs` for pages that render late.
+- **Retina**: `deviceScaleFactor` 2 gives sharper images with four times more pixels and bigger files. Use `imageType: jpeg` for smaller files.
+
+### Automation recipe
+
+- **Weekly visual archive**: save the input as a task and add a **Schedule** (for example `0 7 * * 1`).
+- **Make, Zapier, n8n**: trigger on *Actor run finished*, fetch the dataset items and use the file links.
+- **Code**: call the Actor with the Apify API, see the [example clients](https://tools.brainsower.com/actors/).
+
+### Call it from code
+
+One synchronous call starts the Actor, waits for the end of the run and returns the dataset items. Put your Apify API token in the `APIFY_TOKEN` environment variable (Apify Console, Settings, API and Integrations). The run is billed to your account, see [what it costs](#what-it-costs).
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/brainsower~website-screenshot-pdf/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"urls": ["https://example.com/"], "formats": ["viewport"]}'
+```
+
+Output, one item per line (shortened, real run of 2026-12-11):
+
+```json
+{"url": "https://example.com/", "status": "ok", "httpStatus": 200, "title": "Example Domain"}
+```
+
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
+
+### What it costs
+
+Pay per event, fixed price per **successful** capture, no start fee (the Actor page is the reference if prices change):
+
+- Viewport or element screenshot: **$0.003**
+- Full-page screenshot or PDF: **$0.004**
+- Failed, blocked and robots.txt-skipped pages are **free**.
+
+Example: 100 pages, each as viewport + full page + PDF = 300 captures = $1.10. Set **Maximum cost per run** to cap spending.
+
+### Limits to know
+
+- It captures only the pages you give it. It does not crawl.
+- It **never bypasses** a block: 401, 403, 429, CAPTCHA or bot challenge give `blocked` and are free. No proxy, no browser disguise, no login, no paywall bypass.
+- It respects robots.txt by default and waits 1 s between pages of the same site.
+- Sites that detect phones from the User-Agent may still serve the desktop layout in `mobile` mode.
+- Very heavy pages can exceed the 30 s limit with the default 1 GB. Raise the memory or `pageTimeoutSecs`.
+- Pages with an almost empty body or an error page served with HTTP 200 are reported as `failed` and not charged.
+
+### Related tutorials
+
+- [Find broken links on your website](https://tools.brainsower.com/tutorials/broken-links-checker/)
+- [Validate Schema.org structured data on all your pages](https://tools.brainsower.com/tutorials/schema-org-structured-data-validator/)
+
+**Actor page:** [Website Screenshot & PDF on the Apify Store](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s)
+
+> **Try it on Apify:** [Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).

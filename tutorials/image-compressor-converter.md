@@ -146,7 +146,6 @@ Use **Max images to convert** or **Maximum cost per run** to cap spending: the r
 
 ## Related tutorials
 
-- Need the images first? [Download all images and files from a dataset](/tutorials/dataset-image-file-downloader/), then convert them.
 - Several scrapes with overlapping rows? [Merge and deduplicate datasets](/tutorials/merge-dedup-datasets/) before converting.
 - Need the page links first? [Export all URLs from a sitemap](/tutorials/sitemap-url-inventory-diff/).
 

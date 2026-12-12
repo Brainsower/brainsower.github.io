@@ -1,5 +1,5 @@
 <div class="cards">
-{%- for p in site.data.products %}
+{%- for p in site.data.products %}{%- if p.public == false %}{% continue %}{%- endif %}
   <article class="card">
     <h3>{{ p.name | escape }}</h3>
     <p>{{ p.promise | escape }}</p>
