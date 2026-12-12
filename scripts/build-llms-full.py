@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerates llms-full.txt (full tutorial text in Markdown). Run from the repo root after editing tutorials."""
 import re,glob,yaml
-BASE='https://brainsower.github.io'
+BASE='https://tools.brainsower.com'
 prods={p['slug']:p for p in yaml.safe_load(open('_data/products.yml'))}
 out=['# BrainSower Monitoring: full tutorials','',
  '> Full text of the tutorials for the BrainSower Actors on the Apify Store. Index: '+BASE+'/llms.txt','']

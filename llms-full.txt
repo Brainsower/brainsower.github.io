@@ -1,12 +1,12 @@
 # BrainSower Monitoring: full tutorials
 
-> Full text of the tutorials for the BrainSower Actors on the Apify Store. Index: https://brainsower.github.io/llms.txt
+> Full text of the tutorials for the BrainSower Actors on the Apify Store. Index: https://tools.brainsower.com/llms.txt
 
 ---
 
 # Track new job postings at 50 companies (Greenhouse, Lever, Ashby) every day
 
-Source: https://brainsower.github.io/tutorials/ats-jobs-feed/
+Source: https://tools.brainsower.com/tutorials/ats-jobs-feed/
 
 ## How to get the new job postings of 50 companies, every morning
 
@@ -147,7 +147,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/brainsower~ats-jobs-feed/run-sync
   -d '{"companies": ["greenhouse:stripe", "lever:palantir", "ashby:ramp"], "maxJobsPerCompany": 5}'
 ```
 
-A synchronous call times out after 300 seconds; for a long list, start the Actor with `/runs` and read the dataset when it ends. See also the [example clients](https://brainsower.github.io/actors/#example-code). The output is compact JSON with plain-text descriptions, convenient to feed to your own scripts or LLM pipelines.
+A synchronous call times out after 300 seconds; for a long list, start the Actor with `/runs` and read the dataset when it ends. See also the [example clients](https://tools.brainsower.com/actors/#example-code). The output is compact JSON with plain-text descriptions, convenient to feed to your own scripts or LLM pipelines.
 
 ### What it costs
 
@@ -176,21 +176,21 @@ Use `postedWithinDays` to skip older jobs, and Apify's **Maximum cost per run** 
 
 ### Related tutorials
 
-- Watch a competitor's website itself: [Get an alert when a competitor publishes a new page](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
-- Follow product announcements: [Get alerts for new releases](https://brainsower.github.io/tutorials/release-notes-changelog-alerts/).
-- Follow any blog or news feed: [RSS and Atom: new items only](https://brainsower.github.io/tutorials/rss-to-json-new-items/).
+- Watch a competitor's website itself: [Get an alert when a competitor publishes a new page](https://tools.brainsower.com/tutorials/competitor-new-pages-alert/).
+- Follow product announcements: [Get alerts for new releases](https://tools.brainsower.com/tutorials/release-notes-changelog-alerts/).
+- Follow any blog or news feed: [RSS and Atom: new items only](https://tools.brainsower.com/tutorials/rss-to-json-new-items/).
 
 **Actor page:** [ATS Job Postings Feed on the Apify Store](https://apify.com/brainsower/ats-jobs-feed?fpr=2vk49s)
 
 > **Try it on Apify:** [ATS Job Postings Feed](https://apify.com/brainsower/ats-jobs-feed?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # Find broken links and redirect chains on your website
 
-Source: https://brainsower.github.io/tutorials/broken-links-checker/
+Source: https://tools.brainsower.com/tutorials/broken-links-checker/
 
 ## How to find broken links and redirect chains on your website
 
@@ -255,7 +255,7 @@ With `onlyNew`, the first run returns every current problem, which is your basel
 - **Slack or e-mail**: on the task page open *Integrations*, pick *Run succeeded*. With `onlyNew`, a run that returns rows means new broken links.
 - **Webhook / n8n / Make / Zapier**: trigger on *Actor run finished*, fetch the dataset items and notify only when there is at least one.
 - **Google Sheets**: through Make or Zapier, one row per problem with its `foundOn` pages.
-- **Code**: call the Actor through the Apify API, see the [example clients](https://brainsower.github.io/actors/#example-code).
+- **Code**: call the Actor through the Apify API, see the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### Call it from code
 
@@ -274,7 +274,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"url": "https://www.sitemaps.org/this-page-does-not-exist", "status": "broken", "httpStatus": 404, "errorCode": "http-404", "linkType": "listed"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -295,18 +295,18 @@ Example: a site of 100 pages with 2,000 unique links costs about $0.10 + $1.00 =
 
 ### Related tutorials
 
-- Comparing methods first? Read [how to find broken links on a whole website and export them to CSV](https://brainsower.github.io/guides/find-broken-links-export-csv/).
-- Want the full list of URLs of a site first? See [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
-- Auditing markup too? See [Validate Schema.org structured data](https://brainsower.github.io/tutorials/schema-org-structured-data-validator/).
-- Want to know when a competitor publishes a page? See [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
+- Comparing methods first? Read [how to find broken links on a whole website and export them to CSV](https://tools.brainsower.com/guides/find-broken-links-export-csv/).
+- Want the full list of URLs of a site first? See [Export all URLs from a sitemap](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/).
+- Auditing markup too? See [Validate Schema.org structured data](https://tools.brainsower.com/tutorials/schema-org-structured-data-validator/).
+- Want to know when a competitor publishes a page? See [Competitor new pages alert](https://tools.brainsower.com/tutorials/competitor-new-pages-alert/).
 
 **Actor page:** [Broken Link & Redirect Checker on the Apify Store](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)
 
 > **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-Prefer a ready-made report? [Order a broken link audit](https://brainsower.github.io/services/#broken-link-audit).
+Prefer a ready-made report? [Order a broken link audit](https://tools.brainsower.com/services/#broken-link-audit).
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can run the check and send you the report: [see the Fiverr offer](https://www.fiverr.com/s/yedya4A).
 
@@ -314,7 +314,7 @@ Prefer a ready-made report? [Order a broken link audit](https://brainsower.githu
 
 # Get an alert when a competitor publishes a new page
 
-Source: https://brainsower.github.io/tutorials/competitor-new-pages-alert/
+Source: https://tools.brainsower.com/tutorials/competitor-new-pages-alert/
 
 ## How to get an alert when a competitor publishes a new page
 
@@ -399,7 +399,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"domain": "nodejs.org", "url": "https://nodejs.org/en/download", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -419,16 +419,16 @@ Example: 5 domains checked every day with no new page = 5 × $0.002 = **$0.01 pe
 
 ### Related tutorials
 
-- Comparing methods first? Read [how to find out when a competitor adds new pages](https://brainsower.github.io/guides/monitor-competitor-sitemap-new-pages/).
-- Need the full list of a site's URLs, not only alerts? See [Sitemap URL inventory and diff](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
-- Watch the competitor's blog feed too: [RSS to JSON with new-item alerts](https://brainsower.github.io/tutorials/rss-to-json-new-items/).
-- Know when their domain is posted on Hacker News: [Hacker News alerts](https://brainsower.github.io/tutorials/hacker-news-alerts/).
+- Comparing methods first? Read [how to find out when a competitor adds new pages](https://tools.brainsower.com/guides/monitor-competitor-sitemap-new-pages/).
+- Need the full list of a site's URLs, not only alerts? See [Sitemap URL inventory and diff](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/).
+- Watch the competitor's blog feed too: [RSS to JSON with new-item alerts](https://tools.brainsower.com/tutorials/rss-to-json-new-items/).
+- Know when their domain is posted on Hacker News: [Hacker News alerts](https://tools.brainsower.com/tutorials/hacker-news-alerts/).
 
 **Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)
 
 > **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
@@ -436,7 +436,7 @@ Example: 5 domains checked every day with no new page = 5 × $0.002 = **$0.01 pe
 
 # How to get alerted when pages disappear from a website's sitemap
 
-Source: https://brainsower.github.io/guides/detect-pages-removed-from-a-sitemap/
+Source: https://tools.brainsower.com/guides/detect-pages-removed-from-a-sitemap/
 
 ## How to get alerted when pages disappear from a website's sitemap
 
@@ -487,7 +487,7 @@ Output of the first run, which is the baseline (real run of 2026-12-12): the dat
 []
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -517,20 +517,20 @@ Pay per event, prices checked on 2026-12-07 on the Actor page:
 
 ### Related
 
-- [Competitor New Pages Alert tutorial](https://brainsower.github.io/tutorials/competitor-new-pages-alert/): new pages, filters, webhook
-- [How to find out when a competitor adds new pages](https://brainsower.github.io/guides/monitor-competitor-sitemap-new-pages/): three methods compared
+- [Competitor New Pages Alert tutorial](https://tools.brainsower.com/tutorials/competitor-new-pages-alert/): new pages, filters, webhook
+- [How to find out when a competitor adds new pages](https://tools.brainsower.com/guides/monitor-competitor-sitemap-new-pages/): three methods compared
 
 **Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)
 
 > **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # Monitor EU public tenders by CPV code (TED alerts)
 
-Source: https://brainsower.github.io/tutorials/eu-tenders-by-cpv-code/
+Source: https://tools.brainsower.com/tutorials/eu-tenders-by-cpv-code/
 
 ## How to monitor EU public tenders by CPV code
 
@@ -620,7 +620,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"noticeId": "864440-2026", "buyerCountry": "DEU", "mainCpv": "72000000", "publicationDate": "2026-12-11", "deadline": "2026-12-29", "tedUrl": "https://ted.europa.eu/en/notice/-/detail/864440-2026"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -642,7 +642,7 @@ Example: one monitor run on working days (about 22 runs a month) costs about **$
 
 > **Try it on Apify:** [EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
@@ -650,7 +650,7 @@ Example: one monitor run on working days (about 22 runs a month) costs about **$
 
 # How to export all URLs of a website to a CSV file
 
-Source: https://brainsower.github.io/guides/export-all-urls-of-a-website-to-csv/
+Source: https://tools.brainsower.com/guides/export-all-urls-of-a-website-to-csv/
 
 ## How to export all URLs of a website to a CSV file
 
@@ -710,7 +710,7 @@ Output (shortened, real run of 2026-12-12):
 "https://www.sitemaps.org/faq.html","2016-11-21","unchanged"
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -739,20 +739,20 @@ A site with 1,000 URLs costs $0.50 + $0.002 = about **$0.50** for the inventory;
 
 ### Related
 
-- [Export all URLs from a sitemap and track added or removed pages](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/): full tutorial with diff mode and limits
-- [How to find out when a competitor adds new pages](https://brainsower.github.io/guides/monitor-competitor-sitemap-new-pages/): the same sitemap idea, as a daily alert
+- [Export all URLs from a sitemap and track added or removed pages](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/): full tutorial with diff mode and limits
+- [How to find out when a competitor adds new pages](https://tools.brainsower.com/guides/monitor-competitor-sitemap-new-pages/): the same sitemap idea, as a daily alert
 
 **Actor page:** [Sitemap URL Inventory & Diff on the Apify Store](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s)
 
 > **Try it on Apify:** [Sitemap URL Inventory & Diff](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # Find broken links on a whole website and export them to CSV
 
-Source: https://brainsower.github.io/guides/find-broken-links-export-csv/
+Source: https://tools.brainsower.com/guides/find-broken-links-export-csv/
 
 ## How to find broken links on an entire website and export them to CSV
 
@@ -869,7 +869,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"url": "https://www.sitemaps.org/this-page-does-not-exist", "status": "broken", "httpStatus": 404, "errorCode": "http-404", "linkType": "listed"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -901,22 +901,22 @@ The Actor is polite: about one request per second to your site and one every two
 
 **What is the difference between "broken" and "blocked"?** `broken` means the link failed (4xx/5xx, host not found, timeout, TLS error, redirect loop). `blocked` means the server refused the automated check; the link may work in a browser.
 
-**Can I send the result to Google Sheets or Slack?** Yes: add an Apify integration on the task, or follow the automation recipes in the [full tutorial](https://brainsower.github.io/tutorials/broken-links-checker/).
+**Can I send the result to Google Sheets or Slack?** Yes: add an Apify integration on the task, or follow the automation recipes in the [full tutorial](https://tools.brainsower.com/tutorials/broken-links-checker/).
 
 ### Go further
 
-- Step-by-step tutorial with all options: [Find broken links and redirect chains on your website](https://brainsower.github.io/tutorials/broken-links-checker/).
-- Get the list of every URL of your site first: [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
+- Step-by-step tutorial with all options: [Find broken links and redirect chains on your website](https://tools.brainsower.com/tutorials/broken-links-checker/).
+- Get the list of every URL of your site first: [Export all URLs from a sitemap](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/).
 
 **Actor page:** [Broken Link & Redirect Checker on the Apify Store](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)
 
 > **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-Need it set up for you? See [services](https://brainsower.github.io/services/).
+Need it set up for you? See [services](https://tools.brainsower.com/services/).
 
-Prefer a ready-made report? [Order a broken link audit](https://brainsower.github.io/services/#broken-link-audit).
+Prefer a ready-made report? [Order a broken link audit](https://tools.brainsower.com/services/#broken-link-audit).
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can run the check and send you the report: [see the Fiverr offer](https://www.fiverr.com/s/yedya4A).
 
@@ -924,7 +924,7 @@ Prefer a ready-made report? [Order a broken link audit](https://brainsower.githu
 
 # How to find product pages with a missing price in their JSON-LD
 
-Source: https://brainsower.github.io/guides/find-product-pages-missing-price-in-structured-data/
+Source: https://tools.brainsower.com/guides/find-product-pages-missing-price-in-structured-data/
 
 ## How to find product pages with a missing price in their JSON-LD
 
@@ -998,7 +998,7 @@ Output for a page that has structured data (shortened, real run of 2026-12-11; t
 {"url": "https://www.python.org/", "status": "ok", "validation": "valid", "types": ["WebSite"], "errorCount": 0, "warningCount": 0}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -1028,20 +1028,20 @@ A sample of 20 pages costs $0.06, and a full run of 500 pages, the default maxim
 
 ### Related
 
-- [How to validate Schema.org JSON-LD on every page of a website](https://brainsower.github.io/guides/validate-schema-org-json-ld-whole-site/): four methods compared
-- [Validate Schema.org structured data on all your pages](https://brainsower.github.io/tutorials/schema-org-structured-data-validator/): full tutorial
+- [How to validate Schema.org JSON-LD on every page of a website](https://tools.brainsower.com/guides/validate-schema-org-json-ld-whole-site/): four methods compared
+- [Validate Schema.org structured data on all your pages](https://tools.brainsower.com/tutorials/schema-org-structured-data-validator/): full tutorial
 
 **Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)
 
 > **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # How to find redirect chains and redirect loops on your website
 
-Source: https://brainsower.github.io/guides/find-redirect-chains-and-loops-on-your-website/
+Source: https://tools.brainsower.com/guides/find-redirect-chains-and-loops-on-your-website/
 
 ## How to find redirect chains and redirect loops on your website
 
@@ -1099,7 +1099,7 @@ Output (shortened, real run of 2026-12-12):
 {"url": "http://www.python.org/", "status": "redirect", "httpStatus": 200, "finalUrl": "https://www.python.org/", "redirectCount": 1}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -1129,20 +1129,20 @@ A site of 100 pages with 2,000 unique links costs about $0.10 + $1.00 = **$1.10*
 
 ### Related
 
-- [How to find broken links on a whole website and export them to CSV](https://brainsower.github.io/guides/find-broken-links-export-csv/): four methods, free and automated
-- [Broken link & redirect checker tutorial](https://brainsower.github.io/tutorials/broken-links-checker/): full inputs, output and limits
+- [How to find broken links on a whole website and export them to CSV](https://tools.brainsower.com/guides/find-broken-links-export-csv/): four methods, free and automated
+- [Broken link & redirect checker tutorial](https://tools.brainsower.com/tutorials/broken-links-checker/): full inputs, output and limits
 
 **Actor page:** [Broken Link & Redirect Checker on the Apify Store](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)
 
 > **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # How to get an alert when your brand or domain is posted on Hacker News
 
-Source: https://brainsower.github.io/guides/get-hacker-news-alerts-for-your-brand/
+Source: https://tools.brainsower.com/guides/get-hacker-news-alerts-for-your-brand/
 
 ## How to get an alert when your brand or domain is posted on Hacker News
 
@@ -1201,7 +1201,7 @@ Output (shortened, real run of 2026-12-12; `postgres` stands in for a product na
 {"id": 50569516, "title": "Postgres 19 Repack: Faster, Built-In Table Bloat Cleanup", "domain": "snowflake.com", "points": 185, "numComments": 29, "hnUrl": "https://news.ycombinator.com/item?id=50569516"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -1232,20 +1232,20 @@ The input above has 1 keyword and 1 domain = 2 searches, so **$0.001 per run** p
 
 ### Related
 
-- [Hacker News alerts for your keywords or domain, in Slack](https://brainsower.github.io/tutorials/hacker-news-alerts/): full tutorial, with a plain REST API alternative
-- [RSS to JSON: only new items](https://brainsower.github.io/tutorials/rss-to-json-new-items/): the same pattern for feeds
+- [Hacker News alerts for your keywords or domain, in Slack](https://tools.brainsower.com/tutorials/hacker-news-alerts/): full tutorial, with a plain REST API alternative
+- [RSS to JSON: only new items](https://tools.brainsower.com/tutorials/rss-to-json-new-items/): the same pattern for feeds
 
 **Actor page:** [Hacker News Watch on the Apify Store](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s)
 
 > **Try it on Apify:** [Hacker News Watch](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # Hacker News alerts for your keywords or domain, in Slack
 
-Source: https://brainsower.github.io/tutorials/hacker-news-alerts/
+Source: https://tools.brainsower.com/tutorials/hacker-news-alerts/
 
 ## How to get Hacker News alerts for a keyword or a domain
 
@@ -1327,7 +1327,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"id": 50853931, "title": "Radius", "domain": "earendil.com", "points": 126, "hnUrl": "https://news.ycombinator.com/item?id=50853931"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -1364,13 +1364,13 @@ Replace `YOUR_KEY` with the key shown in your own RapidAPI account. The BASIC pl
 
 ### Related tutorials
 
-- [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/) and [RSS to JSON](https://brainsower.github.io/tutorials/rss-to-json-new-items/): the same "new items only" pattern for sites and feeds.
+- [Competitor new pages alert](https://tools.brainsower.com/tutorials/competitor-new-pages-alert/) and [RSS to JSON](https://tools.brainsower.com/tutorials/rss-to-json-new-items/): the same "new items only" pattern for sites and feeds.
 
 **Actor page:** [Hacker News Watch on the Apify Store](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s)
 
 > **Try it on Apify:** [Hacker News Watch](https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
@@ -1378,7 +1378,7 @@ Replace `YOUR_KEY` with the key shown in your own RapidAPI account. The BASIC pl
 
 # Convert and compress images in bulk to WebP, AVIF, JPEG or PNG (resize, remove EXIF)
 
-Source: https://brainsower.github.io/tutorials/image-compressor-converter/
+Source: https://tools.brainsower.com/tutorials/image-compressor-converter/
 
 ## How to convert and compress images in bulk (WebP, AVIF, JPEG, PNG)
 
@@ -1492,7 +1492,7 @@ curl -s -X POST "https://api.apify.com/v2/acts/brainsower~image-compressor-conve
   -d '{"imageUrls": ["https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png"], "format": "webp"}'
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -1520,21 +1520,21 @@ Use **Max images to convert** or **Maximum cost per run** to cap spending: the r
 
 ### Related tutorials
 
-- Need the images first? [Download all images and files from a dataset](https://brainsower.github.io/tutorials/dataset-image-file-downloader/), then convert them.
-- Several scrapes with overlapping rows? [Merge and deduplicate datasets](https://brainsower.github.io/tutorials/merge-dedup-datasets/) before converting.
-- Need the page links first? [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
+- Need the images first? [Download all images and files from a dataset](https://tools.brainsower.com/tutorials/dataset-image-file-downloader/), then convert them.
+- Several scrapes with overlapping rows? [Merge and deduplicate datasets](https://tools.brainsower.com/tutorials/merge-dedup-datasets/) before converting.
+- Need the page links first? [Export all URLs from a sitemap](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/).
 
 **Actor page:** [Image Converter & Compressor on the Apify Store](https://apify.com/brainsower/image-compressor-converter?fpr=2vk49s)
 
 > **Try it on Apify:** [Image Converter & Compressor](https://apify.com/brainsower/image-compressor-converter?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # How to find out when a competitor adds new pages to its website
 
-Source: https://brainsower.github.io/guides/monitor-competitor-sitemap-new-pages/
+Source: https://tools.brainsower.com/guides/monitor-competitor-sitemap-new-pages/
 
 ## How to find out when a competitor adds new pages to its website
 
@@ -1632,7 +1632,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"domain": "nodejs.org", "url": "https://nodejs.org/en/download", "status": "new", "lastmod": "2026-12-10T13:17:46.978Z"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -1658,17 +1658,17 @@ Pay per result on your Apify account (prices checked on 2026-12-07): **$0.002 pe
 
 ### Go further
 
-- Full tutorial with automation recipes and limits: [Get an alert when a competitor publishes a new page](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
-- Want the full URL list of a site, not only the changes? [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
-- Follow their blog feed too: [RSS to JSON with new-item alerts](https://brainsower.github.io/tutorials/rss-to-json-new-items/).
+- Full tutorial with automation recipes and limits: [Get an alert when a competitor publishes a new page](https://tools.brainsower.com/tutorials/competitor-new-pages-alert/).
+- Want the full URL list of a site, not only the changes? [Export all URLs from a sitemap](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/).
+- Follow their blog feed too: [RSS to JSON with new-item alerts](https://tools.brainsower.com/tutorials/rss-to-json-new-items/).
 
 **Actor page:** [Competitor New Pages Alert on the Apify Store](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)
 
 > **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-Need it set up for you? See [services](https://brainsower.github.io/services/).
+Need it set up for you? See [services](https://tools.brainsower.com/services/).
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
@@ -1676,7 +1676,7 @@ Need it set up for you? See [services](https://brainsower.github.io/services/).
 
 # How to get EU tender alerts by CPV code in your inbox
 
-Source: https://brainsower.github.io/guides/monitor-eu-tenders-by-cpv-code-by-email/
+Source: https://tools.brainsower.com/guides/monitor-eu-tenders-by-cpv-code-by-email/
 
 ## How to get EU tender alerts by CPV code in your inbox
 
@@ -1733,7 +1733,7 @@ Output (shortened, real run of 2026-12-12):
 {"noticeId": "864292-2026", "buyerCountry": "DEU", "mainCpv": "72268000", "estimatedValue": 2262457, "currency": "EUR", "deadline": null, "tedUrl": "https://ted.europa.eu/en/notice/-/detail/864292-2026"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -1764,20 +1764,20 @@ A monitor run on working days (about 22 runs a month) costs about **$0.044 per m
 
 ### Related
 
-- [Monitor EU public tenders by CPV code (TED alerts)](https://brainsower.github.io/tutorials/eu-tenders-by-cpv-code/): full tutorial with the output fields
-- [RSS to JSON: only new items](https://brainsower.github.io/tutorials/rss-to-json-new-items/): the same new-only pattern for feeds
+- [Monitor EU public tenders by CPV code (TED alerts)](https://tools.brainsower.com/tutorials/eu-tenders-by-cpv-code/): full tutorial with the output fields
+- [RSS to JSON: only new items](https://tools.brainsower.com/tutorials/rss-to-json-new-items/): the same new-only pattern for feeds
 
 **Actor page:** [EU Tenders (TED) Monitor on the Apify Store](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s)
 
 > **Try it on Apify:** [EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # How to turn a scanned PDF into text (OCR) without installing anything
 
-Source: https://brainsower.github.io/guides/ocr-scanned-pdf-to-text/
+Source: https://tools.brainsower.com/guides/ocr-scanned-pdf-to-text/
 
 ## How to turn a scanned PDF into text (OCR) without installing anything
 
@@ -1825,7 +1825,7 @@ Output (shortened to the first characters of `text`, real run of 2026-12-12, OCR
 {"fileName": "p1.pdf", "page": 1, "scanned": false, "ocrApplied": true, "charCount": 3911, "text": "IRS\n\nYour Rights\nas a laxpayer\n\nPublication 1\n\nThis publication explains your rights as a taxpayer and the processes for examination, appeal, collection, and refunds.\n\nAlso available in Spanish.\n\nThe Taxpayer Bill of Rights\n\n1. The Right to Be Informed…"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -1856,20 +1856,20 @@ A 10-page scan costs $0.003 + 10 × $0.004 = **$0.043**. When the OCR budget set
 
 ### Related
 
-- [How to convert PDFs to Markdown chunks that keep their page numbers](https://brainsower.github.io/guides/pdf-to-markdown-for-rag-with-page-numbers/): for PDFs that already have text
-- [PDF to Markdown tutorial](https://brainsower.github.io/tutorials/pdf-to-markdown-for-llm/): all options and limits
+- [How to convert PDFs to Markdown chunks that keep their page numbers](https://tools.brainsower.com/guides/pdf-to-markdown-for-rag-with-page-numbers/): for PDFs that already have text
+- [PDF to Markdown tutorial](https://tools.brainsower.com/tutorials/pdf-to-markdown-for-llm/): all options and limits
 
 **Actor page:** [PDF to Text & Markdown on the Apify Store](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s)
 
 > **Try it on Apify:** [PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # Convert PDF to Markdown for LLMs and RAG (with OCR)
 
-Source: https://brainsower.github.io/tutorials/pdf-to-markdown-for-llm/
+Source: https://tools.brainsower.com/tutorials/pdf-to-markdown-for-llm/
 
 ## How to convert PDF to Markdown for an LLM or a RAG pipeline
 
@@ -1916,12 +1916,12 @@ chunks = [c.strip() for c in re.split(r"\n\n(?=#)", doc) if c.strip()]
 print(len(chunks), "chunks")
 ```
 
-Or call it in one step through the API (`run-sync-get-dataset-items`), see the [example clients](https://brainsower.github.io/actors/#example-code).
+Or call it in one step through the API (`run-sync-get-dataset-items`), see the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### Automation recipe
 
 - **Folder of new PDFs**: when a new PDF link appears (a form, a feed, a sitemap), trigger the Actor from **Make**, **Zapier** or **n8n** with the link, then write the Markdown to your vector store, Notion or a **Google Sheet**.
-- **Documents published on a site**: list a site's PDFs with [Sitemap URL Inventory & Diff](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/) or a feed with [RSS to JSON](https://brainsower.github.io/tutorials/rss-to-json-new-items/), then pass the new links here.
+- **Documents published on a site**: list a site's PDFs with [Sitemap URL Inventory & Diff](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/) or a feed with [RSS to JSON](https://tools.brainsower.com/tutorials/rss-to-json-new-items/), then pass the new links here.
 - **Webhook**: add a webhook on *Run succeeded* to notify your pipeline that the dataset is ready.
 
 ### Call it from code
@@ -1942,7 +1942,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"fileName": "p1.pdf", "page": 2, "pageCount": 2, "charCount": 7469, "scanned": false}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -1966,13 +1966,13 @@ Examples: a 100-page text PDF costs $0.003 + 100 × $0.0005 = **$0.053**; a 10-p
 
 > **Try it on Apify:** [PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # How to convert PDFs to Markdown chunks that keep their page numbers
 
-Source: https://brainsower.github.io/guides/pdf-to-markdown-for-rag-with-page-numbers/
+Source: https://tools.brainsower.com/guides/pdf-to-markdown-for-rag-with-page-numbers/
 
 ## How to convert PDFs to Markdown chunks that keep their page numbers
 
@@ -2017,7 +2017,7 @@ Index `text` in your vector store or search engine and keep `file` and `page` as
 
 #### Step 4: re-run only for new PDFs
 
-A PDF costs the same each time you convert it, so keep a list of the links already done and send only new links to the Actor. If the PDFs come from a feed or a sitemap, [RSS to JSON](https://brainsower.github.io/tutorials/rss-to-json-new-items/) or [Sitemap URL Inventory & Diff](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/) gives you the new links.
+A PDF costs the same each time you convert it, so keep a list of the links already done and send only new links to the Actor. If the PDFs come from a feed or a sitemap, [RSS to JSON](https://tools.brainsower.com/tutorials/rss-to-json-new-items/) or [Sitemap URL Inventory & Diff](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/) gives you the new links.
 
 ### Call it from code
 
@@ -2036,7 +2036,7 @@ Output (shortened to the first characters of `markdown`, real run of 2026-12-12)
 {"fileName": "p1.pdf", "page": 1, "pageCount": 2, "charCount": 3905, "tableCount": 0, "markdown": "## Your Rights  Publication 1\n\n# as a Taxpayer\n\nThis publication explains your rights as a taxpayer and the processes for examination, appeal, collection, and refunds. Also available in Spanish.\n\n# The Taxpayer Bill of Rights\n\n1. The Right to Be Informed\n\nTaxpayers have the right to know what they need to do to comply…"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -2068,20 +2068,20 @@ A 100-page text PDF costs $0.003 + 100 × $0.0005 = **$0.053**. Set **Maximum co
 
 ### Related
 
-- [Convert PDF to Markdown for LLMs and RAG (with OCR)](https://brainsower.github.io/tutorials/pdf-to-markdown-for-llm/): full tutorial
-- [How to OCR a scanned PDF to text](https://brainsower.github.io/guides/ocr-scanned-pdf-to-text/): for PDFs that are images
+- [Convert PDF to Markdown for LLMs and RAG (with OCR)](https://tools.brainsower.com/tutorials/pdf-to-markdown-for-llm/): full tutorial
+- [How to OCR a scanned PDF to text](https://tools.brainsower.com/guides/ocr-scanned-pdf-to-text/): for PDFs that are images
 
 **Actor page:** [PDF to Text & Markdown on the Apify Store](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s)
 
 > **Try it on Apify:** [PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # Get alerts for new PyPI and GitLab releases (changelog monitor)
 
-Source: https://brainsower.github.io/tutorials/release-notes-changelog-alerts/
+Source: https://tools.brainsower.com/tutorials/release-notes-changelog-alerts/
 
 ## How to get notified of new PyPI and GitLab releases
 
@@ -2142,7 +2142,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"sourceName": "requests", "version": "2.34.0", "publishedAt": "2026-05-11T19:29:49.000Z", "isPrerelease": false, "url": "https://pypi.org/project/requests/2.34.0/"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -2162,13 +2162,13 @@ Example: 20 packages or projects checked daily cost **$0.01 per day** (about $0.
 
 ### Related tutorials
 
-- For feeds that are not release feeds, use [RSS to JSON with new-item alerts](https://brainsower.github.io/tutorials/rss-to-json-new-items/).
+- For feeds that are not release feeds, use [RSS to JSON with new-item alerts](https://tools.brainsower.com/tutorials/rss-to-json-new-items/).
 
 **Actor page:** [Release Notes & Changelog Monitor on the Apify Store](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s)
 
 > **Try it on Apify:** [Release Notes & Changelog Monitor](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
@@ -2176,7 +2176,7 @@ Example: 20 packages or projects checked daily cost **$0.01 per day** (about $0.
 
 # How to get new RSS or Atom items as JSON, in Slack or Google Sheets, without duplicates
 
-Source: https://brainsower.github.io/guides/rss-feed-new-articles-slack-google-sheets/
+Source: https://tools.brainsower.com/guides/rss-feed-new-articles-slack-google-sheets/
 
 ## How to get new RSS or Atom items as JSON, in Slack or Google Sheets, without duplicates
 
@@ -2270,7 +2270,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"feedTitle": "Rust Blog", "title": "Announcing Rust 1.100.0", "link": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/", "published": "2026-11-12T00:00:00.000Z"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -2299,17 +2299,17 @@ Ten feeds checked daily cost $0.01 per day, plus $0.001 per new item. With about
 
 ### Go further
 
-- Full tutorial with filters and limits: [RSS to JSON: get only new feed items](https://brainsower.github.io/tutorials/rss-to-json-new-items/).
-- Tracking software versions? [Release notes and changelog alerts](https://brainsower.github.io/tutorials/release-notes-changelog-alerts/).
-- Want pages, not posts? [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
+- Full tutorial with filters and limits: [RSS to JSON: get only new feed items](https://tools.brainsower.com/tutorials/rss-to-json-new-items/).
+- Tracking software versions? [Release notes and changelog alerts](https://tools.brainsower.com/tutorials/release-notes-changelog-alerts/).
+- Want pages, not posts? [Competitor new pages alert](https://tools.brainsower.com/tutorials/competitor-new-pages-alert/).
 
 **Actor page:** [RSS & Atom Feed Monitor on the Apify Store](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)
 
 > **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-Need it set up for you? See [services](https://brainsower.github.io/services/).
+Need it set up for you? See [services](https://tools.brainsower.com/services/).
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
@@ -2317,7 +2317,7 @@ Need it set up for you? See [services](https://brainsower.github.io/services/).
 
 # RSS to JSON: get only new feed items, with keyword filters
 
-Source: https://brainsower.github.io/tutorials/rss-to-json-new-items/
+Source: https://tools.brainsower.com/tutorials/rss-to-json-new-items/
 
 ## How to convert RSS to JSON and get only new items
 
@@ -2399,7 +2399,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"feedTitle": "Rust Blog", "title": "Announcing Rust 1.100.0", "link": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/", "published": "2026-11-12T00:00:00.000Z"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -2418,15 +2418,15 @@ Examples: 10 feeds checked daily cost **$0.01 per day** plus $0.001 per new item
 
 ### Related tutorials
 
-- Comparing methods first? Read [how to get new RSS items as JSON in Slack or Google Sheets without duplicates](https://brainsower.github.io/guides/rss-feed-new-articles-slack-google-sheets/).
-- Following software releases? [Release notes and changelog alerts](https://brainsower.github.io/tutorials/release-notes-changelog-alerts/) normalises version numbers.
-- Pair with [Hacker News alerts](https://brainsower.github.io/tutorials/hacker-news-alerts/) and [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/) in the same Slack channel.
+- Comparing methods first? Read [how to get new RSS items as JSON in Slack or Google Sheets without duplicates](https://tools.brainsower.com/guides/rss-feed-new-articles-slack-google-sheets/).
+- Following software releases? [Release notes and changelog alerts](https://tools.brainsower.com/tutorials/release-notes-changelog-alerts/) normalises version numbers.
+- Pair with [Hacker News alerts](https://tools.brainsower.com/tutorials/hacker-news-alerts/) and [Competitor new pages alert](https://tools.brainsower.com/tutorials/competitor-new-pages-alert/) in the same Slack channel.
 
 **Actor page:** [RSS & Atom Feed Monitor on the Apify Store](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)
 
 > **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
@@ -2434,7 +2434,7 @@ Examples: 10 feeds checked daily cost **$0.01 per day** plus $0.001 per new item
 
 # Validate Schema.org structured data (JSON-LD) on all your pages
 
-Source: https://brainsower.github.io/tutorials/schema-org-structured-data-validator/
+Source: https://tools.brainsower.com/tutorials/schema-org-structured-data-validator/
 
 ## How to validate Schema.org structured data on all your pages
 
@@ -2498,7 +2498,7 @@ One dataset row per page:
 - **Weekly audit**: save the input as a task and add a **Schedule** (for example `0 7 * * 1`).
 - **Slack or e-mail**: on the task page open *Integrations*, pick the event *Run succeeded*. To alert only on problems, read the `OUTPUT` record in a webhook workflow and notify when `errorCount` is above zero.
 - **Make, Zapier, n8n**: trigger on *Actor run finished*, fetch the dataset items, filter on `validation` equal to `errors`.
-- **Code**: call the Actor through the Apify API, see the [example clients](https://brainsower.github.io/actors/#example-code).
+- **Code**: call the Actor through the Apify API, see the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### Call it from code
 
@@ -2517,7 +2517,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"url": "https://www.python.org/", "status": "ok", "validation": "valid", "types": ["WebSite"], "errorCount": 0, "warningCount": 0}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -2539,22 +2539,22 @@ Examples: 100 pages cost $0.30; a run of 500 pages, the default maximum, costs a
 
 ### Related tutorials
 
-- Comparing methods first? Read [how to validate Schema.org JSON-LD on every page of a website](https://brainsower.github.io/guides/validate-schema-org-json-ld-whole-site/).
-- Need the list of pages to audit first? See [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
-- Want to know when new pages appear on a site? See [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
-- Checking links rather than markup? See [Find broken links and redirect chains](https://brainsower.github.io/tutorials/broken-links-checker/).
+- Comparing methods first? Read [how to validate Schema.org JSON-LD on every page of a website](https://tools.brainsower.com/guides/validate-schema-org-json-ld-whole-site/).
+- Need the list of pages to audit first? See [Export all URLs from a sitemap](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/).
+- Want to know when new pages appear on a site? See [Competitor new pages alert](https://tools.brainsower.com/tutorials/competitor-new-pages-alert/).
+- Checking links rather than markup? See [Find broken links and redirect chains](https://tools.brainsower.com/tutorials/broken-links-checker/).
 
 **Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)
 
 > **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # Export all URLs from a sitemap and track added or removed pages
 
-Source: https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/
+Source: https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/
 
 ## How to export all URLs from a sitemap and track added or removed pages
 
@@ -2605,7 +2605,7 @@ The first diff run has no history, so every URL is reported as `new`: that is yo
 - **Slack**: on the task page open *Integrations → Slack*, pick the event *Run succeeded* and a channel.
 - **Webhook / n8n / Make**: add a webhook on *Run succeeded*; your workflow reads the run's default dataset and acts only when the item count is above zero. In n8n, the Apify community node can trigger on the run and fetch the dataset items; in Make, use the Apify module.
 - **Google Sheets**: through Make or Zapier (*Apify: Actor run finished* → *Get dataset items* → *Google Sheets: Create spreadsheet row*), or save results as files with the Google Drive integration.
-- **Code**: call the Actor through the Apify API, see the [example clients](https://brainsower.github.io/actors/#example-code).
+- **Code**: call the Actor through the Apify API, see the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### Call it from code
 
@@ -2626,7 +2626,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"url": "https://www.sitemaps.org/faq.html", "lastmod": "2016-11-21", "status": "unchanged", "target": "https://www.sitemaps.org"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -2646,14 +2646,14 @@ Examples: the baseline of a 1,000-URL site costs $0.50 + $0.002 once. After that
 
 ### Related tutorials
 
-- Only want alerts for new pages of competitors, with path filters and a webhook? See [Competitor new pages alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
-- Found PDFs in the inventory? Convert them with [PDF to Markdown for LLMs](https://brainsower.github.io/tutorials/pdf-to-markdown-for-llm/).
+- Only want alerts for new pages of competitors, with path filters and a webhook? See [Competitor new pages alert](https://tools.brainsower.com/tutorials/competitor-new-pages-alert/).
+- Found PDFs in the inventory? Convert them with [PDF to Markdown for LLMs](https://tools.brainsower.com/tutorials/pdf-to-markdown-for-llm/).
 
 **Actor page:** [Sitemap URL Inventory & Diff on the Apify Store](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s)
 
 > **Try it on Apify:** [Sitemap URL Inventory & Diff](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
@@ -2661,7 +2661,7 @@ Examples: the baseline of a 1,000-URL site costs $0.50 + $0.002 once. After that
 
 # Find which technologies a website uses (and track when they change)
 
-Source: https://brainsower.github.io/tutorials/tech-stack-detector/
+Source: https://tools.brainsower.com/tutorials/tech-stack-detector/
 
 ## How to find which technologies a website uses
 
@@ -2790,7 +2790,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"input": "https://wordpress.org/", "domain": "wordpress.org", "status": "ok", "statusCode": 200, "technologyCount": 7, "technologyNames": ["Google Tag Manager", "HSTS", "Nginx", "OpenGraph", "PHP", "Schema.org JSON-LD", "WordPress"]}
 ```
 
-A synchronous call times out after 300 seconds; for longer lists, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer lists, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -2814,21 +2814,21 @@ Use **Maximum cost per run** to cap spending: the run stops cleanly when the lim
 
 ### Related tutorials
 
-- Want to know when a competitor publishes new pages? [Competitor New Pages Alert](https://brainsower.github.io/tutorials/competitor-new-pages-alert/).
-- Check the structured data of the sites you found: [Validate Schema.org JSON-LD](https://brainsower.github.io/tutorials/schema-org-structured-data-validator/).
-- Keep a full URL list of a site: [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
+- Want to know when a competitor publishes new pages? [Competitor New Pages Alert](https://tools.brainsower.com/tutorials/competitor-new-pages-alert/).
+- Check the structured data of the sites you found: [Validate Schema.org JSON-LD](https://tools.brainsower.com/tutorials/schema-org-structured-data-validator/).
+- Keep a full URL list of a site: [Export all URLs from a sitemap](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/).
 
 **Actor page:** [Website Tech Stack Detector & Change Tracker on the Apify Store](https://apify.com/brainsower/tech-stack-detector?fpr=2vk49s)
 
 > **Try it on Apify:** [Website Tech Stack Detector & Change Tracker](https://apify.com/brainsower/tech-stack-detector?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # How to track new releases of your Python dependencies from requirements.txt
 
-Source: https://brainsower.github.io/guides/track-release-notes-of-your-dependencies/
+Source: https://tools.brainsower.com/guides/track-release-notes-of-your-dependencies/
 
 ## How to track new releases of your Python dependencies from requirements.txt
 
@@ -2882,7 +2882,7 @@ Output (shortened, real run of 2026-12-12):
 {"sourceName": "fastapi", "version": "0.167.0", "publishedAt": "2026-12-10T18:07:17.000Z", "semverType": "minor", "url": "https://pypi.org/project/fastapi/0.167.0/"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -2912,20 +2912,20 @@ Checking 20 packages daily costs **$0.01 per day** (about $0.30 per month) plus 
 
 ### Related
 
-- [Release notes & changelog alerts](https://brainsower.github.io/tutorials/release-notes-changelog-alerts/): full tutorial
-- [RSS to JSON: only new items](https://brainsower.github.io/tutorials/rss-to-json-new-items/): for changelogs that are plain feeds
+- [Release notes & changelog alerts](https://tools.brainsower.com/tutorials/release-notes-changelog-alerts/): full tutorial
+- [RSS to JSON: only new items](https://tools.brainsower.com/tutorials/rss-to-json-new-items/): for changelogs that are plain feeds
 
 **Actor page:** [Release Notes & Changelog Monitor on the Apify Store](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s)
 
 > **Try it on Apify:** [Release Notes & Changelog Monitor](https://apify.com/brainsower/release-notes-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # How to turn an RSS or Atom feed into a JSON API call
 
-Source: https://brainsower.github.io/guides/turn-an-rss-feed-into-a-json-api/
+Source: https://tools.brainsower.com/guides/turn-an-rss-feed-into-a-json-api/
 
 ## How to turn an RSS or Atom feed into a JSON API call
 
@@ -2983,7 +2983,7 @@ Output (shortened, real run of 2026-12-12; one item matched the keyword):
 {"feedTitle": "Debian Security", "title": "DSA-6682-1 openssl - security update", "link": "https://lists.debian.org/debian-security-announce/2026/msg00604.html", "published": "2026-12-04T00:00:00.000Z"}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -3012,20 +3012,20 @@ Pay per event, prices checked on 2026-12-07 on the Actor page:
 
 ### Related
 
-- [RSS to JSON: get only new feed items, with keyword filters](https://brainsower.github.io/tutorials/rss-to-json-new-items/): full tutorial
-- [How to get new RSS or Atom items in Slack or Google Sheets, without duplicates](https://brainsower.github.io/guides/rss-feed-new-articles-slack-google-sheets/): four methods compared
+- [RSS to JSON: get only new feed items, with keyword filters](https://tools.brainsower.com/tutorials/rss-to-json-new-items/): full tutorial
+- [How to get new RSS or Atom items in Slack or Google Sheets, without duplicates](https://tools.brainsower.com/guides/rss-feed-new-articles-slack-google-sheets/): four methods compared
 
 **Actor page:** [RSS & Atom Feed Monitor on the Apify Store](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)
 
 > **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
 # How to validate Schema.org JSON-LD on every page of a website
 
-Source: https://brainsower.github.io/guides/validate-schema-org-json-ld-whole-site/
+Source: https://tools.brainsower.com/guides/validate-schema-org-json-ld-whole-site/
 
 ## How to validate Schema.org JSON-LD on every page of a website
 
@@ -3114,7 +3114,7 @@ Output, one item per line (shortened, real run of 2026-12-11):
 {"url": "https://www.python.org/", "status": "ok", "validation": "valid", "types": ["WebSite"], "errorCount": 0, "warningCount": 0}
 ```
 
-A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://brainsower.github.io/actors/#example-code).
+A synchronous call times out after 300 seconds; for longer runs, start the Actor with `/runs` and read the dataset when it finishes. See also the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### What it costs
 
@@ -3143,14 +3143,14 @@ A 100-page sample costs $0.30, and the default maximum of 500 pages costs at mos
 
 ### Go further
 
-- Full tutorial and limits: [Validate Schema.org structured data on all your pages](https://brainsower.github.io/tutorials/schema-org-structured-data-validator/).
-- Need the page list first? [Export all URLs from a sitemap](https://brainsower.github.io/tutorials/sitemap-url-inventory-diff/).
-- Checking links too? [Find broken links on a whole website](https://brainsower.github.io/guides/find-broken-links-export-csv/).
+- Full tutorial and limits: [Validate Schema.org structured data on all your pages](https://tools.brainsower.com/tutorials/schema-org-structured-data-validator/).
+- Need the page list first? [Export all URLs from a sitemap](https://tools.brainsower.com/tutorials/sitemap-url-inventory-diff/).
+- Checking links too? [Find broken links on a whole website](https://tools.brainsower.com/guides/find-broken-links-export-csv/).
 
 **Actor page:** [Schema.org Structured Data Validator on the Apify Store](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s)
 
 > **Try it on Apify:** [Schema.org Structured Data Validator](https://apify.com/brainsower/schema-org-structured-data-validator?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-Need it set up for you? See [services](https://brainsower.github.io/services/).
+Need it set up for you? See [services](https://tools.brainsower.com/services/).
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://brainsower.github.io/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
