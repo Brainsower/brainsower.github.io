@@ -10,7 +10,7 @@ permalink: /about/
 
 ## Who publishes this
 
-This site is published by [Brainsower Solutions](https://brainsower.com/), an IT consulting company that builds and maintains these tools on the Apify Store. It is **not neutral**: every tutorial uses one of our own tools. We try to make each page useful on its own, and we say where a tool is **not** a good fit.
+This site is published by [Brainsower Solutions](https://brainsower.com/en/), an IT consulting company that builds and maintains these tools on the Apify Store. It is **not neutral**: every tutorial uses one of our own tools. We try to make each page useful on its own, and we say where a tool is **not** a good fit.
 
 ## How pricing works
 

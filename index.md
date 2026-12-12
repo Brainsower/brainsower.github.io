@@ -96,7 +96,7 @@ permalink: /
     <div>
       <h3>Ask for something specific</h3>
       <p>A source we don't cover yet, a one-off audit, a custom export. Tell us what you need and we reply with a fixed quote.</p>
-      <a href="https://brainsower.com/contact/">Contact Brainsower Solutions</a>
+      <a href="https://brainsower.com/en/contact/">Contact Brainsower Solutions</a>
     </div>
   </div>
 </section>
