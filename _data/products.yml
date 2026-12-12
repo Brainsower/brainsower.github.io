@@ -174,3 +174,14 @@
   actor: "/actors/newsletter-monitor/"
   tutorial: "/tutorials/newsletter-monitor/"
   tutorial_title: "Get the new articles of your newsletters (Substack, Ghost, Beehiiv) as Markdown"
+- name: "Domain Report: DNS, SSL, RDAP, Security Headers, llms.txt"
+  promise: "One row per domain: DNS, SPF/DMARC/DKIM, SSL expiry, registrar and expiry date, security headers grade, llms.txt, in bulk."
+  price: "$0.002 / domain checked"
+  slug: "domain-report"
+  use: "audit"
+  apify_id: "domain-report"
+  price_value: 0.002
+  public: false
+  actor: "/actors/domain-report/"
+  tutorial: "/tutorials/domain-report/"
+  tutorial_title: "Audit a list of domains in one run: DNS, SSL expiry, RDAP, security headers, llms.txt"
