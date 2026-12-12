@@ -102,7 +102,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ## What it costs
 
-Pay per event on your Apify account (prices checked on 2026-12-07): **$0.001 per new item** and **$0.001 per feed read successfully**. These figures are computed from the published prices, not measured on a long run.
+Pay per event on your Apify account (prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}): **$0.001 per new item** and **$0.001 per feed read successfully**. These figures are computed from the published prices, not measured on a long run.
 
 Ten feeds checked daily cost $0.01 per day, plus $0.001 per new item. With about 5 new items a day that is roughly **$0.45 per month**. The first run of those ten feeds costs at most $0.21. Unreadable feeds are not charged, and **Maximum cost per run** caps any run.
 

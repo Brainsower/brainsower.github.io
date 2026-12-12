@@ -157,7 +157,7 @@ Pay per event, no start fee, no fee per company:
 - Closed jobs (`removed`), failed companies and companies not found are **free**.
 - Filtered-out jobs are not charged.
 
-Prices as set for the Actor in December 2026 (the Actor page is the reference).
+Prices checked on 12 Dec 2026 (the Actor page is the reference).
 
 | Run | Rows returned | Price |
 |---|---|---|
@@ -278,7 +278,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.001 per page** of your site read and scanned (`page-scanned`).
 - **$0.0005 per unique link target** verified (`link-checked`): ok, redirected, broken or blocked. Skipped URLs are not billed.
@@ -403,7 +403,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.002 per domain checked** (sitemaps read completely, even when nothing changed). A domain that cannot be read or is truncated is not charged.
 - **$0.001 per alert** (one new or removed page in the dataset).
@@ -491,7 +491,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.002 per domain checked** (sitemaps read completely, even when nothing changed). A domain that cannot be read or is truncated is not charged.
 - **$0.001 per alert** (one new or removed page in the dataset).
@@ -624,7 +624,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.002 per notice** written to the dataset (in new mode, only new notices).
 - **$0.002 per search** in new mode, read completely and compared with your history, including the baseline run and runs with nothing new. Not charged in search mode, nor when a search fails.
@@ -714,7 +714,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.0005 per URL** returned in the dataset.
 - **$0.002 per target** read successfully.
@@ -873,7 +873,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-The Actor is paid per result on your Apify account (prices checked on 2026-12-07):
+The Actor is paid per result on your Apify account (prices checked on 12 Dec 2026):
 
 - **$0.001 per page** of your site read (`page-scanned`);
 - **$0.0005 per unique link** checked (`link-checked`), billed once however many pages contain it.
@@ -1002,7 +1002,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.003 per page** read and analysed.
 - Pages that cannot be read (404, not HTML, blocked by robots.txt, network error) are **free**. No start fee.
@@ -1103,7 +1103,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.001 per page** of your site read and scanned.
 - **$0.0005 per unique link target** verified (ok, redirected, broken or blocked).
@@ -1205,7 +1205,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.001 per new story** written to the dataset.
 - **$0.0005 per list or search** read completely, including when nothing is new. A source that cannot be read is not charged.
@@ -1331,7 +1331,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.001 per new story** written to the dataset.
 - **$0.0005 per list or search** read completely, including when nothing is new. A source that cannot be read is not charged.
@@ -1798,7 +1798,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per result on your Apify account (prices checked on 2026-12-07): **$0.002 per domain read in full** and **$0.001 per alert**. Watching 5 domains every day with no new page costs 5 × $0.002 = **$0.01 per day, about $0.30 per month**, and each new page adds $0.001. A domain whose sitemap cannot be read completely is not charged. You can cap any run with **Maximum cost per run**.
+Pay per result on your Apify account (prices checked on 12 Dec 2026): **$0.002 per domain read in full** and **$0.001 per alert**. Watching 5 domains every day with no new page costs 5 × $0.002 = **$0.01 per day, about $0.30 per month**, and each new page adds $0.001. A domain whose sitemap cannot be read completely is not charged. You can cap any run with **Maximum cost per run**.
 
 ### Which method should you choose?
 
@@ -1899,7 +1899,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.002 per notice** written to the dataset (in new mode, only new notices).
 - **$0.002 per search** in new mode, read completely and compared with your history, including the baseline and runs with nothing new. Search mode is not charged per search.
@@ -1991,7 +1991,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.003 per PDF** opened successfully.
 - **$0.004 per page read by OCR**, instead of the $0.0005 text price (never both).
@@ -2108,7 +2108,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.003 per PDF** opened successfully.
 - **$0.0005 per page with text**.
@@ -2202,7 +2202,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.003 per PDF** opened successfully.
 - **$0.0005 per page with text**.
@@ -2308,7 +2308,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 (price accepted on the Actor):
+Pay per event, prices checked on 12 Dec 2026 (price accepted on the Actor):
 
 - **$0.001 per new release** written to the dataset.
 - **$0.0005 per source** read completely, including when nothing is new. A source that fails is not charged.
@@ -2436,7 +2436,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event on your Apify account (prices checked on 2026-12-07): **$0.001 per new item** and **$0.001 per feed read successfully**. These figures are computed from the published prices, not measured on a long run.
+Pay per event on your Apify account (prices checked on 12 Dec 2026): **$0.001 per new item** and **$0.001 per feed read successfully**. These figures are computed from the published prices, not measured on a long run.
 
 Ten feeds checked daily cost $0.01 per day, plus $0.001 per new item. With about 5 new items a day that is roughly **$0.45 per month**. The first run of those ten feeds costs at most $0.21. Unreadable feeds are not charged, and **Maximum cost per run** caps any run.
 
@@ -2565,7 +2565,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.001 per new item** written to the dataset.
 - **$0.001 per feed** read successfully, including feeds with no new item. Feeds that cannot be read are not charged.
@@ -2683,7 +2683,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.003 per page** read and analysed (event `page-checked`).
 - Pages that cannot be read (404, not HTML, blocked by robots.txt, network error) are **free**. No start fee.
@@ -2792,7 +2792,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.0005 per URL** returned in the dataset (in diff mode, only new and removed URLs).
 - **$0.002 per target** read successfully, including runs with no change.
@@ -3048,7 +3048,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.001 per new release** written to the dataset.
 - **$0.0005 per source** read completely, including when nothing is new. A source that fails is not charged.
@@ -3149,7 +3149,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on 12 Dec 2026 on the Actor page:
 
 - **$0.001 per new item** written to the dataset.
 - **$0.001 per feed** read successfully, including feeds with no new item. Feeds that cannot be read are not charged.
@@ -3280,7 +3280,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event on your Apify account (price checked on 2026-12-07): **$0.003 per page** read and analysed. Pages that cannot be read (404, not HTML, blocked by robots.txt) are free. These figures come from the published price, not from a measured large run.
+Pay per event on your Apify account (price checked on 12 Dec 2026): **$0.003 per page** read and analysed. Pages that cannot be read (404, not HTML, blocked by robots.txt) are free. These figures come from the published price, not from a measured large run.
 
 A 100-page sample costs $0.30, and the default maximum of 500 pages costs at most **$1.50**. **Maximum cost per run** caps any run.
 

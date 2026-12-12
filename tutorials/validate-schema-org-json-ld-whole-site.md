@@ -97,7 +97,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ## What it costs
 
-Pay per event on your Apify account (price checked on 2026-12-07): **$0.003 per page** read and analysed. Pages that cannot be read (404, not HTML, blocked by robots.txt) are free. These figures come from the published price, not from a measured large run.
+Pay per event on your Apify account (price checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}): **$0.003 per page** read and analysed. Pages that cannot be read (404, not HTML, blocked by robots.txt) are free. These figures come from the published price, not from a measured large run.
 
 A 100-page sample costs $0.30, and the default maximum of 500 pages costs at most **$1.50**. **Maximum cost per run** caps any run.
 

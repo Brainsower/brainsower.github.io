@@ -12,7 +12,7 @@ Reads your pages, collects every link and checks each target once: HTTP status, 
 - **API id:** `brainsower~broken-links-checker`
 - **Tutorial:** [step-by-step guide](/tutorials/broken-links-checker/)
 
-## Pricing (pay per event, checked on 2026-12-07)
+## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 
 | Price | Charged | Event |
 |---|---|---|

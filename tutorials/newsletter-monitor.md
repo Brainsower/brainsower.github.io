@@ -137,7 +137,7 @@ A synchronous call times out after 300 seconds. See also the [example clients](/
 
 ## What it costs
 
-Pay per event: **$0.001 per new article**, and nothing else. No start fee, no fee per newsletter. A run with nothing new, a newsletter that cannot be read, a filtered article and a skipped preview are **free**. Prices as set for the Actor in December 2026 (the Actor page is the reference).
+Pay per event: **$0.001 per new article**, and nothing else. No start fee, no fee per newsletter. A run with nothing new, a newsletter that cannot be read, a filtered article and a skipped preview are **free**. Prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} (the Actor page is the reference).
 
 | Case | Articles | Price |
 |---|---|---|

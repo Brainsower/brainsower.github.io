@@ -90,7 +90,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ## What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} on the Actor page:
 
 - **$0.001 per new story** written to the dataset.
 - **$0.0005 per list or search** read completely, including when nothing is new. A source that cannot be read is not charged.

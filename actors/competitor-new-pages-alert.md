@@ -12,7 +12,7 @@ Watches the XML sitemaps of competitor websites and reports only the pages that 
 - **API id:** `brainsower~competitor-new-pages-alert`
 - **Tutorial:** [step-by-step guide](/tutorials/competitor-new-pages-alert/)
 
-## Pricing (pay per event, checked on 2026-12-07)
+## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 
 | Price | Charged | Event |
 |---|---|---|

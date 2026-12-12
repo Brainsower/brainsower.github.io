@@ -69,7 +69,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ## What it costs
 
-Pay per event, prices checked on 2026-12-07 (price accepted on the Actor):
+Pay per event, prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} (price accepted on the Actor):
 
 - **$0.001 per new release** written to the dataset.
 - **$0.0005 per source** read completely, including when nothing is new. A source that fails is not charged.

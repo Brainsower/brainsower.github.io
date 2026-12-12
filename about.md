@@ -16,7 +16,7 @@ This site is published by [Brainsower Solutions](https://brainsower.com/), an IT
 
 All Actors use Apify's **pay-per-event** pricing: you pay for results (one new page, one new feed item, one PDF page, one page checked, one link verified…) and, for most Actors, for each source read, at the prices shown on the Actor page. Platform usage is included in these prices and there is no start fee. Costs are charged to **your Apify account**; check your plan and its included credit on [apify.com/pricing](https://apify.com/pricing?fpr=2vk49s).
 
-| Actor | What you pay for (prices checked on 2026-12-07) |
+| Actor | What you pay for (prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) |
 |---|---|
 | Competitor New Pages Alert | $0.001 per alert (new or removed page) · $0.002 per domain checked |
 | Sitemap URL Inventory & Diff | $0.0005 per URL returned · $0.002 per target checked |

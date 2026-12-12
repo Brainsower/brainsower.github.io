@@ -155,7 +155,7 @@ Pay per event, no start fee, no fee per company:
 - Closed jobs (`removed`), failed companies and companies not found are **free**.
 - Filtered-out jobs are not charged.
 
-Prices as set for the Actor in December 2026 (the Actor page is the reference).
+Prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} (the Actor page is the reference).
 
 | Run | Rows returned | Price |
 |---|---|---|

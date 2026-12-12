@@ -12,7 +12,7 @@ Watches PyPI packages, gitlab.com projects and changelog RSS/Atom feeds and retu
 - **API id:** `brainsower~release-notes-monitor`
 - **Tutorial:** [step-by-step guide](/tutorials/release-notes-changelog-alerts/)
 
-## Pricing (pay per event, checked on 2026-12-07)
+## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 
 | Price | Charged | Event |
 |---|---|---|

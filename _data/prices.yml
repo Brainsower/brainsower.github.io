@@ -1,0 +1,3 @@
+# Date of the last successful price check against the Apify Store.
+# Written by scripts/check-prices.py --update, only when every price matches. Do not edit by hand.
+checked_on: "2026-12-12"

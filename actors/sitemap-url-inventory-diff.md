@@ -12,7 +12,7 @@ Reads robots.txt and sitemaps (indexes, gzip, plain text), lists every URL (inve
 - **API id:** `brainsower~sitemap-url-inventory-diff`
 - **Tutorial:** [step-by-step guide](/tutorials/sitemap-url-inventory-diff/)
 
-## Pricing (pay per event, checked on 2026-12-07)
+## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 
 | Price | Charged | Event |
 |---|---|---|

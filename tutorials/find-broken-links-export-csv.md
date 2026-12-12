@@ -125,7 +125,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ## What it costs
 
-The Actor is paid per result on your Apify account (prices checked on 2026-12-07):
+The Actor is paid per result on your Apify account (prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}):
 
 - **$0.001 per page** of your site read (`page-scanned`);
 - **$0.0005 per unique link** checked (`link-checked`), billed once however many pages contain it.

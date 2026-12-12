@@ -13,7 +13,7 @@ Watches Hacker News lists and searches (official Firebase and Algolia APIs) and 
 - **Tutorial:** [step-by-step guide](/tutorials/hacker-news-alerts/)
 - **Also available as an API on RapidAPI:** [Hacker News New Stories Alerts API](https://rapidapi.com/MrVrops/api/hacker-news-new-stories-alerts-api)
 
-## Pricing (pay per event, checked on 2026-12-07)
+## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 
 | Price | Charged | Event |
 |---|---|---|

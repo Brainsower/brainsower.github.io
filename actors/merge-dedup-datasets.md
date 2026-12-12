@@ -16,8 +16,8 @@ Combines several Apify datasets into one clean dataset: deduplication on one or 
 
 | Price | Charged | Event |
 |---|---|---|
-| $0.0002 | per row written to the output dataset | row result |
-| $0.001 | per started block of 1,000 rows read | rows read |
+| $0.0002 | per row written to the output dataset | `row-output` |
+| $0.001 | per started block of 1,000 rows read | `rows-read` |
 
 No start fee. Set **Maximum cost per run** in Apify to cap spending. The Actor page is the reference if prices change.
 

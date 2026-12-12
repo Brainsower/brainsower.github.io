@@ -36,7 +36,7 @@ permalink: /
     <p><strong>{{ public.size }}</strong><span>public tools on the Apify Store</span></p>
     <p><strong>$0.0005</strong><span>lowest price per result</span></p>
     <p><strong>robots.txt</strong><span>always respected, no personal data collected</span></p>
-    <p><strong>{{ site.prices_checked_on | date: "%-d %b %Y" }}</strong><span>prices last checked</span></p>
+    <p><strong>{{ site.data.prices.checked_on | date: "%-d %b %Y" }}</strong><span>prices last checked</span></p>
   </div>
 </section>
 

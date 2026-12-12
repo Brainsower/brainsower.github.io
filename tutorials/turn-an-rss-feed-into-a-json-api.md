@@ -68,7 +68,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ## What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} on the Actor page:
 
 - **$0.001 per new item** written to the dataset.
 - **$0.001 per feed** read successfully, including feeds with no new item. Feeds that cannot be read are not charged.

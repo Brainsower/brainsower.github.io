@@ -84,7 +84,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ## What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} on the Actor page:
 
 - **$0.003 per page** read and analysed.
 - Pages that cannot be read (404, not HTML, blocked by robots.txt, network error) are **free**. No start fee.

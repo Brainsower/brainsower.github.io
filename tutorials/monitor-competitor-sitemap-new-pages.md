@@ -106,7 +106,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ## What it costs
 
-Pay per result on your Apify account (prices checked on 2026-12-07): **$0.002 per domain read in full** and **$0.001 per alert**. Watching 5 domains every day with no new page costs 5 × $0.002 = **$0.01 per day, about $0.30 per month**, and each new page adds $0.001. A domain whose sitemap cannot be read completely is not charged. You can cap any run with **Maximum cost per run**.
+Pay per result on your Apify account (prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}): **$0.002 per domain read in full** and **$0.001 per alert**. Watching 5 domains every day with no new page costs 5 × $0.002 = **$0.01 per day, about $0.30 per month**, and each new page adds $0.001. A domain whose sitemap cannot be read completely is not charged. You can cap any run with **Maximum cost per run**.
 
 ## Which method should you choose?
 

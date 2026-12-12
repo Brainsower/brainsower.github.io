@@ -1,6 +1,6 @@
 # One entry per Actor. Adding an entry here adds a card on the home, Tutorials and Actors pages.
 # use: monitor | extract | audit (groups the tool on the home and /actors/ pages). public: false hides it.
-# Prices checked on 2026-12-07 (same figures as /about/).
+# Prices are verified against the Apify Store by scripts/check-prices.py (date in _data/prices.yml).
 - name: "Sitemap URL Inventory & Diff"
   promise: "Every URL of a site, or only the added and removed ones."
   price: "$0.0005 / URL + $0.002 / target"

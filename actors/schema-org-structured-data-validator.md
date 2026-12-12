@@ -12,7 +12,7 @@ Reads the pages you give it (a list of URLs and/or a sitemap), extracts JSON-LD,
 - **API id:** `brainsower~schema-org-structured-data-validator`
 - **Tutorial:** [step-by-step guide](/tutorials/schema-org-structured-data-validator/)
 
-## Pricing (pay per event, checked on 2026-12-07)
+## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 
 | Price | Charged | Event |
 |---|---|---|

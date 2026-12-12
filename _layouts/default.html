@@ -177,7 +177,7 @@
         <p class="buy-full">Full price: {{ tool.price | escape }}. No start fee, paid on your own Apify account.</p>
         <a class="btn btn-light btn-block" href="https://apify.com/brainsower/{{ tool.apify_id }}?fpr=2vk49s">Run it on Apify</a>
         <p class="buy-links"><a href="{{ tool.tutorial | relative_url }}">Step-by-step tutorial</a><br><a href="{{ '/services/' | relative_url }}">Have us set it up, from $55</a></p>
-        <p class="buy-note">Prices checked on {{ site.prices_checked_on | date: "%-d %b %Y" }}. <a href="{{ '/about/#affiliate-links' | relative_url }}">Affiliate link</a>.</p>
+        <p class="buy-note">Prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}. <a href="{{ '/about/#affiliate-links' | relative_url }}">Affiliate link</a>.</p>
       </aside>
     </div>
 {%- elsif page.layout_type == "article" %}
@@ -231,7 +231,7 @@
       </div>
     </div>
     <div class="wrap foot-legal">
-      <p>The tools are paid per result on the Apify platform; prices were checked on {{ site.prices_checked_on | date: "%-d %b %Y" }} and the Apify Store page is the reference. No result or income is promised. Not affiliated with Apify, Hacker News, PyPI, GitLab or the European Union.</p>
+      <p>The tools are paid per result on the Apify platform; prices were checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} and the Apify Store page is the reference. No result or income is promised. Not affiliated with Apify, Hacker News, PyPI, GitLab or the European Union.</p>
     </div>
   </footer>
   <script src="{{ '/assets/site.js' | relative_url }}" defer></script>

@@ -98,7 +98,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ## What it costs
 
-Pay per event, prices checked on 2026-12-07 on the Actor page:
+Pay per event, prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} on the Actor page:
 
 - **$0.002 per notice** written to the dataset (in new mode, only new notices).
 - **$0.002 per search** in new mode, read completely and compared with your history, including the baseline run and runs with nothing new. Not charged in search mode, nor when a search fails.

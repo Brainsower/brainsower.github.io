@@ -9,7 +9,6 @@ lang: en
 markdown: kramdown
 kramdown:
   input: GFM
-prices_checked_on: "2026-12-07"
 defaults:
   - scope: { path: "" }
     values: { layout: default }

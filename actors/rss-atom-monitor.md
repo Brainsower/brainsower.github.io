@@ -12,7 +12,7 @@ Reads RSS 2.0, Atom 1.0 and RSS 1.0 feeds, remembers what it already returned, a
 - **API id:** `brainsower~rss-atom-monitor`
 - **Tutorial:** [step-by-step guide](/tutorials/rss-to-json-new-items/)
 
-## Pricing (pay per event, checked on 2026-12-07)
+## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 
 | Price | Charged | Event |
 |---|---|---|

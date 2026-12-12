@@ -142,7 +142,7 @@ Pay per event, no start fee:
 - **$0.004 per started 30-second block beyond the first 30 seconds**, for very heavy pages only.
 - Failed, blocked and robots.txt-excluded pages are free.
 
-Prices as set for the Actor in December 2026 (the Actor page is the reference).
+Prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} (the Actor page is the reference).
 
 | Page | Audit time | Price |
 |---|---|---|
