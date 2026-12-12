@@ -4,7 +4,7 @@ permalink: /llms.txt
 ---
 # Brainsower Tools
 
-> Brainsower Tools, by Brainsower Solutions (France): documentation for small pay-per-use Apify Actors that return structured JSON: sitemaps, feeds, tenders, release notes, PDF text, structured-data checks, broken links, screenshots and dataset tools. Each tutorial has a "Call it from code" section with a synchronous API call (`run-sync-get-dataset-items`), a minimal input and a sample output. Prices are per result, shown on each Actor page. Apify links are affiliate links.
+> Brainsower Tools, by Brainsower Solutions: documentation for small pay-per-use Apify Actors that return structured JSON: sitemaps, feeds, tenders, release notes, PDF text, structured-data checks, broken links, screenshots and dataset tools. Each tutorial has a "Call it from code" section with a synchronous API call (`run-sync-get-dataset-items`), a minimal input and a sample output. Prices are per result, shown on each Actor page. Apify links are affiliate links.
 
 ## Actors
 {% for p in site.data.products %}{% if p.public == false %}{% continue %}{% endif %}

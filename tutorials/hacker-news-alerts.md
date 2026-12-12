@@ -61,7 +61,7 @@ No usernames, post text or comments are collected: only story metadata.
 
 ## Automation recipe: Slack
 
-1. On the task page open *Integrations → Slack* and log in with your Slack account.
+1. On the task page open *Integrations > Slack* and log in with your Slack account.
 2. Pick the event *Run succeeded*, the workspace and the channel.
 3. Customise the message (Handlebars template); link to the run's dataset.
 

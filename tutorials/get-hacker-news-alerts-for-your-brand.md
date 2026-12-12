@@ -44,7 +44,7 @@ The first run returns at most `firstRunMaxItemsPerSource` stories per search and
 
 <h3 id="step-4">Step 4: send the alerts where you work</h3>
 
-On the task page open *Integrations → Slack*, choose the event *Run succeeded* and a channel; or add a webhook on *Run succeeded* to Make, Zapier or n8n and send an e-mail or a message per story. A Google Sheets row per story gives you a log of every mention over time.
+On the task page open *Integrations > Slack*, choose the event *Run succeeded* and a channel; or add a webhook on *Run succeeded* to Make, Zapier or n8n and send an e-mail or a message per story. A Google Sheets row per story gives you a log of every mention over time.
 
 ## Call it from code
 

@@ -10,7 +10,7 @@ permalink: /about/
 
 ## Who publishes this
 
-This site is published by [Brainsower Solutions](https://brainsower.com/), an IT consulting company based in France, which builds and maintains these tools on the Apify Store. It is **not neutral**: every tutorial uses one of our own tools. We try to make each page useful on its own, and we say where a tool is **not** a good fit.
+This site is published by [Brainsower Solutions](https://brainsower.com/), an IT consulting company that builds and maintains these tools on the Apify Store. It is **not neutral**: every tutorial uses one of our own tools. We try to make each page useful on its own, and we say where a tool is **not** a good fit.
 
 ## How pricing works
 
@@ -18,15 +18,15 @@ All Actors use Apify's **pay-per-event** pricing: you pay for results (one new p
 
 | Actor | What you pay for (prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) |
 |---|---|
-| Competitor New Pages Alert | $0.001 per alert (new or removed page) · $0.002 per domain checked |
-| Sitemap URL Inventory & Diff | $0.0005 per URL returned · $0.002 per target checked |
-| RSS & Atom Feed Monitor | $0.001 per new item · $0.001 per feed checked |
-| Hacker News Watch | $0.001 per new story · $0.0005 per list or search checked |
-| PDF to Text & Markdown | $0.003 per PDF · $0.0005 per text page · $0.004 per OCR page |
-| EU Tenders (TED) Monitor | $0.002 per notice · $0.002 per search checked (new mode only) |
-| Release Notes & Changelog Monitor | $0.001 per new release · $0.0005 per source checked |
+| Competitor New Pages Alert | $0.001 per alert (new or removed page), plus $0.002 per domain checked |
+| Sitemap URL Inventory & Diff | $0.0005 per URL returned, plus $0.002 per target checked |
+| RSS & Atom Feed Monitor | $0.001 per new item, plus $0.001 per feed checked |
+| Hacker News Watch | $0.001 per new story, plus $0.0005 per list or search checked |
+| PDF to Text & Markdown | $0.003 per PDF, plus $0.0005 per text page, plus $0.004 per OCR page |
+| EU Tenders (TED) Monitor | $0.002 per notice, plus $0.002 per search checked (new mode only) |
+| Release Notes & Changelog Monitor | $0.001 per new release, plus $0.0005 per source checked |
 | Schema.org Structured Data Validator | $0.003 per page checked (pages in error are free) |
-| Broken Link & Redirect Checker | $0.001 per page scanned · $0.0005 per unique link checked (skipped URLs are free) |
+| Broken Link & Redirect Checker | $0.001 per page scanned, plus $0.0005 per unique link checked (skipped URLs are free) |
 
 Prices can change: **the Actor page on the Apify Store is the reference**. A source that cannot be read is not charged.
 

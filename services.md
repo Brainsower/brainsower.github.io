@@ -5,8 +5,6 @@ permalink: /services/
 ---
 
 <div class="svc">
-<p class="kicker">Services</p>
-
 <h1>Custom monitoring setup</h1>
 
 <p class="lead">Don't want to configure an Actor yourself? We do it for you: we set up the monitor, test it on real data and hand it over with a short guide.</p>
@@ -93,4 +91,3 @@ permalink: /services/
 <p>Prefer to do it yourself? Every tool has a <a href="/tutorials/">step-by-step tutorial</a>.</p>
 </div>
 
-<p><strong>Need it done for you?</strong> Three offers on Fiverr: <a href="https://www.fiverr.com/s/WeomXL7">website change alerts and data export</a>, <a href="https://www.fiverr.com/s/yedya4A">broken link audit</a> and <a href="https://www.fiverr.com/s/GPBppZ7">website speed audit</a>.</p>

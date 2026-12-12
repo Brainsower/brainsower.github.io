@@ -40,7 +40,7 @@ The first run of each source outputs the 10 newest releases (`firstRunMaxItemsPe
 
 <h3 id="step-4">Step 4: route the new releases to your team</h3>
 
-Use *Integrations → Slack* on the task, or the `webhookUrl` input to post to a Make, Zapier or n8n scenario that writes to a channel or a sheet. Each item holds `sourceName`, `version`, `publishedAt`, `semverType`, `url` and a plain-text excerpt.
+Use *Integrations > Slack* on the task, or the `webhookUrl` input to post to a Make, Zapier or n8n scenario that writes to a channel or a sheet. Each item holds `sourceName`, `version`, `publishedAt`, `semverType`, `url` and a plain-text excerpt.
 
 ## Call it from code
 

@@ -19,12 +19,12 @@ This tutorial uses **[EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-
 
 ## Step 1: search once
 
-IT services calls for tender in France and Germany, still open:
+IT services calls for tender in Germany and Austria, still open:
 
 ```json
 {
   "cpvCodes": ["72000000"],
-  "countries": ["FR", "DE"],
+  "countries": ["DE", "AT"],
   "onlyCallsForCompetition": true,
   "onlyFutureDeadline": true
 }
@@ -71,8 +71,8 @@ No contact persons: the output contains the buying organisation only, with the l
 ## Automation recipe
 
 - **Built-in webhook**: put a Make, Zapier or n8n webhook URL in `webhookUrl` (secret input, never logged). A JSON summary with the count and up to 10 notices is sent only when notices are found; your scenario then posts it to Slack, e-mail or a sheet.
-- **Slack**: on the task page open *Integrations → Slack*, event *Run succeeded*, and pick the channel.
-- **Google Sheets / CRM**: Make or Zapier (*Apify: Actor run finished* → *Get dataset items* → *Google Sheets: Create spreadsheet row*), one row per notice.
+- **Slack**: on the task page open *Integrations > Slack*, event *Run succeeded*, and pick the channel.
+- **Google Sheets / CRM**: Make or Zapier (*Apify: Actor run finished* > *Get dataset items* > *Google Sheets: Create spreadsheet row*), one row per notice.
 - **n8n**: a *Webhook* node on `webhookUrl`, or the Apify community node triggered by the run, then filter and route notices.
 
 ## Call it from code
@@ -110,7 +110,7 @@ Example: one monitor run on working days (about 22 runs a month) costs about **$
 - Values are compared in the notice currency (no conversion); about 30 % of notices publish no value (`includeWithoutValue` keeps them).
 - In new mode, a search matching more than `maxResults` notices reports nothing: narrow the filters.
 - Notices published before eForms (November 2023) have fewer fields.
-- Data source: TED — Publications Office of the European Union. The Actor is not affiliated with the European Union. TED states that notices can be freely reused, with the source mentioned.
+- Data source: TED, published by the Publications Office of the European Union. The Actor is not affiliated with the European Union. TED states that notices can be freely reused, with the source mentioned.
 
 **Actor page:** [EU Tenders (TED) Monitor on the Apify Store](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s)
 

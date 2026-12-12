@@ -374,7 +374,7 @@ One dataset item per new page:
 Add a `webhookUrl` to the input. When at least one page is new, the Actor sends **one POST** with a JSON summary, including a ready-to-post `text` line such as `Competitor New Pages Alert: 3 new on competitor-a.com; 1 new on competitor-b.io.`, the totals and up to 10 example URLs per domain. The webhook URL is a secret input and is never written to logs.
 
 - **Make**: create a scenario with a *Custom webhook* trigger, paste its URL into `webhookUrl`, run the Actor once with `webhookOnlyOnChanges: false` so Make learns the structure, then add a Slack, e-mail or **Google Sheets** module using `text` or `domains[]`.
-- **Zapier**: *Webhooks by Zapier → Catch Hook*, then *Slack → Send Channel Message* with the `text` field, or *Google Sheets → Create spreadsheet row*.
+- **Zapier**: *Webhooks by Zapier > Catch Hook*, then *Slack > Send Channel Message* with the `text` field, or *Google Sheets > Create spreadsheet row*.
 - **Slack only**: a Slack *Workflow Builder* webhook trigger can read the `text` variable and post it in a channel.
 - **n8n**: a *Webhook* node receives the POST; branch to Slack, Sheets or your database.
 
@@ -545,12 +545,12 @@ This tutorial uses **[EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-
 
 ### Step 1: search once
 
-IT services calls for tender in France and Germany, still open:
+IT services calls for tender in Germany and Austria, still open:
 
 ```json
 {
   "cpvCodes": ["72000000"],
-  "countries": ["FR", "DE"],
+  "countries": ["DE", "AT"],
   "onlyCallsForCompetition": true,
   "onlyFutureDeadline": true
 }
@@ -597,8 +597,8 @@ No contact persons: the output contains the buying organisation only, with the l
 ### Automation recipe
 
 - **Built-in webhook**: put a Make, Zapier or n8n webhook URL in `webhookUrl` (secret input, never logged). A JSON summary with the count and up to 10 notices is sent only when notices are found; your scenario then posts it to Slack, e-mail or a sheet.
-- **Slack**: on the task page open *Integrations → Slack*, event *Run succeeded*, and pick the channel.
-- **Google Sheets / CRM**: Make or Zapier (*Apify: Actor run finished* → *Get dataset items* → *Google Sheets: Create spreadsheet row*), one row per notice.
+- **Slack**: on the task page open *Integrations > Slack*, event *Run succeeded*, and pick the channel.
+- **Google Sheets / CRM**: Make or Zapier (*Apify: Actor run finished* > *Get dataset items* > *Google Sheets: Create spreadsheet row*), one row per notice.
 - **n8n**: a *Webhook* node on `webhookUrl`, or the Apify community node triggered by the run, then filter and route notices.
 
 ### Call it from code
@@ -636,7 +636,7 @@ Example: one monitor run on working days (about 22 runs a month) costs about **$
 - Values are compared in the notice currency (no conversion); about 30 % of notices publish no value (`includeWithoutValue` keeps them).
 - In new mode, a search matching more than `maxResults` notices reports nothing: narrow the filters.
 - Notices published before eForms (November 2023) have fewer fields.
-- Data source: TED — Publications Office of the European Union. The Actor is not affiliated with the European Union. TED states that notices can be freely reused, with the source mentioned.
+- Data source: TED, published by the Publications Office of the European Union. The Actor is not affiliated with the European Union. TED states that notices can be freely reused, with the source mentioned.
 
 **Actor page:** [EU Tenders (TED) Monitor on the Apify Store](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s)
 
@@ -1180,7 +1180,7 @@ The first run returns at most `firstRunMaxItemsPerSource` stories per search and
 
 #### Step 4: send the alerts where you work
 
-On the task page open *Integrations → Slack*, choose the event *Run succeeded* and a channel; or add a webhook on *Run succeeded* to Make, Zapier or n8n and send an e-mail or a message per story. A Google Sheets row per story gives you a log of every mention over time.
+On the task page open *Integrations > Slack*, choose the event *Run succeeded* and a channel; or add a webhook on *Run succeeded* to Make, Zapier or n8n and send an e-mail or a message per story. A Google Sheets row per story gives you a log of every mention over time.
 
 ### Call it from code
 
@@ -1302,7 +1302,7 @@ No usernames, post text or comments are collected: only story metadata.
 
 ### Automation recipe: Slack
 
-1. On the task page open *Integrations → Slack* and log in with your Slack account.
+1. On the task page open *Integrations > Slack* and log in with your Slack account.
 2. Pick the event *Run succeeded*, the workspace and the channel.
 3. Customise the message (Handlebars template); link to the run's dataset.
 
@@ -2281,7 +2281,7 @@ One dataset item per new release, with the fields `source`, `sourceName`, `feedU
 ### Automation recipe
 
 - **Webhook**: set `webhookUrl` (secret input) to receive a POST only when new releases are found: point it at **n8n**, **Make**, Zapier or your own API.
-- **Slack**: task page → *Integrations → Slack* → event *Run succeeded*.
+- **Slack**: task page > *Integrations > Slack* > event *Run succeeded*.
 - **Google Sheets**: via Make or Zapier, one row per release, to keep a dependency log.
 - **Dependency review**: filter on `semverType: "major"` in your workflow to open a review ticket only for major upgrades.
 
@@ -2536,8 +2536,8 @@ Links are absolute and stripped of `utm_*` parameters. Author fields are never e
 
 ### Automation recipe
 
-- **Slack**: task page → *Integrations → Slack* → event *Run succeeded* → channel. Customise the message with the Handlebars template.
-- **Google Sheets**: via Zapier (*Apify: Actor run finished* → *Apify: Get dataset items* → *Google Sheets: Create spreadsheet row*) or Make.
+- **Slack**: task page > *Integrations > Slack* > event *Run succeeded* > channel. Customise the message with the Handlebars template.
+- **Google Sheets**: via Zapier (*Apify: Actor run finished* > *Apify: Get dataset items* > *Google Sheets: Create spreadsheet row*) or Make.
 - **n8n**: install the Apify community node, trigger on the task's run, fetch the dataset items, then post them where you need.
 - **Make**: Apify module, trigger on Actor runs plus an action that gets the dataset items.
 - **Newsletter or LLM summary**: feed the dataset (new items only, no duplicates) to your summariser.
@@ -2764,9 +2764,9 @@ The first diff run has no history, so every URL is reported as `new`: that is yo
 
 ### Automation recipe
 
-- **Slack**: on the task page open *Integrations → Slack*, pick the event *Run succeeded* and a channel.
+- **Slack**: on the task page open *Integrations > Slack*, pick the event *Run succeeded* and a channel.
 - **Webhook / n8n / Make**: add a webhook on *Run succeeded*; your workflow reads the run's default dataset and acts only when the item count is above zero. In n8n, the Apify community node can trigger on the run and fetch the dataset items; in Make, use the Apify module.
-- **Google Sheets**: through Make or Zapier (*Apify: Actor run finished* → *Get dataset items* → *Google Sheets: Create spreadsheet row*), or save results as files with the Google Drive integration.
+- **Google Sheets**: through Make or Zapier (*Apify: Actor run finished* > *Get dataset items* > *Google Sheets: Create spreadsheet row*), or save results as files with the Google Drive integration.
 - **Code**: call the Actor through the Apify API, see the [example clients](https://tools.brainsower.com/actors/#example-code).
 
 ### Call it from code
@@ -3024,7 +3024,7 @@ The first run of each source outputs the 10 newest releases (`firstRunMaxItemsPe
 
 #### Step 4: route the new releases to your team
 
-Use *Integrations → Slack* on the task, or the `webhookUrl` input to post to a Make, Zapier or n8n scenario that writes to a channel or a sheet. Each item holds `sourceName`, `version`, `publishedAt`, `semverType`, `url` and a plain-text excerpt.
+Use *Integrations > Slack* on the task, or the `webhookUrl` input to post to a Make, Zapier or n8n scenario that writes to a channel or a sheet. Each item holds `sourceName`, `version`, `publishedAt`, `semverType`, `url` and a plain-text excerpt.
 
 ### Call it from code
 

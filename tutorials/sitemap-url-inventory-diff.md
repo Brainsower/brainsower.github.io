@@ -52,9 +52,9 @@ The first diff run has no history, so every URL is reported as `new`: that is yo
 
 ## Automation recipe
 
-- **Slack**: on the task page open *Integrations → Slack*, pick the event *Run succeeded* and a channel.
+- **Slack**: on the task page open *Integrations > Slack*, pick the event *Run succeeded* and a channel.
 - **Webhook / n8n / Make**: add a webhook on *Run succeeded*; your workflow reads the run's default dataset and acts only when the item count is above zero. In n8n, the Apify community node can trigger on the run and fetch the dataset items; in Make, use the Apify module.
-- **Google Sheets**: through Make or Zapier (*Apify: Actor run finished* → *Get dataset items* → *Google Sheets: Create spreadsheet row*), or save results as files with the Google Drive integration.
+- **Google Sheets**: through Make or Zapier (*Apify: Actor run finished* > *Get dataset items* > *Google Sheets: Create spreadsheet row*), or save results as files with the Google Drive integration.
 - **Code**: call the Actor through the Apify API, see the [example clients](/actors/#example-code).
 
 ## Call it from code

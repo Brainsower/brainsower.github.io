@@ -89,7 +89,7 @@ Run it. The run's dataset has **one row per unique URL**:
 }
 ```
 
-Your files are in the **Storage → Key-value store** tab of the run (in ZIP mode, the `files-001.zip` parts). `sourceDataset` and `itemIndex` point to the row the URL came from, and your copied fields sit next to them. `fileUrl` links open when you are signed in to Apify, or with your API token.
+Your files are in the **Storage > Key-value store** tab of the run (in ZIP mode, the `files-001.zip` parts). `sourceDataset` and `itemIndex` point to the row the URL came from, and your copied fields sit next to them. `fileUrl` links open when you are signed in to Apify, or with your API token.
 
 The `status` column tells you what happened:
 

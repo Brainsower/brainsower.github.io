@@ -30,15 +30,15 @@ function pages(dir, out = []) {
     title = title.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
     const section = { actors: 'Tool', guides: 'Guide', tutorials: 'Tutorial' }[url.split('/')[1]] || 'Brainsower Tools';
     const price = (html.match(/<p class="buy-price">([^<]*)<\/p>\s*<p class="buy-unit">([^<]*)</) || []);
-    const priceLine = price[1] ? `${price[1]} ${price[2]}` : 'Paid per result · prices on every page';
+    const priceLine = price[1] ? `${price[1]} ${price[2]}` : 'Paid per result, prices on every page';
     await pg.setContent(`<html><head><style>@font-face{font-family:A;src:url(${font})}
       body{margin:0;width:1200px;height:630px;background:#121212;color:#fff;font-family:A,sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:64px 72px;box-sizing:border-box}
-      .k{font:500 22px monospace;letter-spacing:.06em;text-transform:uppercase;color:#FF9A6B}
+      .k{font-size:26px;font-weight:600;color:#FF9A6B}
       h1{font-size:${title.length > 70 ? 54 : 64}px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:18px 0 0;max-width:1000px}
       .f{display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid #333;padding-top:28px}
       .p{font:500 26px monospace;color:#B5B5B5} img{height:58px}</style></head>
       <body><div><div class="k">${esc(section)}</div><h1>${esc(title)}</h1></div>
-      <div class="f"><div class="p">${esc(priceLine)}</div><div style="display:flex;align-items:center;gap:16px"><img src="${logo}"><span style="font-size:26px;color:#B5B5B5;border-left:2px solid #4A4A4A;padding-left:16px">Tools</span></div></div></body></html>`);
+      <div class="f"><div class="p">${esc(priceLine)}</div><img src="${logo}"></div></body></html>`);
     await pg.evaluate(() => document.fonts.ready);
     await pg.screenshot({ path: path.join(outDir, name + '.png') });
     console.log(name);

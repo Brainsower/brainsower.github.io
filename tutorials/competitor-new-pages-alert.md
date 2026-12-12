@@ -64,7 +64,7 @@ One dataset item per new page:
 Add a `webhookUrl` to the input. When at least one page is new, the Actor sends **one POST** with a JSON summary, including a ready-to-post `text` line such as `Competitor New Pages Alert: 3 new on competitor-a.com; 1 new on competitor-b.io.`, the totals and up to 10 example URLs per domain. The webhook URL is a secret input and is never written to logs.
 
 - **Make**: create a scenario with a *Custom webhook* trigger, paste its URL into `webhookUrl`, run the Actor once with `webhookOnlyOnChanges: false` so Make learns the structure, then add a Slack, e-mail or **Google Sheets** module using `text` or `domains[]`.
-- **Zapier**: *Webhooks by Zapier → Catch Hook*, then *Slack → Send Channel Message* with the `text` field, or *Google Sheets → Create spreadsheet row*.
+- **Zapier**: *Webhooks by Zapier > Catch Hook*, then *Slack > Send Channel Message* with the `text` field, or *Google Sheets > Create spreadsheet row*.
 - **Slack only**: a Slack *Workflow Builder* webhook trigger can read the `text` variable and post it in a channel.
 - **n8n**: a *Webhook* node receives the POST; branch to Slack, Sheets or your database.
 

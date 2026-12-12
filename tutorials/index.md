@@ -13,7 +13,7 @@ Each tutorial starts from a concrete need, shows a real input and output, an aut
 <h2 id="{{ u.key }}">{{ u.title }}</h2>
 <ul class="link-list">
 {%- for p in tools %}
-  <li><a href="{{ p.tutorial | relative_url }}">{{ p.tutorial_title | escape }}</a> <span class="muted">with {{ p.name | escape }} · {{ p.price | split: " + " | first | escape }}</span></li>
+  <li><a href="{{ p.tutorial | relative_url }}">{{ p.tutorial_title | escape }}</a> <span class="muted">with {{ p.name | escape }} ({{ p.price | split: " + " | first | escape }})</span></li>
 {%- endfor %}
 </ul>
 {%- endfor %}

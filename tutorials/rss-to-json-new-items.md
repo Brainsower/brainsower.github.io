@@ -61,8 +61,8 @@ Links are absolute and stripped of `utm_*` parameters. Author fields are never e
 
 ## Automation recipe
 
-- **Slack**: task page → *Integrations → Slack* → event *Run succeeded* → channel. Customise the message with the Handlebars template.
-- **Google Sheets**: via Zapier (*Apify: Actor run finished* → *Apify: Get dataset items* → *Google Sheets: Create spreadsheet row*) or Make.
+- **Slack**: task page > *Integrations > Slack* > event *Run succeeded* > channel. Customise the message with the Handlebars template.
+- **Google Sheets**: via Zapier (*Apify: Actor run finished* > *Apify: Get dataset items* > *Google Sheets: Create spreadsheet row*) or Make.
 - **n8n**: install the Apify community node, trigger on the task's run, fetch the dataset items, then post them where you need.
 - **Make**: Apify module, trigger on Actor runs plus an action that gets the dataset items.
 - **Newsletter or LLM summary**: feed the dataset (new items only, no duplicates) to your summariser.

@@ -42,7 +42,7 @@ One dataset item per new release, with the fields `source`, `sourceName`, `feedU
 ## Automation recipe
 
 - **Webhook**: set `webhookUrl` (secret input) to receive a POST only when new releases are found: point it at **n8n**, **Make**, Zapier or your own API.
-- **Slack**: task page → *Integrations → Slack* → event *Run succeeded*.
+- **Slack**: task page > *Integrations > Slack* > event *Run succeeded*.
 - **Google Sheets**: via Make or Zapier, one row per release, to keep a dependency log.
 - **Dependency review**: filter on `semverType: "major"` in your workflow to open a review ticket only for major upgrades.
 
