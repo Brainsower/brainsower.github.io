@@ -3,18 +3,67 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## New job postings to Slack\nEvery hour, posts the jobs that appeared since the last run (Greenhouse, Lever, Ashby, Workable, SmartRecruiters…), filtered by keyword and location. First run = current openings.\n\n1. **Header Auth** credential: `Authorization` = `Bearer <Apify API token>`.\n2. Slack credential on **Post to Slack**.\n3. Edit **Settings** (`ats:board` list, comma-separated).\n\nActor: https://apify.com/brainsower/ats-jobs-feed?fpr=2vk49s",
-        "height": 300,
-        "width": 520
+        "content": "## New job postings from Greenhouse, Lever and Ashby to Slack\n\n### How it works\nEvery hour, posts one Slack message listing the job postings that appeared since the last run on the career pages you follow (Greenhouse, Lever, Ashby and other ATS public job boards), filtered by keyword, location or remote. No message when nothing is new. The workflow reads the data from the Apify Actor \"Ats Jobs Feed\" through a plain HTTP Request node (run-sync-get-dataset-items), so no community node is needed. A Code node shapes the result and the last node sends it to a Slack channel.\n\nCost: the Actor is billed per result on your own Apify account ($0.001 per job returned). 5 boards with 3 new matching jobs per hour = $0.003 per run; a run with no new job costs nothing in events.\n\nActor page: https://apify.com/brainsower/ats-jobs-feed?fpr=2vk49s\n\n### Setup\n1. Create a Header Auth credential for the HTTP Request node: name Authorization, value Bearer plus your Apify API token.\n2. Add the credential of the last node (a Slack channel).\n3. Open the Settings node and fill in your values, then run once manually before you activate the workflow.\n\n### Customization\nEvery parameter is in the Settings node, so you never need to edit the Code node. Set a Maximum cost per run on the Actor in Apify if you want a hard spending cap.",
+        "height": 640,
+        "width": 620,
+        "color": 1
       },
       "name": "Read me",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -40,
-        -360
+        -700,
+        -200
       ],
       "id": "919c28ca-8414-58e1-ab98-303933d2f0d1"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger and settings\nThe Schedule starts the run. All your values are in **Settings**; lists are comma-separated.",
+        "height": 400,
+        "width": 440,
+        "color": 7
+      },
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -200
+      ],
+      "id": "c3aabccd-883e-5ec5-bd49-52845f2d6655"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Run the Actor\nOne HTTP Request to the Apify API with your Header Auth credential. It waits for the run and returns its results.",
+        "height": 400,
+        "width": 220,
+        "color": 7
+      },
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -200
+      ],
+      "id": "4398e2ae-4d44-5b3d-ae5a-819c4dccd918"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Format and send\nBuilds one Slack message with every new job (title, company, location). Nothing is posted when no job is new.",
+        "height": 400,
+        "width": 400,
+        "color": 7
+      },
+      "name": "Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -200
+      ],
+      "id": "976ef720-63c8-543a-af3c-8585b235d702"
     },
     {
       "parameters": {

@@ -3,18 +3,67 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Weekly broken links report\nEvery Monday at 7:00, crawls your site (robots.txt respected), checks every link and e-mails the broken ones with the pages where they appear. No e-mail when nothing is broken.\n\n1. **Header Auth** credential: `Authorization` = `Bearer <Apify API token>`.\n2. SMTP credential on **Send report**.\n3. Edit **Settings**.\n\nActor: https://apify.com/brainsower/broken-links-checker?fpr=2vk49s",
-        "height": 300,
-        "width": 520
+        "content": "## Weekly broken links report by email\n\n### How it works\nEvery Monday at 7:00, crawls your site (robots.txt respected), checks every link and e-mails an HTML table of the broken ones with the pages where they appear. No e-mail when nothing is broken. The workflow reads the data from the Apify Actor \"Broken Links Checker\" through a plain HTTP Request node (run-sync-get-dataset-items), so no community node is needed. A Code node shapes the result and the last node sends it to an e-mail (SMTP).\n\nCost: the Actor is billed per result on your own Apify account ($0.001 per page crawled + $0.0005 per link checked). A 50-page site with 300 unique links = 0.05 + 0.15 = $0.20 per weekly run (≈ $0.87 a month).\n\nActor page: https://apify.com/brainsower/broken-links-checker?fpr=2vk49s\n\n### Setup\n1. Create a Header Auth credential for the HTTP Request node: name Authorization, value Bearer plus your Apify API token.\n2. Add the credential of the last node (an e-mail (SMTP)).\n3. Open the Settings node and fill in your values, then run once manually before you activate the workflow.\n\n### Customization\nEvery parameter is in the Settings node, so you never need to edit the Code node. Set a Maximum cost per run on the Actor in Apify if you want a hard spending cap.",
+        "height": 640,
+        "width": 620,
+        "color": 1
       },
       "name": "Read me",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -40,
-        -360
+        -700,
+        -200
       ],
       "id": "0196f02c-b7ab-59aa-a105-1f3d54c67f17"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger and settings\nThe Schedule starts the run. All your values are in **Settings**; lists are comma-separated.",
+        "height": 400,
+        "width": 440,
+        "color": 7
+      },
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -200
+      ],
+      "id": "8639063e-bbd1-5fe1-9f15-0b05bd84911b"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Run the Actor\nOne HTTP Request to the Apify API with your Header Auth credential. It waits for the run and returns its results.",
+        "height": 400,
+        "width": 220,
+        "color": 7
+      },
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -200
+      ],
+      "id": "9787e80d-78db-54e3-bd48-3935064f6694"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Format and send\nBuilds an HTML table of the broken links and e-mails it. No e-mail when nothing is broken.",
+        "height": 400,
+        "width": 400,
+        "color": 7
+      },
+      "name": "Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -200
+      ],
+      "id": "428378db-9ba4-5cd5-a031-ca81190ddd63"
     },
     {
       "parameters": {

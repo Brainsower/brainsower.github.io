@@ -3,18 +3,67 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## PDF to Markdown\nPOST `{\"pdfUrl\": \"https://…/file.pdf\"}` to the webhook URL. The response is one clean Markdown document (pages joined, tables as Markdown, OCR for scans).\n\n1. Create a **Header Auth** credential: name `Authorization`, value `Bearer <your Apify API token>`.\n2. Change defaults in **Settings**.\n\nActor: https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s",
-        "height": 300,
-        "width": 520
+        "content": "## PDF to Markdown for your AI assistant or RAG knowledge base\n\n### How it works\nSend a PDF URL to a webhook and get back one clean Markdown document: pages in order, headings and tables kept, OCR for scanned pages. Drop the result into your vector store, an AI agent, Notion or a file. The workflow reads the data from the Apify Actor \"Pdf To Text Markdown\" through a plain HTTP Request node (run-sync-get-dataset-items), so no community node is needed. A Code node shapes the result and the last node sends it to the HTTP response of your webhook.\n\nCost: the Actor is billed per result on your own Apify account ($0.003 per PDF + $0.0005 per text page, or $0.004 per OCR page). A 10-page text PDF = 0.003 + 10 × 0.0005 = $0.008; a 10-page scan = 0.003 + 10 × 0.004 = $0.043.\n\nActor page: https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s\n\n### Setup\n1. Create a Header Auth credential for the HTTP Request node: name Authorization, value Bearer plus your Apify API token.\n2. The last node answers the webhook call itself, so it needs no credential.\n3. Open the Settings node and change the defaults, activate the workflow, then POST {\"pdfUrl\": \"https://.../file.pdf\"} to the production webhook URL.\n\n### Customization\nEvery parameter is in the Settings node, so you never need to edit the Code node. Set a Maximum cost per run on the Actor in Apify if you want a hard spending cap.",
+        "height": 640,
+        "width": 620,
+        "color": 1
       },
       "name": "Read me",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -40,
-        -360
+        -700,
+        -200
       ],
       "id": "fd195451-a859-5382-b815-8ebcfc501ae5"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger and settings\nThe Webhook starts the run. All your values are in **Settings**; lists are comma-separated.",
+        "height": 400,
+        "width": 440,
+        "color": 7
+      },
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -200
+      ],
+      "id": "8ba95b63-b0d1-57ed-8ee5-8e8202bfda07"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Run the Actor\nOne HTTP Request to the Apify API with your Header Auth credential. It waits for the run and returns its results.",
+        "height": 400,
+        "width": 220,
+        "color": 7
+      },
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -200
+      ],
+      "id": "bbf71961-84b2-5203-98f5-bc8034bbfb27"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Format and send\nJoins the pages in order into one Markdown document and returns it as the webhook response.",
+        "height": 400,
+        "width": 400,
+        "color": 7
+      },
+      "name": "Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -200
+      ],
+      "id": "ff5ae30d-f8b6-54ab-8c42-0b397a43a51d"
     },
     {
       "parameters": {

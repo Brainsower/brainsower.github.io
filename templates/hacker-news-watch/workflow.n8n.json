@@ -3,18 +3,67 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Hacker News alerts to Slack\nEvery 30 minutes, posts new Hacker News stories that mention your keywords or link to your domains, above a points threshold. Each story is sent once.\n\n1. **Header Auth** credential: `Authorization` = `Bearer <Apify API token>`.\n2. Slack credential on **Post to Slack**.\n3. Edit **Settings**.\n\nActor: https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s",
-        "height": 300,
-        "width": 520
+        "content": "## Hacker News keyword and domain alerts to Slack\n\n### How it works\nEvery 30 minutes, posts one Slack message with the new Hacker News stories that mention your keywords or link to your domains, above a points threshold. Each story is sent once. The workflow reads the data from the Apify Actor \"Hacker News Watch\" through a plain HTTP Request node (run-sync-get-dataset-items), so no community node is needed. A Code node shapes the result and the last node sends it to a Slack channel.\n\nCost: the Actor is billed per result on your own Apify account ($0.001 per new story + $0.0005 per source checked (each keyword or domain)). 2 keywords, 1 new story = 0.001 + 0.001 = $0.002 per run; 48 runs a day with no news = $0.048 a day.\n\nActor page: https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s\n\n### Setup\n1. Create a Header Auth credential for the HTTP Request node: name Authorization, value Bearer plus your Apify API token.\n2. Add the credential of the last node (a Slack channel).\n3. Open the Settings node and fill in your values, then run once manually before you activate the workflow.\n\n### Customization\nEvery parameter is in the Settings node, so you never need to edit the Code node. Set a Maximum cost per run on the Actor in Apify if you want a hard spending cap.",
+        "height": 640,
+        "width": 620,
+        "color": 1
       },
       "name": "Read me",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -40,
-        -360
+        -700,
+        -200
       ],
       "id": "e74caa97-460f-5dc5-ac1b-145547c5a7d6"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger and settings\nThe Schedule starts the run. All your values are in **Settings**; lists are comma-separated.",
+        "height": 400,
+        "width": 440,
+        "color": 7
+      },
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -200
+      ],
+      "id": "79db175f-9a9a-5736-a438-ce433df75f2e"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Run the Actor\nOne HTTP Request to the Apify API with your Header Auth credential. It waits for the run and returns its results.",
+        "height": 400,
+        "width": 220,
+        "color": 7
+      },
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -200
+      ],
+      "id": "76a964ef-79ba-53e9-9b7f-2aaeb905fd6c"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Format and send\nBuilds one Slack message with every new story (points, comments). Nothing is posted when no story is new.",
+        "height": 400,
+        "width": 400,
+        "color": 7
+      },
+      "name": "Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        640,
+        -200
+      ],
+      "id": "b2352f30-9399-5c02-bbd5-d8101544fa13"
     },
     {
       "parameters": {
