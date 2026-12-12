@@ -22,6 +22,16 @@ Each tool is an [Apify](https://apify.com?fpr=2vk49s) Actor, **paid per result**
 - [How to find out when a competitor adds new pages to its website](/guides/monitor-competitor-sitemap-new-pages/): three methods, from a sitemap diff to a daily Slack alert.
 - [How to get new RSS or Atom items as JSON, in Slack or Google Sheets, without duplicates](/guides/rss-feed-new-articles-slack-google-sheets/): four methods, free and automated.
 - [How to validate Schema.org JSON-LD on every page of a website](/guides/validate-schema-org-json-ld-whole-site/): four methods, from Search Console to a sitemap-based audit.
+- [How to export all URLs of a website to a CSV file](/guides/export-all-urls-of-a-website-to-csv/): a one-line command for small sites, an Actor for nested or gzipped sitemaps.
+- [How to get EU tender alerts by CPV code in your inbox](/guides/monitor-eu-tenders-by-cpv-code-by-email/): a daily new-only search by CPV code, country and value, sent by e-mail.
+- [How to find redirect chains and redirect loops on your website](/guides/find-redirect-chains-and-loops-on-your-website/): curl for one URL, a whole-site scan with the page that contains each link.
+- [How to find product pages with a missing price in their JSON-LD](/guides/find-product-pages-missing-price-in-structured-data/): a bulk audit of Product and Offer markup, with the exact path of each error.
+- [How to convert PDFs to Markdown chunks that keep their page numbers](/guides/pdf-to-markdown-for-rag-with-page-numbers/): Markdown per page and a short script that keeps file and page in each chunk.
+- [How to turn a scanned PDF into text (OCR) without installing anything](/guides/ocr-scanned-pdf-to-text/): local OCR, supported languages, cost per page and what OCR gets wrong.
+- [How to get an alert when your brand or domain is posted on Hacker News](/guides/get-hacker-news-alerts-for-your-brand/): watch your product name and your domain, new stories only.
+- [How to track new releases of your Python dependencies from requirements.txt](/guides/track-release-notes-of-your-dependencies/): from requirements.txt to a daily list of new versions.
+- [How to turn an RSS or Atom feed into a JSON API call](/guides/turn-an-rss-feed-into-a-json-api/): one HTTP call, clean JSON, keyword filters, only new items.
+- [How to get alerted when pages disappear from a website's sitemap](/guides/detect-pages-removed-from-a-sitemap/): catch accidental removals after a deployment, or pages a competitor retired.
 
 Hacker News alerts are also available as a plain REST API: [Hacker News New Stories Alerts API on RapidAPI](https://rapidapi.com/MrVrops/api/hacker-news-new-stories-alerts-api) (free plan available).
 
