@@ -166,3 +166,7 @@ Use **Maximum cost per run** to cap spending: the run stops cleanly when the lim
 > **Try it on Apify:** [Website Tech Stack Detector & Change Tracker](https://apify.com/brainsower/tech-stack-detector?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+## Ready-made n8n template
+
+If you use n8n, import the free template [Enrich company websites in Google Sheets with their tech stack](/templates/tech-stack-detector/): the workflow is already wired to this tool (the sheet is read, each site analyzed and the technologies written back on the same row), with the settings in one node and the real cost of a test run.

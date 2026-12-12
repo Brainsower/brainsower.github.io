@@ -1,0 +1,258 @@
+{
+  "name": "Extract text from receipts and scanned images to Google Sheets (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Extract text from receipts and scanned images to Google Sheets\n\n### How it works\nPOST one or more image URLs (receipts, invoices, scanned letters, screenshots) to the webhook. The workflow reads the text of every image with the Apify Actor \"Image to Text OCR (Bulk)\" and appends one row per image to a Google Sheet: date, source URL, file name, OCR confidence, word count and the full text. The OCR runs on Apify, so nothing needs to be installed on your n8n server and no paid OCR or language model key is needed. The Actor is called through a plain HTTP Request node (run-sync-get-dataset-items), so no community node is needed.\n\nCost: the Actor is billed per image on your own Apify account, $0.002 per image with text, plus $0.001 per 12 megapixels above 12 MP. Images without text are free. 100 receipt photos cost about $0.20.\n\nActor page: https://apify.com/brainsower/image-ocr-text-extractor?fpr=2vk49s\n\n### Setup\n1. Create a Header Auth credential for the HTTP Request node: name Authorization, value Bearer plus your Apify API token.\n2. Select your Google Sheets credential on the last node. Add a header row to the sheet: extractedAt, source, fileName, confidence, wordCount, text.\n3. Fill spreadsheetId and sheetName in the Settings node, activate the workflow, then POST {\"imageUrls\": [\"https://.../receipt.jpg\"]} to the production webhook URL.\n\n### Customization\nChange ocrLanguages in Settings (for example eng, fra, deu) to match your documents. Rows with low confidence are easy to filter in the sheet.",
+        "height": 660,
+        "width": 620,
+        "color": 1
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        -200
+      ],
+      "id": "5c95d6de-8779-5a3a-8ecd-11c42f3f7c69"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Webhook and settings\nPOST `{\"imageUrls\": [...]}`. All your values are in **Settings**; lists are comma-separated.",
+        "height": 400,
+        "width": 420,
+        "color": 7
+      },
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -200
+      ],
+      "id": "e141a579-e64d-5289-8b4a-1172971b1e1e"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Run the Actor\nOne HTTP Request to the Apify API with your Header Auth credential. It waits for the OCR and returns one item per image.",
+        "height": 400,
+        "width": 200,
+        "color": 7
+      },
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        380,
+        -200
+      ],
+      "id": "f3c4bbe1-c47a-5e21-bf4c-f165536a1cbc"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Format and save\nKeeps six columns per image and appends one row per image to your sheet.",
+        "height": 400,
+        "width": 420,
+        "color": 7
+      },
+      "name": "Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        -200
+      ],
+      "id": "5e4265ce-015d-5072-b7b6-02b2da34d6a3"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "image-ocr-to-sheets",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Webhook (imageUrls)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9148df2a-9799-5d28-8471-9afa95b82d8f",
+      "webhookId": "44fe9278-e2af-5021-98b2-42726fc8a303"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1501fff2-b89f-5168-9087-54e553e6d386",
+              "name": "imageUrls",
+              "value": "={{ [].concat($json.body.imageUrls || $json.body.imageUrl || 'https://upload.wikimedia.org/wikipedia/commons/3/3c/GNOME_Text_Editor_Screenshot.png').join(',') }}",
+              "type": "string"
+            },
+            {
+              "id": "cd3e3ab0-fe79-51b5-a1bf-cc6a037183ad",
+              "name": "ocrLanguages",
+              "value": "eng",
+              "type": "string"
+            },
+            {
+              "id": "c7d60524-c48c-510a-bedb-09b12d84b928",
+              "name": "spreadsheetId",
+              "value": "YOUR_SPREADSHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "c5782562-42e2-5527-8302-e4b5e15fa728",
+              "name": "sheetName",
+              "value": "Sheet1",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "a5649ef7-659f-54db-b632-36bde80c9ac4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/brainsower~image-ocr-text-extractor/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "300"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ imageUrls: String($json.imageUrls).split(',').map(s => s.trim()).filter(Boolean), ocrLanguages: String($json.ocrLanguages).split(',').map(s => s.trim()).filter(Boolean), outputFormat: 'text' }) }}",
+        "options": {
+          "timeout": 330000
+        }
+      },
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "63cbd029-945d-582b-b7cd-3730d1ff974a"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One row per image. Google Sheets cells hold up to 50,000 characters.\nreturn $input.all().map(i => i.json).filter(r => r.source).map(r => ({ json: {\n  extractedAt: r.extractedAt || new Date().toISOString(), source: r.source, fileName: r.fileName || '',\n  confidence: r.confidence ?? '', wordCount: r.wordCount ?? 0, text: String(r.text || r.error || '').slice(0, 45000) } }));"
+      },
+      "name": "One row per image",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "fd63bf2d-a158-5d6d-a077-d43486065424"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.sheetName }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        0
+      ],
+      "id": "2fede357-5c11-5814-aee2-4c32aed68376"
+    }
+  ],
+  "connections": {
+    "Webhook (imageUrls)": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "One row per image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One row per image": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

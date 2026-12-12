@@ -1,17 +1,17 @@
 ---
 title: "n8n templates for web monitoring and PDF extraction, ready to import"
-description: "Six free n8n workflows you import in a minute: PDF to Markdown, job postings, RSS, Hacker News, broken links and competitor pages to Slack, Google Sheets or e-mail. Tested on real runs."
+description: "Free n8n workflows you import in a minute: PDF to Markdown, job postings, RSS, Hacker News, broken links, competitor pages, tech stack and screenshots to Slack, Google Sheets, Google Drive or e-mail. Tested on real runs."
 permalink: /templates/
 ---
 
 # n8n templates
 
-<p class="lead">Six workflows you import into n8n in a minute. Each one calls a Brainsower Actor on your own Apify account with a plain HTTP Request node: no community node to install, and it works on n8n Cloud.</p>
+<p class="lead">These workflows import into n8n in a minute. Each one calls a Brainsower Actor on your own Apify account with a plain HTTP Request node: no community node to install, and it works on n8n Cloud.</p>
 
-Every template was run end to end before publication, and the page shows the cost of that real run. The files contain no credential: you add your Apify token and your Slack, Google Sheets or SMTP account after the import.
+Every template was run end to end before publication, and the page shows the cost of that real run. The files contain no credential: you add your Apify token and your Slack, Google Sheets, Google Drive or SMTP account after the import.
 
 <ul class="tool-list tool-list-full">
-{%- for t in site.data.templates %}
+{%- for t in site.data.templates %}{% if t.public == false %}{% continue %}{% endif %}
   <li><a href="/templates/{{ t.slug }}/">{{ t.title | replace: " (n8n template)", "" | escape }}</a><span>{{ t.summary | escape }}</span><em>{{ t.cost | split: " + " | first | escape }}</em></li>
 {%- endfor %}
 </ul>

@@ -134,3 +134,7 @@ A domain that does not exist, whose DNS cannot be read, or whose registry answer
 **Actor page:** [Domain Report on the Apify Store](https://apify.com/brainsower/domain-report?fpr=2vk49s)
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+## Ready-made n8n template
+
+If you use n8n, import the free template [Weekly SSL certificate and domain expiry alerts by email](/templates/domain-report/): the workflow is already wired to this tool (your domains are checked every Monday and the ones close to expiry are e-mailed), with the settings in one node and the real cost of a test run.

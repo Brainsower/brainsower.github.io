@@ -108,3 +108,7 @@ Example: 100 pages, each as viewport + full page + PDF = 300 captures = $1.10. S
 > **Try it on Apify:** [Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+## Ready-made n8n template
+
+If you use n8n, import the free template [Daily website screenshots saved to Google Drive](/templates/website-screenshot-pdf/): the workflow is already wired to this tool (the pages you list are captured every morning and saved to a Drive folder), with the settings in one node and the real cost of a test run.

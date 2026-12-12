@@ -1,0 +1,263 @@
+{
+  "name": "Weekly SSL certificate and domain expiry alerts by email (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Weekly SSL certificate and domain expiry alerts by email\n\n### How it works\nEvery Monday at 8:00, the workflow checks the domains you list and e-mails you the ones that need attention: TLS certificates that expire soon, are expired or do not match the host name, and domain registrations close to their expiry date. The checks come from the Apify Actor \"Domain Report\" (DNS, TLS certificate, RDAP registration data), called through a plain HTTP Request node (run-sync-get-dataset-items), so no community node and no paid SSL checker API is needed. The e-mail is an HTML table with the domain, the problem and the expiry dates. No e-mail is sent when every domain is fine.\n\nCost: the Actor is billed $0.002 per domain checked on your own Apify account. 20 domains checked every week cost about $0.17 a month.\n\nActor page: https://apify.com/brainsower/domain-report?fpr=2vk49s\n\n### Setup\n1. Create a Header Auth credential for the HTTP Request node: name Authorization, value Bearer plus your Apify API token.\n2. Select your SMTP credential on the Send report node.\n3. Open the Settings node and enter your domains (comma-separated), the warning thresholds in days and the e-mail addresses. Run once, then activate.\n\n### Customization\nSet includeInfo to true to also receive the e-mail security notes (no SPF or no DMARC record). Change the Schedule node to run every day for critical domains.",
+        "height": 660,
+        "width": 620,
+        "color": 1
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        -200
+      ],
+      "id": "b20e196d-9fa5-53d0-a555-682e3d57ea0f"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger and settings\nThe Schedule starts the run every Monday. Domains, thresholds and e-mail addresses are in **Settings**.",
+        "height": 400,
+        "width": 420,
+        "color": 7
+      },
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -200
+      ],
+      "id": "d7267a8d-0c08-5449-b191-0c61fc4b157e"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Run the Actor\nOne HTTP Request to the Apify API with your Header Auth credential. One item per domain.",
+        "height": 400,
+        "width": 200,
+        "color": 7
+      },
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        380,
+        -200
+      ],
+      "id": "652df3be-23c9-5cae-82c3-eae7c2684372"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Format and send\nBuilds an HTML table of the problems and e-mails it. No e-mail when every domain is fine.",
+        "height": 400,
+        "width": 420,
+        "color": 7
+      },
+      "name": "Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        -200
+      ],
+      "id": "ae275dca-e811-5d74-af95-d494cd392148"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e1b84007-9080-514b-b610-326ad44e3022"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "31a66190-4e66-50dd-a32f-01be5452a0bf",
+              "name": "domains",
+              "value": "wikipedia.org, nodejs.org",
+              "type": "string"
+            },
+            {
+              "id": "d2c4f4e5-103b-5e48-9910-16f7ebf08941",
+              "name": "sslWarningDays",
+              "value": 21,
+              "type": "number"
+            },
+            {
+              "id": "ba493f9f-949b-54db-b8d2-976c56e39613",
+              "name": "domainWarningDays",
+              "value": 45,
+              "type": "number"
+            },
+            {
+              "id": "b41e6a72-b82a-5f0f-9db6-b0443d6e7e7b",
+              "name": "includeInfo",
+              "value": "false",
+              "type": "string"
+            },
+            {
+              "id": "d2c9fad5-9622-5c5a-a009-8a070b3a439e",
+              "name": "emailTo",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "aba4af19-9b4d-542a-92af-0686a0ca8ece",
+              "name": "emailFrom",
+              "value": "n8n@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "8eec5e4c-fbf5-5efc-a1fb-04aa72a9f86e"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/brainsower~domain-report/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "300"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: String($json.domains).split(',').map(s => s.trim()).filter(Boolean), sslExpiryWarningDays: $json.sslWarningDays, domainExpiryWarningDays: $json.domainWarningDays, checkDkim: false, techStack: false, trackChanges: false }) }}",
+        "options": {
+          "timeout": 330000
+        }
+      },
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "ea1b889d-189f-5b3a-bacf-293311d09b28"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Settings').first().json;\nconst keep = a => a.severity !== 'info' || String(cfg.includeInfo) === 'true';\nconst day = v => (v ? String(v).slice(0, 10) : '');\nconst rows = [];\nfor (const d of $input.all().map(i => i.json).filter(d => d.domain)) {\n  for (const a of (d.alerts || []).filter(keep)) rows.push({ d, a });\n  if (d.status && d.status !== 'ok' && d.error) rows.push({ d, a: { severity: 'error', message: d.error } });\n}\nif (!rows.length) return [];\nconst esc = s => String(s ?? '').replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\nconst html = `<p>${rows.length} problem(s) found on ${new Set(rows.map(r => r.d.domain)).size} domain(s).</p>`\n  + '<table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse\"><tr><th>Domain</th><th>Severity</th><th>Problem</th><th>Certificate valid to</th><th>Domain expires</th></tr>'\n  + rows.map(({ d, a }) => `<tr><td>${esc(d.domain)}</td><td>${esc(a.severity)}</td><td>${esc(a.message)}</td><td>${esc(day(d.sslValidTo))}</td><td>${esc(day(d.domainExpiresAt))}</td></tr>`).join('')\n  + '</table>';\nreturn [{ json: { subject: `Domain check: ${rows.length} problem(s) to fix`, html, count: rows.length } }];"
+      },
+      "name": "Build HTML report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "bdd044cb-5030-5ad3-b3ba-32a6d8ff7518"
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Settings').first().json.emailFrom }}",
+        "toEmail": "={{ $('Settings').first().json.emailTo }}",
+        "subject": "={{ $json.subject }}",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "name": "Send report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        0
+      ],
+      "id": "130bb6f0-8de6-56fa-b6c7-a90e5f3cd1ea"
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Build HTML report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build HTML report": {
+      "main": [
+        [
+          {
+            "node": "Send report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

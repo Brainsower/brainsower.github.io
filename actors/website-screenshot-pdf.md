@@ -11,6 +11,7 @@ Turns a list of URLs into image and PDF files with a direct link to each file: v
 - **Apify Store page:** [apify.com/brainsower/website-screenshot-pdf](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s)
 - **API id:** `brainsower~website-screenshot-pdf`
 - **Tutorial:** [step-by-step guide](/tutorials/website-screenshot-pdf/)
+- **n8n template:** [Daily website screenshots saved to Google Drive](/templates/website-screenshot-pdf/)
 
 ## Pricing (pay per event, as set on 2026-12-11)
 

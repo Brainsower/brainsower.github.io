@@ -116,3 +116,7 @@ Set **Maximum cost per run** in Apify: the Actor stops cleanly when it is reache
 **Actor page:** [Image to Text OCR (Bulk) on the Apify Store](https://apify.com/brainsower/image-ocr-text-extractor?fpr=2vk49s)
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+## Ready-made n8n template
+
+If you use n8n, import the free template [Extract text from receipts and scanned images to Google Sheets](/templates/image-ocr-text-extractor/): the workflow is already wired to this tool (a webhook receives image URLs and one row per image is appended to a sheet), with the settings in one node and the real cost of a test run.

@@ -1,0 +1,318 @@
+{
+  "name": "Enrich company websites in Google Sheets with their tech stack (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Enrich company websites in Google Sheets with their tech stack\n\n### How it works\nReads the company websites listed in a Google Sheet, detects the technologies each site uses and writes them back on the same row: all technologies, plus separate CMS, ecommerce and analytics columns. Use it to qualify a lead list (who runs Shopify, HubSpot or WordPress), to segment prospects or to watch what competitors switch to. Detection comes from the Apify Actor \"Website Tech Stack Detector\", which reads one page per site and matches it against a library of public signatures. The Actor is called through a plain HTTP Request node (run-sync-get-dataset-items), so no community node and no paid lookup subscription is needed.\n\nCost: the Actor is billed $0.0015 per site analyzed on your own Apify account. 1,000 websites cost $1.50.\n\nActor page: https://apify.com/brainsower/tech-stack-detector?fpr=2vk49s\n\n### Setup\n1. Create a Header Auth credential for the HTTP Request node: name Authorization, value Bearer plus your Apify API token.\n2. Select your Google Sheets credential on both Sheets nodes. The sheet needs a domain column, plus the columns technologies, cms, ecommerce, analytics and techCheckedAt.\n3. Fill spreadsheetId and sheetName in the Settings node, then click Execute workflow.\n\n### Customization\nWith onlyEmptyRows set to true, rows that already have technologies are skipped, so you can rerun it after adding new leads. Replace the manual trigger by a Schedule node to refresh the list every month.",
+        "height": 660,
+        "width": 620,
+        "color": 1
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        -200
+      ],
+      "id": "e52f3568-c071-5fd8-8da1-278a78ad5f3c"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger and settings\nClick **Execute workflow**. Sheet, column name and options are in **Settings**.",
+        "height": 400,
+        "width": 420,
+        "color": 7
+      },
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -200
+      ],
+      "id": "7b9d3de9-87b3-503a-b588-57c2db349ef1"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Read the sites\nReads the sheet and keeps the domains to analyze (rows without technologies if onlyEmptyRows is true).",
+        "height": 400,
+        "width": 420,
+        "color": 7
+      },
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        380,
+        -200
+      ],
+      "id": "e49e8638-735c-5fe7-89c3-dab2966c42b7"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Detect and write back\nOne HTTP Request to the Apify API, then one row update per site, matched on the domain column.",
+        "height": 400,
+        "width": 640,
+        "color": 7
+      },
+      "name": "Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        820,
+        -200
+      ],
+      "id": "eb9e6c72-1112-5c87-ae3b-9b80f9d6abd4"
+    },
+    {
+      "parameters": {},
+      "name": "Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1eef12b7-46f1-5586-8965-fbc7341902be"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a87d8be9-b5b0-56d6-a5f6-ef7415faf5a8",
+              "name": "spreadsheetId",
+              "value": "YOUR_SPREADSHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "d718a88e-2bf1-5997-8bd2-7ef88737afd2",
+              "name": "sheetName",
+              "value": "Sheet1",
+              "type": "string"
+            },
+            {
+              "id": "261be44e-c348-540c-8c0a-c6e85b731b05",
+              "name": "domainColumn",
+              "value": "domain",
+              "type": "string"
+            },
+            {
+              "id": "de1b6c96-b437-5655-b28c-c19dfc94a7be",
+              "name": "onlyEmptyRows",
+              "value": "true",
+              "type": "string"
+            },
+            {
+              "id": "6c5e210c-39d2-5961-b439-1c7e68a4be6f",
+              "name": "maxSites",
+              "value": 200,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "4ddc67c0-d7eb-5459-8a71-4e23381175f9"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.sheetName }}",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "name": "Read sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        0
+      ],
+      "id": "58baee3b-6d54-509d-9cfd-b7a904af2f6c"
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Settings').first().json;\nconst seen = new Set(), domains = [];\nfor (const r of $input.all().map(i => i.json)) {\n  const v = String(r[cfg.domainColumn] ?? '').trim();\n  if (!v || (String(cfg.onlyEmptyRows) === 'true' && r.technologies)) continue;\n  if (!seen.has(v)) { seen.add(v); domains.push(v); }\n}\nif (!domains.length) return [];\nreturn [{ json: { domains: domains.slice(0, Number(cfg.maxSites) || 200) } }];"
+      },
+      "name": "Collect domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "4185c740-0530-5485-9210-d19f7024a786"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/brainsower~tech-stack-detector/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "600"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: $json.domains, trackChanges: false, includeEvidence: false }) }}",
+        "options": {
+          "timeout": 630000
+        }
+      },
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "f6d00cc4-2b71-578a-9e93-8bb31f842759"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Match each result to its row by host name (protocol, www. and path ignored).\nconst cfg = $('Settings').first().json;\nconst host = v => String(v || '').toLowerCase().replace(/^[a-z]+:\\/\\//, '').replace(/^www\\./, '').split(/[\\/?#]/)[0];\nconst byHost = new Map($('Collect domains').first().json.domains.map(d => [host(d), d]));\nconst pick = (cats, names) => names.flatMap(n => (cats || {})[n] || []).join(', ');\nreturn $input.all().map(i => i.json).filter(r => r.domain || r.input).map(r => ({ json: {\n  [cfg.domainColumn]: byHost.get(host(r.input)) || byHost.get(host(r.domain)) || r.input || r.domain,\n  technologies: r.status === 'ok' ? (r.technologyNames || []).join(', ') : `error: ${r.error || r.status}`,\n  cms: pick(r.categories, ['CMS', 'Headless CMS', 'Website builders', 'Blogs']),\n  ecommerce: pick(r.categories, ['Ecommerce', 'Payment processors']),\n  analytics: pick(r.categories, ['Analytics', 'Tag managers']),\n  techCheckedAt: r.checkedAt || new Date().toISOString() } }));"
+      },
+      "name": "Map columns",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "c11ec391-9003-5bc9-83dd-80ceaa214fee"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.sheetName }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "={{ $('Settings').first().json.domainColumn }}"
+          ],
+          "schema": []
+        },
+        "options": {}
+      },
+      "name": "Update rows",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1320,
+        0
+      ],
+      "id": "fb59727c-738b-54ad-93ce-061de01ac2e1"
+    }
+  ],
+  "connections": {
+    "Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Read sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read sheet": {
+      "main": [
+        [
+          {
+            "node": "Collect domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect domains": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Map columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map columns": {
+      "main": [
+        [
+          {
+            "node": "Update rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

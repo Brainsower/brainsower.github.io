@@ -1,0 +1,282 @@
+{
+  "name": "Daily website screenshots saved to Google Drive (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily website screenshots saved to Google Drive\n\n### How it works\nEvery morning, the workflow captures the web pages you list and saves each image (or PDF) to a Google Drive folder, with the date and the page in the file name. Use it to keep a visual archive of your own site, of competitor home and pricing pages, or of landing pages for compliance. Captures come from the Apify Actor \"Website Screenshot & PDF\", which renders the page in a real browser, hides cookie banners and loads lazy images. The Actor is called through a plain HTTP Request node (run-sync-get-dataset-items); a second HTTP Request downloads each file from the run's storage.\n\nCost: the Actor is billed per capture on your own Apify account, $0.003 for a viewport image and $0.004 for a full-page image or a PDF. Failed captures are free. 5 full pages a day cost about $0.60 a month.\n\nActor page: https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s\n\n### Setup\n1. Create a Header Auth credential: name Authorization, value Bearer plus your Apify API token. Select it on both HTTP Request nodes.\n2. Select your Google Drive credential on the last node.\n3. Open the Settings node, enter the page URLs (comma-separated), the capture format and the ID of your Drive folder. Run once, then activate.\n\n### Customization\nformat accepts viewport, fullPage or pdf. Change the Schedule node to capture every week or every hour.",
+        "height": 660,
+        "width": 620,
+        "color": 1
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        -200
+      ],
+      "id": "7a56cbf6-b65b-58d0-977f-f8ecb9d6a299"
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger and settings\nThe Schedule starts the run every morning. Pages, format and Drive folder are in **Settings**.",
+        "height": 400,
+        "width": 420,
+        "color": 7
+      },
+      "name": "Section 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -200
+      ],
+      "id": "62c607cf-82ae-552d-9211-ecabf373081f"
+    },
+    {
+      "parameters": {
+        "content": "## 2. Run the Actor\nOne HTTP Request to the Apify API with your Header Auth credential. One item per page.",
+        "height": 400,
+        "width": 200,
+        "color": 7
+      },
+      "name": "Section 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        380,
+        -200
+      ],
+      "id": "3eed4ef5-c4b6-5e13-a23f-6d21d73ac5ab"
+    },
+    {
+      "parameters": {
+        "content": "## 3. Download and save\nOne item per capture, downloaded with the same credential, then uploaded to your Drive folder.",
+        "height": 400,
+        "width": 640,
+        "color": 7
+      },
+      "name": "Section 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        600,
+        -200
+      ],
+      "id": "4fdb279b-857f-59c0-9fbb-afa10c4c8f8a"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4b0a6468-454f-5037-81a2-18ef3524046d"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "43dd32d1-bf80-59c6-8e65-ede992d95208",
+              "name": "urls",
+              "value": "https://www.python.org/",
+              "type": "string"
+            },
+            {
+              "id": "a2072195-af3d-5ae7-9e85-8f0c78289d6c",
+              "name": "format",
+              "value": "fullPage",
+              "type": "string"
+            },
+            {
+              "id": "7be955ae-9375-5d03-9595-6a9fc5a180d7",
+              "name": "driveFolderId",
+              "value": "YOUR_FOLDER_ID",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "92bcfd32-ff11-5771-9157-bb277822d8cd"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/brainsower~website-screenshot-pdf/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "600"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ urls: String($json.urls).split(',').map(s => s.trim()).filter(Boolean), formats: [$json.format], device: 'custom', viewportWidth: 1280, viewportHeight: 800, imageType: 'png', hideCookieBanners: true }) }}",
+        "options": {
+          "timeout": 630000
+        }
+      },
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "fcf66fc3-188b-58a2-a2a4-ae517a7f34a3"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One item per captured file. The file name holds the date and the page.\nconst day = new Date().toISOString().slice(0, 10);\nconst out = [];\nfor (const p of $input.all().map(i => i.json)) {\n  for (const c of p.captures || []) {\n    const ext = (c.key || '').split('.').pop() || 'png';\n    const page = String(p.url).replace(/^https?:\\/\\//, '').replace(/[^a-zA-Z0-9.-]+/g, '_').replace(/_+$/, '');\n    out.push({ json: { page: p.url, title: p.title || '', format: c.format, fileUrl: c.url, fileName: `${day}_${page}_${c.format}.${ext}` } });\n  }\n}\nreturn out;"
+      },
+      "name": "One item per capture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "c35f889d-d695-5e2e-8775-fe00acf936f2"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.fileUrl }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "name": "Download capture",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "dc4a34de-0023-5928-9b71-5a4616f5f784"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('One item per capture').item.json.fileName }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.driveFolderId }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "name": "Upload to Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "c16f504f-1766-5e18-bd7d-ec948313113b"
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "One item per capture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per capture": {
+      "main": [
+        [
+          {
+            "node": "Download capture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download capture": {
+      "main": [
+        [
+          {
+            "node": "Upload to Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

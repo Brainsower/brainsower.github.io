@@ -11,6 +11,7 @@ Paste a list of domains and get one row per website with the technologies it use
 - **Apify Store page:** [apify.com/brainsower/tech-stack-detector](https://apify.com/brainsower/tech-stack-detector?fpr=2vk49s)
 - **API id:** `brainsower~tech-stack-detector`
 - **Tutorial:** [step-by-step guide](/tutorials/tech-stack-detector/)
+- **n8n template:** [Enrich company websites in Google Sheets with their tech stack](/templates/tech-stack-detector/)
 
 ## Pricing (pay per event, as set on 2026-12-11)
 
