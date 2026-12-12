@@ -127,7 +127,6 @@
   slug: "image-compressor-converter"
   apify_id: "image-compressor-converter"
   price_value: 0.002
-  public: false
   actor: "/actors/image-compressor-converter/"
   tutorial: "/tutorials/image-compressor-converter/"
   tutorial_title: "Convert and compress images in bulk (WebP, AVIF, JPEG, PNG)"
