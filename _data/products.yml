@@ -145,7 +145,6 @@
   slug: "ats-jobs-feed"
   apify_id: "ats-jobs-feed"
   price_value: 0.001
-  public: false
   actor: "/actors/ats-jobs-feed/"
   tutorial: "/tutorials/ats-jobs-feed/"
   tutorial_title: "Track new job postings at 50 companies (Greenhouse, Lever, Ashby) every day"
