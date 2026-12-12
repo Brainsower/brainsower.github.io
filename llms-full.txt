@@ -186,6 +186,10 @@ Use `postedWithinDays` to skip older jobs, and Apify's **Maximum cost per run** 
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
+### Ready-made n8n template
+
+If you use n8n, import the free template [New job postings from Greenhouse, Lever and Ashby to Slack](https://tools.brainsower.com/templates/ats-jobs-feed/): the workflow is already wired to this tool, with the settings in one node and the real cost of a test run.
+
 ---
 
 # Find broken links and redirect chains on your website
@@ -310,6 +314,10 @@ Prefer a ready-made report? [Order a broken link audit](https://tools.brainsower
 
 **Need it done for you?** We can run the check and send you the report: [see the Fiverr offer](https://www.fiverr.com/s/yedya4A).
 
+### Ready-made n8n template
+
+If you use n8n, import the free template [Weekly broken links report by email](https://tools.brainsower.com/templates/broken-links-checker/): the workflow is already wired to this tool, with the settings in one node and the real cost of a test run.
+
 ---
 
 # Get an alert when a competitor publishes a new page
@@ -431,6 +439,10 @@ Example: 5 domains checked every day with no new page = 5 × $0.002 = **$0.01 pe
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+### Ready-made n8n template
+
+If you use n8n, import the free template [New pages on a competitor website to Slack](https://tools.brainsower.com/templates/competitor-new-pages-alert/): the workflow is already wired to this tool, with the settings in one node and the real cost of a test run.
 
 ---
 
@@ -1374,6 +1386,10 @@ Replace `YOUR_KEY` with the key shown in your own RapidAPI account. The BASIC pl
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
+### Ready-made n8n template
+
+If you use n8n, import the free template [Hacker News keyword and domain alerts to Slack](https://tools.brainsower.com/templates/hacker-news-watch/): the workflow is already wired to this tool, with the settings in one node and the real cost of a test run.
+
 ---
 
 # Convert and compress images in bulk to WebP, AVIF, JPEG or PNG (resize, remove EXIF)
@@ -2130,6 +2146,10 @@ Examples: a 100-page text PDF costs $0.003 + 100 × $0.0005 = **$0.053**; a 10-p
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
+### Ready-made n8n template
+
+If you use n8n, import the free template [PDF to Markdown for your AI assistant or RAG knowledge base](https://tools.brainsower.com/templates/pdf-to-text-markdown/): the workflow is already wired to this tool, with the settings in one node and the real cost of a test run.
+
 ---
 
 # How to convert PDFs to Markdown chunks that keep their page numbers
@@ -2591,6 +2611,10 @@ Examples: 10 feeds checked daily cost **$0.01 per day** plus $0.001 per new item
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+### Ready-made n8n template
+
+If you use n8n, import the free template [New RSS items filtered by keyword to Google Sheets](https://tools.brainsower.com/templates/rss-atom-monitor/): the workflow is already wired to this tool, with the settings in one node and the real cost of a test run.
 
 ---
 

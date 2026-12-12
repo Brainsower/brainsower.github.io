@@ -11,6 +11,7 @@ Converts the PDFs you link to clean text and Markdown, one record per page: head
 - **Apify Store page:** [apify.com/brainsower/pdf-to-text-markdown](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s)
 - **API id:** `brainsower~pdf-to-text-markdown`
 - **Tutorial:** [step-by-step guide](/tutorials/pdf-to-markdown-for-llm/)
+- **n8n template:** [PDF to Markdown for your AI assistant or RAG knowledge base](/templates/pdf-to-text-markdown/)
 
 ## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 

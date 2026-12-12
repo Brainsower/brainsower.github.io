@@ -121,3 +121,7 @@ Example: 5 domains checked every day with no new page = 5 × $0.002 = **$0.01 pe
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
 
 **Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
+
+## Ready-made n8n template
+
+If you use n8n, import the free template [New pages on a competitor website to Slack](/templates/competitor-new-pages-alert/): the workflow is already wired to this tool, with the settings in one node and the real cost of a test run.

@@ -64,6 +64,9 @@
 {%- elsif section == "tutorials" and page.url != "/tutorials/" %},
           { "@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://tools.brainsower.com/tutorials/" },
           { "@type": "ListItem", "position": 3, "name": {{ page_title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+{%- elsif section == "templates" and page.url != "/templates/" %},
+          { "@type": "ListItem", "position": 2, "name": "Templates", "item": "https://tools.brainsower.com/templates/" },
+          { "@type": "ListItem", "position": 3, "name": {{ page_title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
 {%- elsif section == "guides" and page.url != "/guides/" %},
           { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tools.brainsower.com/guides/" },
           { "@type": "ListItem", "position": 3, "name": {{ page_title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
@@ -141,6 +144,7 @@
         <a href="{{ '/' | relative_url }}">Home</a>
 {%- if section == "actors" and page.url != "/actors/" %} <span aria-hidden="true">/</span> <a href="{{ '/actors/' | relative_url }}">Tools</a>
 {%- elsif section == "tutorials" and page.url != "/tutorials/" %} <span aria-hidden="true">/</span> <a href="{{ '/tutorials/' | relative_url }}">Tutorials</a>
+{%- elsif section == "templates" and page.url != "/templates/" %} <span aria-hidden="true">/</span> <a href="{{ '/templates/' | relative_url }}">Templates</a>
 {%- elsif section == "guides" and page.url != "/guides/" %} <span aria-hidden="true">/</span> <a href="{{ '/guides/' | relative_url }}">Guides</a>
 {%- endif %} <span aria-hidden="true">/</span> <span aria-current="page">{% if tool %}{{ tool.name | escape }}{% else %}{{ page_title | split: ":" | first | escape }}{% endif %}</span>
       </nav>
@@ -217,6 +221,7 @@
         <p class="foot-h">Learn</p>
         <a href="{{ '/guides/' | relative_url }}">Guides</a>
         <a href="{{ '/tutorials/' | relative_url }}">Tutorials</a>
+        <a href="{{ '/templates/' | relative_url }}">n8n templates</a>
         <a href="{{ '/about/' | relative_url }}">Pricing and limits</a>
       </div>
       <div>

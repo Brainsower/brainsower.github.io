@@ -1,0 +1,211 @@
+{
+  "name": "New pages on a competitor website to Slack (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Competitor new pages to Slack\nEvery morning, reads your competitors' sitemaps and posts the pages published since the last run (blog posts, pricing, integrations…). The first run records the current pages and posts the `firstRunPreview` most recent ones.\n\n1. **Header Auth** credential: `Authorization` = `Bearer <Apify API token>`.\n2. Slack credential on **Post to Slack**.\n3. Edit **Settings**.\n\nActor: https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s",
+        "height": 300,
+        "width": 520
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -360
+      ],
+      "id": "b8b3e1c3-b43e-586c-a922-4047be243ced"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3dc5e6c9-7068-5a2c-a258-b29fae1e40ab"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d852ce0e-6ae1-54d6-bd11-17fe5a93da99",
+              "name": "domains",
+              "value": "nodejs.org",
+              "type": "string"
+            },
+            {
+              "id": "a5909573-90c4-56d1-8eea-8c7f43db2e2b",
+              "name": "includePatterns",
+              "value": "blog",
+              "type": "string"
+            },
+            {
+              "id": "3a124d0f-ddef-58cf-86d5-535800c502b2",
+              "name": "excludePatterns",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "de87d46f-e32a-587c-a0b4-ae627c27b08e",
+              "name": "firstRunPreview",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "a6d09db4-5fd6-5493-8e6d-21f9c6307ddf",
+              "name": "slackChannel",
+              "value": "#competitors",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "8cf3b765-0e62-5ff2-a238-d36202e6fd32"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/brainsower~competitor-new-pages-alert/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "600"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: $json.domains.split(',').map(s => s.trim()).filter(Boolean), includePatterns: $json.includePatterns.split(',').map(s => s.trim()).filter(Boolean), excludePatterns: $json.excludePatterns.split(',').map(s => s.trim()).filter(Boolean), alertOn: 'new', firstRunMaxUrlsPerDomain: $json.firstRunPreview, stateStoreName: 'n8n-competitor-pages-to-slack' }) }}",
+        "options": {
+          "timeout": 630000
+        }
+      },
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "6bf57544-7672-54bd-94ef-9a941a3f3973"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One Slack message for the whole run (no message when nothing is new).\nconst lines = $input.all().map(i => i.json).map(p => `• <${p.url}|${p.url.replace(/^https?:\\/\\//, '')}>${p.lastmod ? ' · ' + p.lastmod.slice(0, 10) : ''}`);\nif (!lines.length) return [];\nconst max = 40;\nlet text = `*${lines.length} new competitor page(s)*` + '\\n' + lines.slice(0, max).join('\\n');\nif (lines.length > max) text += `\\n…and ${lines.length - max} more`;\nreturn [{ json: { text, count: lines.length } }];"
+      },
+      "name": "Format Slack message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "fbb07425-5317-5a9e-b1f3-117141ec11d8"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.slackChannel }}",
+          "mode": "name"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false
+        }
+      },
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "fc8881ef-2f9e-5e47-8e8c-b8767ca8b523"
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Format Slack message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Slack message": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

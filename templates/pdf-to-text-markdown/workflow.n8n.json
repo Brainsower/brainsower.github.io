@@ -1,0 +1,194 @@
+{
+  "name": "PDF to Markdown for your AI assistant or RAG knowledge base (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## PDF to Markdown\nPOST `{\"pdfUrl\": \"https://…/file.pdf\"}` to the webhook URL. The response is one clean Markdown document (pages joined, tables as Markdown, OCR for scans).\n\n1. Create a **Header Auth** credential: name `Authorization`, value `Bearer <your Apify API token>`.\n2. Change defaults in **Settings**.\n\nActor: https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s",
+        "height": 300,
+        "width": 520
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -360
+      ],
+      "id": "fd195451-a859-5382-b815-8ebcfc501ae5"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pdf-to-markdown",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook (pdfUrl)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bea62069-6ef9-555a-93de-656fbef00b76",
+      "webhookId": "f27c6fc6-416a-5365-a104-721694431c77"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d5b1a728-c3dd-598e-82e7-e1a1d5b58b99",
+              "name": "pdfUrl",
+              "value": "={{ $json.body.pdfUrl || 'https://www.irs.gov/pub/irs-pdf/p1.pdf' }}",
+              "type": "string"
+            },
+            {
+              "id": "d0f86bdd-e10b-5ff9-b120-245ecb25b6f1",
+              "name": "pageRange",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "77e18c76-f4cb-5820-8cbc-c8a02932080f",
+              "name": "maxPagesPerPdf",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "79c86f58-782c-55a5-bf51-4fb8944d3e66",
+              "name": "ocrLanguages",
+              "value": "eng",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "9ba6e74a-4a13-5616-826b-30f15dfe3e7e"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/brainsower~pdf-to-text-markdown/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "300"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ pdfUrls: [$json.pdfUrl], pageRange: $json.pageRange, maxPagesPerPdf: $json.maxPagesPerPdf, outputFormat: 'markdown', ocr: true, ocrLanguages: $json.ocrLanguages.split(',').map(s => s.trim()).filter(Boolean) }) }}",
+        "options": {
+          "timeout": 330000
+        }
+      },
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "ba1b5565-7090-579d-87b8-bdd62d64e68a"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Dataset = one item per page. Join them in page order.\nconst pages = $input.all().map(i => i.json).filter(p => p.type === 'page' || p.page).sort((a, b) => a.page - b.page);\nconst first = pages[0] || {};\nconst markdown = pages.map(p => p.markdown || p.text || '').join('\\n\\n---\\n\\n');\nreturn [{ json: { source: first.source || $('Settings').first().json.pdfUrl, title: (first.document || {}).title || first.fileName || null,\n  pageCount: first.pageCount || pages.length, ocrPages: pages.filter(p => p.ocrApplied).length, charCount: markdown.length, markdown } }];"
+      },
+      "name": "Join pages into one document",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "44fec30d-7ca3-527c-99f1-b36de17ef3ef"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "name": "Respond with Markdown",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ],
+      "id": "96cccd85-487e-5b19-b482-b74d3ac34513"
+    }
+  ],
+  "connections": {
+    "Webhook (pdfUrl)": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Join pages into one document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Join pages into one document": {
+      "main": [
+        [
+          {
+            "node": "Respond with Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

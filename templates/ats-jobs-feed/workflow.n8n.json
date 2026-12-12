@@ -1,0 +1,211 @@
+{
+  "name": "New job postings from Greenhouse, Lever and Ashby to Slack (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## New job postings to Slack\nEvery hour, posts the jobs that appeared since the last run (Greenhouse, Lever, Ashby, Workable, SmartRecruiters…), filtered by keyword and location. First run = current openings.\n\n1. **Header Auth** credential: `Authorization` = `Bearer <Apify API token>`.\n2. Slack credential on **Post to Slack**.\n3. Edit **Settings** (`ats:board` list, comma-separated).\n\nActor: https://apify.com/brainsower/ats-jobs-feed?fpr=2vk49s",
+        "height": 300,
+        "width": 520
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -360
+      ],
+      "id": "919c28ca-8414-58e1-ab98-303933d2f0d1"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1f9f3955-b9aa-5d71-ba2d-2bfd3359a996"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f3f51673-9bde-5867-acf5-1e04f454d1ec",
+              "name": "companies",
+              "value": "ashby:ramp",
+              "type": "string"
+            },
+            {
+              "id": "3c71e61c-f708-50a9-aa6c-59376b081113",
+              "name": "keywords",
+              "value": "security",
+              "type": "string"
+            },
+            {
+              "id": "d1239051-a116-5191-a1fe-ed90dae310d0",
+              "name": "locations",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "1806d2b5-59f1-5180-b811-1169f953cb36",
+              "name": "remoteOnly",
+              "value": "false",
+              "type": "string"
+            },
+            {
+              "id": "bbff7fe3-b28c-5a4a-9b63-5996ac6b991b",
+              "name": "slackChannel",
+              "value": "#jobs",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "33f8d483-e70f-511e-9075-25fa40246a82"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/brainsower~ats-jobs-feed/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "300"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ companies: $json.companies.split(',').map(s => s.trim()).filter(Boolean), mode: 'new', reportRemoved: false, keywords: $json.keywords.split(',').map(s => s.trim()).filter(Boolean), locations: $json.locations.split(',').map(s => s.trim()).filter(Boolean), remoteOnly: $json.remoteOnly === 'true', stateStoreName: 'n8n-ats-jobs-to-slack' }) }}",
+        "options": {
+          "timeout": 330000
+        }
+      },
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "ef19ce60-4fe6-5996-a735-0c5091021a61"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One Slack message for the whole run (no message when nothing is new).\nconst lines = $input.all().map(i => i.json).map(j => `• <${j.url}|${j.title}> · ${j.company} · ${j.location || (j.isRemote ? 'Remote' : '')}`);\nif (!lines.length) return [];\nconst max = 40;\nlet text = `*${lines.length} new job posting(s)*` + '\\n' + lines.slice(0, max).join('\\n');\nif (lines.length > max) text += `\\n…and ${lines.length - max} more`;\nreturn [{ json: { text, count: lines.length } }];"
+      },
+      "name": "Format Slack message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "2c771e27-e430-50b9-9d2b-233e80499985"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.slackChannel }}",
+          "mode": "name"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false
+        }
+      },
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "fa11d970-da26-5569-9cb0-2f5e3539365c"
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Format Slack message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Slack message": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -102,3 +102,7 @@ Examples: a 100-page text PDF costs $0.003 + 100 × $0.0005 = **$0.053**; a 10-p
 > **Try it on Apify:** [PDF to Text & Markdown](https://apify.com/brainsower/pdf-to-text-markdown?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+
+## Ready-made n8n template
+
+If you use n8n, import the free template [PDF to Markdown for your AI assistant or RAG knowledge base](/templates/pdf-to-text-markdown/): the workflow is already wired to this tool, with the settings in one node and the real cost of a test run.

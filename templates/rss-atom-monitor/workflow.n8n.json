@@ -1,0 +1,218 @@
+{
+  "name": "New RSS items filtered by keyword to Google Sheets (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## RSS / Atom to Google Sheets\nEvery hour, appends only the **new** items of your feeds that match your keywords (title, link, date, summary). Deduplicated across runs and feeds.\n\n1. **Header Auth** credential: `Authorization` = `Bearer <Apify API token>`.\n2. Google Sheets credential; the sheet needs a header row: `published, feed, title, link, summary`.\n3. Edit **Settings**.\n\nActor: https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s",
+        "height": 300,
+        "width": 520
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -360
+      ],
+      "id": "b549d9ae-d99f-54ab-9ec8-6932407f6a18"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "13c0f879-a4c7-5ee4-97f2-3b1500be22cb"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "583bb69c-f8e1-590d-9397-db7a1ad0dd8c",
+              "name": "feeds",
+              "value": "https://blog.rust-lang.org/feed.xml",
+              "type": "string"
+            },
+            {
+              "id": "887b5fc2-a485-52d3-9c1d-926f0f068f1d",
+              "name": "includeKeywords",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "c0cfea27-a3a4-5d47-b53d-4a0648cb6e39",
+              "name": "excludeKeywords",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "c027b69b-7c30-54cd-97ca-36d3dab8c2c8",
+              "name": "spreadsheetId",
+              "value": "YOUR_SPREADSHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "944d1c47-85ad-5a15-9967-5087a3093fd1",
+              "name": "sheetName",
+              "value": "Sheet1",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "1090e833-0e9e-5c65-bd4b-cb64686088db"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/brainsower~rss-atom-monitor/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "300"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ feeds: $json.feeds.split(',').map(s => s.trim()).filter(Boolean), includeKeywords: $json.includeKeywords.split(',').map(s => s.trim()).filter(Boolean), excludeKeywords: $json.excludeKeywords.split(',').map(s => s.trim()).filter(Boolean), firstRunMaxItemsPerFeed: 5, summaryMaxChars: 300, stateStoreName: 'n8n-rss-to-sheets' }) }}",
+        "options": {
+          "timeout": 330000
+        }
+      },
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "c98d4ac9-1576-54f3-ab7f-5e4de748608f"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(i => ({ json: { published: i.json.published || i.json.updated || '', feed: i.json.feedTitle || i.json.feedUrl,\n  title: i.json.title || '', link: i.json.link || '', summary: i.json.summary || '' } }));"
+      },
+      "name": "Pick columns",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "ea242404-72d2-51c5-88a5-a5327793ac06"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.sheetName }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        0
+      ],
+      "id": "8421ce89-b9db-514c-9eea-0aa118c2b77b"
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Pick columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick columns": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

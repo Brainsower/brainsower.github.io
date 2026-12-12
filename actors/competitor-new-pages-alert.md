@@ -11,6 +11,7 @@ Watches the XML sitemaps of competitor websites and reports only the pages that 
 - **Apify Store page:** [apify.com/brainsower/competitor-new-pages-alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)
 - **API id:** `brainsower~competitor-new-pages-alert`
 - **Tutorial:** [step-by-step guide](/tutorials/competitor-new-pages-alert/)
+- **n8n template:** [New pages on a competitor website to Slack](/templates/competitor-new-pages-alert/)
 
 ## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 

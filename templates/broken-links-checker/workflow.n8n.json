@@ -1,0 +1,214 @@
+{
+  "name": "Weekly broken links report by email (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Weekly broken links report\nEvery Monday at 7:00, crawls your site (robots.txt respected), checks every link and e-mails the broken ones with the pages where they appear. No e-mail when nothing is broken.\n\n1. **Header Auth** credential: `Authorization` = `Bearer <Apify API token>`.\n2. SMTP credential on **Send report**.\n3. Edit **Settings**.\n\nActor: https://apify.com/brainsower/broken-links-checker?fpr=2vk49s",
+        "height": 300,
+        "width": 520
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -360
+      ],
+      "id": "0196f02c-b7ab-59aa-a105-1f3d54c67f17"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1d0f4282-6077-5989-8f25-4fbb37a194bc"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "955b967a-d123-5823-b58d-c66c37cade29",
+              "name": "siteUrl",
+              "value": "https://www.sitemaps.org/",
+              "type": "string"
+            },
+            {
+              "id": "a59c0dee-5d9d-5bdc-a9a5-b7c2e7751f55",
+              "name": "maxPages",
+              "value": 20,
+              "type": "number"
+            },
+            {
+              "id": "6b9a51ef-a276-54b9-8e55-974760e8a5c7",
+              "name": "alsoCheckUrls",
+              "value": "https://www.sitemaps.org/this-page-does-not-exist",
+              "type": "string"
+            },
+            {
+              "id": "96a5357b-0ecc-59f0-ba36-cfe169ab0ab2",
+              "name": "checkExternalLinks",
+              "value": "false",
+              "type": "string"
+            },
+            {
+              "id": "ecca0a72-7c64-53c8-afd9-3251fe2c5f4a",
+              "name": "emailTo",
+              "value": "you@example.com",
+              "type": "string"
+            },
+            {
+              "id": "a43b6e82-56a7-5685-960c-0c0d77f2ae10",
+              "name": "emailFrom",
+              "value": "n8n@example.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "b6a91b09-30ec-523c-930c-00c7fca935f2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/brainsower~broken-links-checker/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "600"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ startUrls: [{ url: $json.siteUrl }], urlsToCheck: $json.alsoCheckUrls.split(',').map(s => s.trim()).filter(Boolean), followInternalLinks: true, maxPages: $json.maxPages, checkExternalLinks: $json.checkExternalLinks === 'true', include: 'broken', onlyNew: false, maxLinksToCheck: 500 }) }}",
+        "options": {
+          "timeout": 630000
+        }
+      },
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "dda8d856-d157-5593-9002-1eaab9488e3d"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(i => i.json).filter(l => l.url && l.status !== 'ok');\nif (!rows.length) return [];\nconst esc = s => String(s ?? '').replace(/[&<>\"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\nconst found = l => [].concat(l.foundOn || l.sourcePages || l.sources || []).slice(0, 3).map(p => esc(p.url || p.pageUrl || p)).join('<br>');\nconst html = `<p>${rows.length} broken link(s) on ${esc($('Settings').first().json.siteUrl)}</p><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse\">`\n  + '<tr><th>Broken link</th><th>Status</th><th>Found on</th></tr>'\n  + rows.map(l => `<tr><td>${esc(l.url)}</td><td>${esc(l.httpStatus || l.errorCode || l.status)}</td><td>${found(l)}</td></tr>`).join('') + '</table>';\nreturn [{ json: { subject: `${rows.length} broken link(s) on ${$('Settings').first().json.siteUrl}`, html, count: rows.length } }];"
+      },
+      "name": "Build HTML report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "98fcb7e0-c02d-5ca0-bc62-298626a20649"
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Settings').first().json.emailFrom }}",
+        "toEmail": "={{ $('Settings').first().json.emailTo }}",
+        "subject": "={{ $json.subject }}",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "name": "Send report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        0
+      ],
+      "id": "11cf4824-296f-5f1f-bc8a-a7a194b0de5f"
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Build HTML report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build HTML report": {
+      "main": [
+        [
+          {
+            "node": "Send report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

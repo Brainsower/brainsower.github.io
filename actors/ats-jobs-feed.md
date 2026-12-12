@@ -11,6 +11,7 @@ Give it a list of companies (a slug, a job-board URL or a careers page) and get 
 - **Apify Store page:** [apify.com/brainsower/ats-jobs-feed](https://apify.com/brainsower/ats-jobs-feed?fpr=2vk49s)
 - **API id:** `brainsower~ats-jobs-feed`
 - **Tutorial:** [step-by-step guide](/tutorials/ats-jobs-feed/)
+- **n8n template:** [New job postings from Greenhouse, Lever and Ashby to Slack](/templates/ats-jobs-feed/)
 
 ## Pricing (pay per event)
 

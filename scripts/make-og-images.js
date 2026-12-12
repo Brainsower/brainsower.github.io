@@ -28,7 +28,7 @@ function pages(dir, out = []) {
     const name = url === '/' ? 'home' : url.slice(1).replace(/\/$/, '').split('/').join('-');
     let title = (html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || 'Brainsower Tools';
     title = title.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
-    const section = { actors: 'Tool', guides: 'Guide', tutorials: 'Tutorial' }[url.split('/')[1]] || 'Brainsower Tools';
+    const section = { actors: 'Tool', guides: 'Guide', tutorials: 'Tutorial', templates: 'n8n template' }[url.split('/')[1]] || 'Brainsower Tools';
     const price = (html.match(/<p class="buy-price">([^<]*)<\/p>\s*<p class="buy-unit">([^<]*)</) || []);
     const priceLine = price[1] ? `${price[1]} ${price[2]}` : 'Paid per result, prices on every page';
     await pg.setContent(`<html><head><style>@font-face{font-family:A;src:url(${font})}

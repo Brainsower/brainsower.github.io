@@ -11,6 +11,7 @@ Reads RSS 2.0, Atom 1.0 and RSS 1.0 feeds, remembers what it already returned, a
 - **Apify Store page:** [apify.com/brainsower/rss-atom-monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)
 - **API id:** `brainsower~rss-atom-monitor`
 - **Tutorial:** [step-by-step guide](/tutorials/rss-to-json-new-items/)
+- **n8n template:** [New RSS items filtered by keyword to Google Sheets](/templates/rss-atom-monitor/)
 
 ## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 

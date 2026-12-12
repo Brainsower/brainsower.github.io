@@ -1,0 +1,205 @@
+{
+  "name": "Hacker News keyword and domain alerts to Slack (Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Hacker News alerts to Slack\nEvery 30 minutes, posts new Hacker News stories that mention your keywords or link to your domains, above a points threshold. Each story is sent once.\n\n1. **Header Auth** credential: `Authorization` = `Bearer <Apify API token>`.\n2. Slack credential on **Post to Slack**.\n3. Edit **Settings**.\n\nActor: https://apify.com/brainsower/hacker-news-watch?fpr=2vk49s",
+        "height": 300,
+        "width": 520
+      },
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -360
+      ],
+      "id": "e74caa97-460f-5dc5-ac1b-145547c5a7d6"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0fedeb52-4e9a-53ff-901b-b5bf394e858c"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "287f109a-5df1-5053-9a60-bfb19df3388c",
+              "name": "keywords",
+              "value": "n8n, apify",
+              "type": "string"
+            },
+            {
+              "id": "58a846c8-8603-524b-a3c4-74c76c242512",
+              "name": "domains",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "fefab559-4c7a-5293-b00c-3554be0a59bb",
+              "name": "minPoints",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "2d2688d2-c1aa-55b6-ab71-8b7e5ada1978",
+              "name": "slackChannel",
+              "value": "#hn-alerts",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "dc3183f8-cdb2-57e1-adfa-a4acfcedbe5d"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/brainsower~hacker-news-watch/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "300"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ lists: [], keywords: $json.keywords.split(',').map(s => s.trim()).filter(Boolean), domains: $json.domains.split(',').map(s => s.trim()).filter(Boolean), searchAllStories: true, minPoints: $json.minPoints, onlyNew: true, firstRunMaxItemsPerSource: 5, maxSearchResults: 50, stateStoreName: 'n8n-hn-to-slack' }) }}",
+        "options": {
+          "timeout": 330000
+        }
+      },
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "2c6233d0-32d4-50b5-9988-d389b71d2126"
+    },
+    {
+      "parameters": {
+        "jsCode": "// One Slack message for the whole run (no message when nothing is new).\nconst lines = $input.all().map(i => i.json).map(s => `• <${s.url || s.hnUrl}|${s.title}> · ${s.points} pts · <${s.hnUrl}|${s.numComments} comments>`);\nif (!lines.length) return [];\nconst max = 40;\nlet text = `*${lines.length} new Hacker News stor${lines.length > 1 ? 'ies' : 'y'}*` + '\\n' + lines.slice(0, max).join('\\n');\nif (lines.length > max) text += `\\n…and ${lines.length - max} more`;\nreturn [{ json: { text, count: lines.length } }];"
+      },
+      "name": "Format Slack message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "106812ab-4866-5532-aa14-55ba5a53af63"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Settings').first().json.slackChannel }}",
+          "mode": "name"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false
+        }
+      },
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "32c29354-95e7-506b-9134-91a3272cc45b"
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Format Slack message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Slack message": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -16,6 +16,12 @@ permalink: /llms.txt
 - [{{ pg.title }}]({{ pg.url | absolute_url }}): {{ pg.description }}
 {%- endfor %}
 
+## n8n templates
+{% for t in site.data.templates %}
+- [{{ t.title }}]({{ '/templates/' | append: t.slug | append: '/' | absolute_url }}): {{ t.summary }} Workflow file: {{ '/templates/' | append: t.slug | append: '/workflow.n8n.json' | absolute_url }}
+{%- endfor %}
+- [All n8n templates]({{ '/templates/' | absolute_url }}), source: https://github.com/Brainsower/n8n-make-templates
+
 ## Optional
 
 - [Full text of all tutorials in Markdown]({{ '/llms-full.txt' | absolute_url }})

@@ -11,6 +11,7 @@ Reads your pages, collects every link and checks each target once: HTTP status, 
 - **Apify Store page:** [apify.com/brainsower/broken-links-checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s)
 - **API id:** `brainsower~broken-links-checker`
 - **Tutorial:** [step-by-step guide](/tutorials/broken-links-checker/)
+- **n8n template:** [Weekly broken links report by email](/templates/broken-links-checker/)
 
 ## Pricing (pay per event, checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}) {#pricing}
 
