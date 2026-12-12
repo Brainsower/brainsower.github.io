@@ -22,6 +22,11 @@ permalink: /llms.txt
 {%- endfor %}
 - [All n8n templates]({{ '/templates/' | absolute_url }}), source: https://github.com/Brainsower/n8n-make-templates
 
+## Free tools (run in the browser, one domain or page at a time)
+{% for t in site.data.freetools %}
+- [{{ t.name }}]({{ '/free-tools/' | append: t.slug | append: '/' | absolute_url }}): {{ t.summary }}
+{%- endfor %}
+
 ## Optional
 
 - [Full text of all tutorials in Markdown]({{ '/llms-full.txt' | absolute_url }})

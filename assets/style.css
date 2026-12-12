@@ -225,3 +225,24 @@ tbody th{font-weight:600}
   .prose h2{font-size:24px;margin-top:44px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Free tools (BRA-249) */
+.ft{margin:0 0 32px}
+.ft-form label{display:block;font-weight:600;margin:0 0 6px}
+.ft-row{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;margin-top:0}
+.ft-form input[type=text],.ft-form textarea{flex:1 1 280px;min-width:0;font:400 16px/1.4 var(--mono);padding:12px 14px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink)}
+.ft-form textarea{display:block;width:100%;resize:vertical;margin-bottom:12px}
+.ft-form button.btn{cursor:pointer;font-family:var(--sans)}
+.ft-status{margin:14px 0;min-height:1.65em;color:var(--soft)}
+.ft-bad{color:#B42318}
+.ft-warn{color:#8A5A00}
+.ft-list{padding-left:20px}
+.ft-list li{margin:0 0 8px;overflow-wrap:anywhere}
+.ft-scroll{overflow-x:auto}
+.ft-scroll th[scope=row]{width:9em;text-align:left}
+.ft code{overflow-wrap:anywhere}
+.bulk{border:2px solid var(--ink);border-radius:4px;padding:20px 24px;margin:0 0 36px;background:var(--tint)}
+.bulk h2{margin:0 0 8px;font-size:22px}
+.bulk p{margin:0 0 12px}
+.bulk p:last-child{margin:0;font-size:14px}
+.bulk .sub{margin-left:12px}

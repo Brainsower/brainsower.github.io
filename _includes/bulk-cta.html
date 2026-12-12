@@ -1,0 +1,14 @@
+{%- comment -%} include.tool = slug in _data/freetools.yml. Link only when the Actor is public. {%- endcomment -%}
+{%- assign ft = site.data.freetools | where: "slug", include.tool | first -%}
+{%- assign p = site.data.products | where: "slug", ft.actor | first -%}
+<aside class="bulk" aria-label="Bulk version">
+  <h2>Many {% if ft.slug == "json-ld-checker" %}pages{% else %}domains{% endif %} instead of one?</h2>
+  <p>{{ ft.bulk }}</p>
+{%- if p.public == false %}
+  <p>The bulk version, <strong>{{ p.name }}</strong>, is not on the Apify Store yet. This page will link to it as soon as it is.</p>
+{%- else %}
+  <p><strong>{{ p.name }}</strong> does it from a list, pay per result ({{ p.price | escape }}), with CSV, Excel or API output.</p>
+  <p><a class="btn" href="https://apify.com/brainsower/{{ p.apify_id }}?fpr=2vk49s&amp;fp_sid=freetool-{{ ft.slug }}">Run it on Apify</a> <a class="sub" href="{{ p.tutorial | relative_url }}">Step-by-step tutorial</a></p>
+{%- endif %}
+  <p class="muted">Apify links are <a href="{{ '/about/#affiliate-links' | relative_url }}">affiliate links</a>. The free tool above stays free and needs no account.</p>
+</aside>
