@@ -1,7 +1,7 @@
 # GitHub Pages (Jekyll, built in, no plugin, no paid service).
 # Public address: custom domain tools.brainsower.com (CNAME file at the root, DNS at Cloudflare).
 # Repository Brainsower/brainsower.github.io; the old github.io addresses redirect here (301).
-title: "BrainSower Monitoring — Apify Actor tutorials"
+title: "Brainsower Tools: web monitoring, document extraction and website audits"
 description: "Step-by-step tutorials for small, pay-per-result monitoring tools on Apify: new pages alerts, RSS to JSON, Hacker News alerts, PDF to Markdown, EU tenders, release notes, Schema.org validation, broken links and website screenshots."
 url: "https://tools.brainsower.com"
 baseurl: ""

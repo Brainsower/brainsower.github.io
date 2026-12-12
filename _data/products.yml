@@ -1,9 +1,11 @@
 # One entry per Actor. Adding an entry here adds a card on the home, Tutorials and Actors pages.
+# use: monitor | extract | audit (groups the tool on the home and /actors/ pages). public: false hides it.
 # Prices checked on 2026-12-07 (same figures as /about/).
 - name: "Sitemap URL Inventory & Diff"
   promise: "Every URL of a site, or only the added and removed ones."
   price: "$0.0005 / URL + $0.002 / target"
   slug: "sitemap-url-inventory-diff"
+  use: "monitor"
   apify_id: "sitemap-url-inventory-diff"
   price_value: 0.0005
   actor: "/actors/sitemap-url-inventory-diff/"
@@ -13,6 +15,7 @@
   promise: "New feed items as JSON, with keyword filters."
   price: "$0.001 / item + $0.001 / feed"
   slug: "rss-atom-monitor"
+  use: "monitor"
   apify_id: "rss-atom-monitor"
   price_value: 0.001
   actor: "/actors/rss-atom-monitor/"
@@ -22,6 +25,7 @@
   promise: "New Hacker News stories by keyword, domain and points."
   price: "$0.001 / story + $0.0005 / source"
   slug: "hacker-news-watch"
+  use: "monitor"
   apify_id: "hacker-news-watch"
   price_value: 0.001
   actor: "/actors/hacker-news-watch/"
@@ -31,6 +35,7 @@
   promise: "Text and Markdown per page, with OCR for scans."
   price: "$0.003 / PDF + $0.0005 / page (OCR $0.004)"
   slug: "pdf-to-text-markdown"
+  use: "extract"
   apify_id: "pdf-to-text-markdown"
   price_value: 0.003
   actor: "/actors/pdf-to-text-markdown/"
@@ -40,6 +45,7 @@
   promise: "EU tender notices by CPV code, country and value."
   price: "$0.002 / notice + $0.002 / search (new mode)"
   slug: "eu-tenders-ted-monitor"
+  use: "monitor"
   apify_id: "eu-tenders-ted-monitor"
   price_value: 0.002
   actor: "/actors/eu-tenders-ted-monitor/"
@@ -49,6 +55,7 @@
   promise: "New or removed pages of chosen sites, from sitemaps, with a webhook."
   price: "$0.001 / alert + $0.002 / domain"
   slug: "competitor-new-pages-alert"
+  use: "monitor"
   apify_id: "competitor-new-pages-alert"
   price_value: 0.001
   actor: "/actors/competitor-new-pages-alert/"
@@ -58,6 +65,7 @@
   promise: "New releases from PyPI, GitLab and changelog feeds."
   price: "$0.001 / release + $0.0005 / source"
   slug: "release-notes-changelog-monitor"
+  use: "monitor"
   apify_id: "release-notes-monitor"
   price_value: 0.001
   actor: "/actors/release-notes-changelog-monitor/"
@@ -67,6 +75,7 @@
   promise: "Audit JSON-LD, Microdata and RDFa in bulk, with missing properties and syntax errors."
   price: "$0.003 / page checked"
   slug: "schema-org-structured-data-validator"
+  use: "audit"
   apify_id: "schema-org-structured-data-validator"
   price_value: 0.003
   actor: "/actors/schema-org-structured-data-validator/"
@@ -76,6 +85,7 @@
   promise: "Broken links, redirect chains and loops on your own site, new problems only."
   price: "$0.001 / page + $0.0005 / link checked"
   slug: "broken-links-checker"
+  use: "audit"
   apify_id: "broken-links-checker"
   price_value: 0.001
   actor: "/actors/broken-links-checker/"
@@ -85,6 +95,7 @@
   promise: "Screenshots and PDFs of many pages: full page, element, mobile. Failed pages are free."
   price: "$0.003-0.004 / capture"
   slug: "website-screenshot-pdf"
+  use: "extract"
   apify_id: "website-screenshot-pdf"
   price_value: 0.003
   actor: "/actors/website-screenshot-pdf/"
@@ -94,6 +105,7 @@
   promise: "Merge Apify datasets, remove duplicates, filter, rename fields, export CSV or JSON."
   price: "$0.0002 / row written + $0.001 / 1,000 rows read"
   slug: "merge-dedup-datasets"
+  use: "extract"
   apify_id: "merge-dedup-datasets"
   price_value: 0.0002
   actor: "/actors/merge-dedup-datasets/"
@@ -103,6 +115,7 @@
   promise: "Download the images and files linked in a dataset, as separate files or ZIP, with a report per URL."
   price: "$0.001 / saved file (per started 5 MB)"
   slug: "dataset-image-file-downloader"
+  use: "extract"
   apify_id: "dataset-image-file-downloader"
   price_value: 0.001
   public: false
@@ -113,6 +126,7 @@
   promise: "Find the CMS, frameworks, analytics and hosting of any website, and get told when they change."
   price: "$0.0015 / website analyzed"
   slug: "tech-stack-detector"
+  use: "audit"
   apify_id: "tech-stack-detector"
   price_value: 0.0015
   actor: "/actors/tech-stack-detector/"
@@ -122,6 +136,7 @@
   promise: "Convert and compress images in bulk to WebP, AVIF, JPEG or PNG, resize them and remove EXIF."
   price: "$0.002 / converted image (up to 25 MB)"
   slug: "image-compressor-converter"
+  use: "extract"
   apify_id: "image-compressor-converter"
   price_value: 0.002
   actor: "/actors/image-compressor-converter/"
@@ -131,6 +146,7 @@
   promise: "Run Lighthouse on a list of URLs with no Google API key or quota, and get told when a page's score drops."
   price: "$0.004 / audited page (first 30 s included)"
   slug: "lighthouse-bulk-audit"
+  use: "audit"
   apify_id: "lighthouse-bulk-audit"
   price_value: 0.004
   public: false
@@ -141,6 +157,7 @@
   promise: "New job postings from Greenhouse, Lever, Ashby and more, from official APIs only, with closed jobs flagged."
   price: "$0.001 / job returned"
   slug: "ats-jobs-feed"
+  use: "monitor"
   apify_id: "ats-jobs-feed"
   price_value: 0.001
   actor: "/actors/ats-jobs-feed/"
@@ -150,6 +167,7 @@
   promise: "New articles from Substack, Ghost and Beehiiv newsletters as LLM-ready Markdown, never authors, comments or subscribers."
   price: "$0.001 / new article"
   slug: "newsletter-monitor"
+  use: "monitor"
   apify_id: "newsletter-monitor"
   price_value: 0.001
   public: false

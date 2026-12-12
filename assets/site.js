@@ -1,4 +1,4 @@
-document.querySelectorAll('pre').forEach(function (pre) {
+document.querySelectorAll('.prose pre').forEach(function (pre) {
   if (!navigator.clipboard) return;
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'copy-btn'; b.textContent = 'Copy';

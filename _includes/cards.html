@@ -1,10 +1,23 @@
-<div class="cards">
-{%- for p in site.data.products %}{%- if p.public == false %}{% continue %}{%- endif %}
-  <article class="card">
-    <h3>{{ p.name | escape }}</h3>
-    <p>{{ p.promise | escape }}</p>
-    <p class="price">{{ p.price | escape }}</p>
-    <p class="card-links"><a href="{{ p.tutorial | relative_url }}">Tutorial</a> <a href="{{ p.actor | relative_url }}">Actor details</a></p>
-  </article>
+{%- comment -%}
+List of public tools from _data/products.yml. include.grouped=true groups them by use (_data/uses.yml).
+{%- endcomment -%}
+{%- assign public = site.data.products | where_exp: "p", "p.public != false" %}
+{%- if include.grouped %}
+{%- for u in site.data.uses %}{% assign tools = public | where: "use", u.key %}
+<section class="catalog-group" id="{{ u.key }}">
+  <h2>{{ u.title }} <span class="count">{{ tools.size }}</span></h2>
+  <p class="muted">{{ u.summary }}</p>
+  <ul class="tool-list tool-list-full">
+  {%- for p in tools %}
+    <li><a href="{{ p.actor | relative_url }}">{{ p.name | escape }}</a><span>{{ p.promise | escape }} <a class="sub" href="{{ p.tutorial | relative_url }}">Tutorial</a></span><em>{{ p.price | escape }}</em></li>
+  {%- endfor %}
+  </ul>
+</section>
 {%- endfor %}
-</div>
+{%- else %}
+<ul class="tool-list tool-list-full">
+{%- for p in public %}
+  <li><a href="{{ p.actor | relative_url }}">{{ p.name | escape }}</a><span>{{ p.promise | escape }} <a class="sub" href="{{ p.tutorial | relative_url }}">Tutorial</a></span><em>{{ p.price | escape }}</em></li>
+{%- endfor %}
+</ul>
+{%- endif %}

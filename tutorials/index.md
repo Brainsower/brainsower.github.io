@@ -8,13 +8,14 @@ permalink: /tutorials/
 
 Each tutorial starts from a concrete need, shows a real input and output, an automation recipe and the real cost.
 
-<div class="cards">
-{%- for p in site.data.products %}{%- if p.public == false %}{% continue %}{%- endif %}
-  <article class="card">
-    <h3><a href="{{ p.tutorial | relative_url }}">{{ p.tutorial_title | escape }}</a></h3>
-    <p>With <strong>{{ p.name | escape }}</strong> · <span class="price">{{ p.price | escape }}</span></p>
-  </article>
+{%- assign public = site.data.products | where_exp: "p", "p.public != false" %}
+{%- for u in site.data.uses %}{% assign tools = public | where: "use", u.key %}
+<h2 id="{{ u.key }}">{{ u.title }}</h2>
+<ul class="link-list">
+{%- for p in tools %}
+  <li><a href="{{ p.tutorial | relative_url }}">{{ p.tutorial_title | escape }}</a> <span class="muted">with {{ p.name | escape }} · {{ p.price | split: " + " | first | escape }}</span></li>
 {%- endfor %}
-</div>
+</ul>
+{%- endfor %}
 
 All tools are paid per result on your Apify account: see [how pricing works](/about/).

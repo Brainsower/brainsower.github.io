@@ -3,8 +3,8 @@
 import re,glob,yaml
 BASE='https://tools.brainsower.com'
 prods={p['slug']:p for p in yaml.safe_load(open('_data/products.yml'))}
-out=['# BrainSower Monitoring: full tutorials','',
- '> Full text of the tutorials for the BrainSower Actors on the Apify Store. Index: '+BASE+'/llms.txt','']
+out=['# Brainsower Tools: full tutorials','',
+ '> Full text of the tutorials for the Brainsower Actors on the Apify Store. Index: '+BASE+'/llms.txt','']
 for f in sorted(glob.glob('tutorials/*.md')):
     s=open(f).read(); m=re.match(r'---\n(.*?)\n---\n(.*)',s,re.S)
     fm=yaml.safe_load(m.group(1))

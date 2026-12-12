@@ -1,0 +1,10 @@
+# The three uses shown on the home and /actors/ pages. Tools point here with `use:` in products.yml.
+- key: monitor
+  title: "Monitor the web"
+  summary: "Get only what is new since the last run: pages, feed items, tenders, releases, job postings."
+- key: extract
+  title: "Extract and convert documents"
+  summary: "PDFs to Markdown, pages to screenshots and PDFs, images to WebP, datasets merged and cleaned."
+- key: audit
+  title: "Audit websites"
+  summary: "Structured data, broken links, redirects, tech stack, speed: one row per page, ready for a spreadsheet."

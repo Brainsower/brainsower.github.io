@@ -1,6 +1,6 @@
-# BrainSower Monitoring: full tutorials
+# Brainsower Tools: full tutorials
 
-> Full text of the tutorials for the BrainSower Actors on the Apify Store. Index: https://tools.brainsower.com/llms.txt
+> Full text of the tutorials for the Brainsower Actors on the Apify Store. Index: https://tools.brainsower.com/llms.txt
 
 ---
 

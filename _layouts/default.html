@@ -5,63 +5,234 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="b8voijHfaG5AgYavyMyCR3OhbGASLqdmt04RVtMeeXg" />
   <meta name="google-site-verification" content="KOWpxV7OZ75BEGM_Kyq2apBfRWPtQULbk7a_T-W4Rls" />
-  {% assign page_title = page.title | default: site.title %}
-  <title>{{ page_title | escape }}{% if page.url != "/" %} | BrainSower Monitoring{% endif %}</title>
-  <meta name="description" content="{{ page.description | default: site.description | strip_newlines | escape }}">
+{%- comment -%} The tool shown on this page: Actor page (url = actor) or article (front matter product:). {%- endcomment -%}
+{%- assign tool = site.data.products | where: "actor", page.url | first %}
+{%- if tool %}{% assign prod = tool %}{% elsif page.product %}{% assign prod = site.data.products | where: "slug", page.product | first %}{% else %}{% assign prod = nil %}{% endif %}
+{%- assign page_title = page.title | default: site.title %}
+{%- assign page_desc = page.description | default: site.description | strip_newlines %}
+{%- assign section = page.url | split: "/" | slice: 1 | first %}
+{%- assign og_name = page.url | slice: 1, 300 | split: "/" | join: "-" | default: "home" %}
+{%- assign og_path = "/assets/og/" | append: og_name | append: ".png" %}
+{%- assign og_file = site.static_files | where: "path", og_path | first %}
+{%- unless og_file %}{% assign og_path = "/assets/og/home.png" %}{% endunless %}
+  <title>{{ page_title | escape }}{% if page.url != "/" %} | Brainsower Tools{% endif %}</title>
+  <meta name="description" content="{{ page_desc | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="Brainsower Tools">
   <meta property="og:type" content="{% if page.layout_type == 'article' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ page_title | escape }}">
-  <meta property="og:description" content="{{ page.description | default: site.description | strip_newlines | escape }}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
-  <meta name="color-scheme" content="light dark">
-{%- if page.product %}
-  {%- assign prod = site.data.products | where: "slug", page.product | first %}
+  <meta property="og:image" content="{{ og_path | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="{{ '/assets/icon-round.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/icon-round.png' | relative_url }}">
+  <meta name="theme-color" content="#121212">
+  <link rel="preload" href="{{ '/assets/fonts/archivo-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v=2">
+{%- comment -%} Structured data: one @graph per page. {%- endcomment -%}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": {{ prod.name | jsonify }},
-    "description": {{ prod.promise | jsonify }},
-    "url": "https://apify.com/brainsower/{{ prod.apify_id }}",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Web (Apify platform)",
-    "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
-    "publisher": { "@type": "Organization", "name": "BrainSower", "url": "https://tools.brainsower.com/" },
-    "offers": {
-      "@type": "Offer",
-      "price": "{{ prod.price_value }}",
-      "priceCurrency": "USD",
-      "description": {{ prod.price | prepend: "Pay per use on the Apify platform: " | jsonify }},
-      "url": "https://apify.com/brainsower/{{ prod.apify_id }}"
-    }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tools.brainsower.com/#org",
+        "name": "Brainsower Solutions",
+        "url": "https://brainsower.com/",
+        "logo": "https://tools.brainsower.com/assets/icon-round.png",
+        "address": { "@type": "PostalAddress", "addressCountry": "FR" },
+        "sameAs": ["https://brainsower.com/", "https://apify.com/brainsower", "https://github.com/brainsower"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://tools.brainsower.com/#website",
+        "name": "Brainsower Tools",
+        "url": "https://tools.brainsower.com/",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://tools.brainsower.com/#org" }
+      }
+{%- if page.url != "/" %},
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tools.brainsower.com/" }
+{%- if section == "actors" and page.url != "/actors/" %},
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://tools.brainsower.com/actors/" },
+          { "@type": "ListItem", "position": 3, "name": {{ prod.name | default: page_title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+{%- elsif section == "tutorials" and page.url != "/tutorials/" %},
+          { "@type": "ListItem", "position": 2, "name": "Tutorials", "item": "https://tools.brainsower.com/tutorials/" },
+          { "@type": "ListItem", "position": 3, "name": {{ page_title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+{%- elsif section == "guides" and page.url != "/guides/" %},
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tools.brainsower.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": {{ page_title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+{%- else %},
+          { "@type": "ListItem", "position": 2, "name": {{ page_title | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+{%- endif %}
+        ]
+      }
+{%- endif %}
+{%- if tool %},
+      {
+        "@type": "SoftwareApplication",
+        "name": {{ tool.name | jsonify }},
+        "description": {{ tool.promise | jsonify }},
+        "url": {{ page.url | absolute_url | jsonify }},
+        "sameAs": "https://apify.com/brainsower/{{ tool.apify_id }}",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web (Apify platform)",
+        "publisher": { "@id": "https://tools.brainsower.com/#org" },
+        "offers": {
+          "@type": "Offer",
+          "price": "{{ tool.price_value }}",
+          "priceCurrency": "USD",
+          "description": {{ tool.price | prepend: "Pay per result on the Apify platform: " | jsonify }},
+          "url": "https://apify.com/brainsower/{{ tool.apify_id }}"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {% include tool-faq.html prod=tool format="json" %}
+        ]
+      }
+{%- elsif page.layout_type == "article" %},
+      {
+        "@type": "TechArticle",
+        "headline": {{ page_title | jsonify }},
+        "description": {{ page_desc | jsonify }},
+        "url": {{ page.url | absolute_url | jsonify }},
+        "image": {{ og_path | absolute_url | jsonify }},
+        "inLanguage": "en",
+        {%- if page.date %}"datePublished": "{{ page.date | date_to_xmlschema }}",{% endif %}
+        "author": { "@id": "https://tools.brainsower.com/#org" },
+        "publisher": { "@id": "https://tools.brainsower.com/#org" }
+        {%- if prod %},
+        "about": { "@type": "SoftwareApplication", "name": {{ prod.name | jsonify }}, "url": {{ prod.actor | absolute_url | jsonify }}, "applicationCategory": "DeveloperApplication", "operatingSystem": "Web (Apify platform)" }
+        {%- endif %}
+      }
+{%- endif %}
+    ]
   }
   </script>
-{%- endif %}
-  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
-<body>
+<body class="{% if page.url == '/' %}is-home{% elsif tool %}is-tool{% elsif page.layout_type == 'article' %}is-article{% else %}is-page{% endif %}">
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="28" height="28"><span>BrainSower Monitoring</span></a>
-    <nav aria-label="Main">
-      <a href="{{ '/tutorials/' | relative_url }}">Tutorials</a>
-      <a href="{{ '/actors/' | relative_url }}">Actors</a>
-      <a href="{{ '/services/' | relative_url }}">Services</a>
-      <a href="{{ '/about/' | relative_url }}">About &amp; pricing</a>
-    </nav>
+    <div class="wrap bar">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Brainsower Tools, home">
+        <img src="{{ '/assets/logo-brainsower-white.svg' | relative_url }}" alt="Brainsower Solutions" width="134" height="45">
+        <span class="brand-sub">Tools</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="{{ '/actors/' | relative_url }}"{% if section == "actors" %} aria-current="page"{% endif %}>Tools</a>
+        <a href="{{ '/guides/' | relative_url }}"{% if section == "guides" %} aria-current="page"{% endif %}>Guides</a>
+        <a href="{{ '/tutorials/' | relative_url }}"{% if section == "tutorials" %} aria-current="page"{% endif %}>Tutorials</a>
+        <a href="{{ '/about/' | relative_url }}"{% if section == "about" %} aria-current="page"{% endif %}>About</a>
+      </nav>
+      <a class="btn btn-light btn-small" href="{{ '/services/' | relative_url }}">Get it set up</a>
+    </div>
   </header>
+
   <main id="content">
-{%- if page.layout_type == 'article' %}
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span aria-hidden="true">/</span> <a href="{{ '/tutorials/' | relative_url }}">Tutorials</a></nav>
+{%- if page.url != "/" %}
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">Home</a>
+{%- if section == "actors" and page.url != "/actors/" %} <span aria-hidden="true">/</span> <a href="{{ '/actors/' | relative_url }}">Tools</a>
+{%- elsif section == "tutorials" and page.url != "/tutorials/" %} <span aria-hidden="true">/</span> <a href="{{ '/tutorials/' | relative_url }}">Tutorials</a>
+{%- elsif section == "guides" and page.url != "/guides/" %} <span aria-hidden="true">/</span> <a href="{{ '/guides/' | relative_url }}">Guides</a>
+{%- endif %} <span aria-hidden="true">/</span> <span aria-current="page">{% if tool %}{{ tool.name | escape }}{% else %}{{ page_title | split: ":" | first | escape }}{% endif %}</span>
+      </nav>
+    </div>
 {%- endif %}
+
+{%- if page.url == "/" or page.full_width %}
 {{ content }}
+{%- elsif tool %}
+    {%- assign use = site.data.uses | where: "key", tool.use | first %}
+    <div class="wrap tool-grid">
+      <article class="prose">
+        {%- if use %}<p class="eyebrow">{{ use.title }}</p>{% endif %}
+{{ content }}
+        <section class="faq" aria-labelledby="faq">
+          <h2 id="faq">Questions</h2>
+          <dl>{% include tool-faq.html prod=tool format="html" %}</dl>
+        </section>
+        {%- assign related = site.data.products | where: "use", tool.use %}
+        <section class="related" aria-labelledby="related">
+          <h2 id="related">Related tools</h2>
+          <ul class="tool-list">
+          {%- for p in related %}{% if p.public == false or p.slug == tool.slug %}{% continue %}{% endif %}
+            <li><a href="{{ p.actor | relative_url }}">{{ p.name | escape }}</a><span>{{ p.promise | escape }}</span><em>{{ p.price | split: " + " | first | escape }}</em></li>
+          {%- endfor %}
+          </ul>
+        </section>
+      </article>
+      <aside class="buy" aria-label="Price and links">
+        <p class="buy-price">{{ tool.price | split: " + " | first | split: " / " | first | escape }}</p>
+        <p class="buy-unit">per {{ tool.price | split: " + " | first | split: " / " | last | escape }}</p>
+        <p class="buy-full">Full price: {{ tool.price | escape }}. No start fee, paid on your own Apify account.</p>
+        <a class="btn btn-light btn-block" href="https://apify.com/brainsower/{{ tool.apify_id }}?fpr=2vk49s">Run it on Apify</a>
+        <p class="buy-links"><a href="{{ tool.tutorial | relative_url }}">Step-by-step tutorial</a><br><a href="{{ '/services/' | relative_url }}">Have us set it up, from $55</a></p>
+        <p class="buy-note">Prices checked on {{ site.prices_checked_on | date: "%-d %b %Y" }}. <a href="{{ '/about/#affiliate-links' | relative_url }}">Affiliate link</a>.</p>
+      </aside>
+    </div>
+{%- elsif page.layout_type == "article" %}
+    <div class="wrap article-grid">
+      <article class="prose">
+{{ content }}
+      </article>
+      {%- if prod and prod.public != false %}
+      <aside class="buy buy-article" aria-label="Tool used in this article">
+        <p class="eyebrow">Tool used here</p>
+        <p class="buy-name"><a href="{{ prod.actor | relative_url }}">{{ prod.name | escape }}</a></p>
+        <p class="buy-full">{{ prod.promise | escape }}</p>
+        <p class="buy-full"><strong>{{ prod.price | escape }}</strong></p>
+        <a class="btn btn-light btn-block" href="https://apify.com/brainsower/{{ prod.apify_id }}?fpr=2vk49s">Run it on Apify</a>
+        <p class="buy-links"><a href="{{ '/services/' | relative_url }}">Have us set it up, from $55</a></p>
+      </aside>
+      {%- endif %}
+    </div>
+{%- else %}
+    <div class="wrap page-body">
+      <div class="prose">
+{{ content }}
+      </div>
+    </div>
+{%- endif %}
   </main>
+
   <footer class="site-footer">
-    <p class="site-line">Independent documentation for the BrainSower Actors on the Apify Store. <a href="{{ '/about/' | relative_url }}">About</a></p>
-    <p>The Actors are <strong>paid per use</strong> on the Apify platform: prices are shown on each Actor page and were checked on {{ site.prices_checked_on | default: "2026-12-07" }}.
-    No result or income is promised. Apify links are <a href="{{ '/about/#affiliate-links' | relative_url }}">affiliate links</a>. Not affiliated with Apify, Hacker News, PyPI, GitLab or the European Union.</p>
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <img src="{{ '/assets/logo-brainsower-white.svg' | relative_url }}" alt="Brainsower Solutions" width="134" height="45" loading="lazy">
+        <p>Brainsower Tools is a product line of <a href="https://brainsower.com/">Brainsower Solutions</a>, IT consulting, France.</p>
+      </div>
+      <div>
+        <p class="foot-h">Tools</p>
+        {%- for u in site.data.uses %}
+        <a href="{{ '/actors/' | relative_url }}#{{ u.key }}">{{ u.title }}</a>
+        {%- endfor %}
+      </div>
+      <div>
+        <p class="foot-h">Learn</p>
+        <a href="{{ '/guides/' | relative_url }}">Guides</a>
+        <a href="{{ '/tutorials/' | relative_url }}">Tutorials</a>
+        <a href="{{ '/about/' | relative_url }}">Pricing and limits</a>
+      </div>
+      <div>
+        <p class="foot-h">Company</p>
+        <a href="{{ '/services/' | relative_url }}">Services</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/about/#affiliate-links' | relative_url }}">Affiliate links</a>
+      </div>
+    </div>
+    <div class="wrap foot-legal">
+      <p>The tools are paid per result on the Apify platform; prices were checked on {{ site.prices_checked_on | date: "%-d %b %Y" }} and the Apify Store page is the reference. No result or income is promised. Not affiliated with Apify, Hacker News, PyPI, GitLab or the European Union.</p>
+    </div>
   </footer>
   <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </body>

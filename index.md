@@ -1,45 +1,113 @@
 ---
-title: "Website, feed and tender monitoring tutorials (Apify)"
-description: "Practical tutorials: competitor new pages alerts, sitemap diff, RSS to JSON, Hacker News alerts, PDF to Markdown for LLMs, EU tenders by CPV code, release notes, Schema.org validation and broken links."
+title: "Web monitoring, document extraction and website audit tools, paid per result"
+description: "Small tested tools on Apify: competitor new pages, EU tenders, RSS and release alerts, PDF to Markdown, screenshots, Schema.org validation and broken links. Prices from $0.0005 per result, shown on every page."
 permalink: /
 ---
+{%- assign public = site.data.products | where_exp: "p", "p.public != false" %}
 
 <section class="hero">
-  <h1>Monitoring tutorials: get only what is new</h1>
-  <p class="lead">Seventeen small tools, one pattern: <strong>give it sources, run it on a schedule, get results</strong> (for most of them, only what changed since the last run), as clean JSON you can send to Slack, Google Sheets, Make, Zapier or n8n.</p>
-  <p><a class="button" href="{{ '/tutorials/' | relative_url }}">Browse the tutorials</a> <a class="button ghost" href="{{ '/actors/' | relative_url }}">See Actors and prices</a></p>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Brainsower Solutions · France</p>
+      <h1>Watch the web, turn documents into data, audit websites. Pay only per result.</h1>
+      <p class="lead">{{ public.size }} small tools that each do one job, tested on real sites, on the Apify platform. Prices start at $0.0005 per result and are printed on every page.</p>
+      <p class="ctas"><a class="btn btn-light" href="{{ '/actors/' | relative_url }}">Browse the {{ public.size }} tools</a> <a class="btn btn-outline" href="{{ '/services/' | relative_url }}">Have us set it up, from $55</a></p>
+    </div>
+    <figure class="sample">
+      <figcaption><span>EU Tenders (TED) Monitor</span><span class="muted">real notice, 4 Dec 2026</span></figcaption>
+<pre><code>{
+  "noticeId": "846739-2026",
+  "buyerName": "IT-Dienstleistungszentrum Berlin (AöR)",
+  "buyerCountry": "DEU",
+  "mainCpv": "48000000",
+  "estimatedValue": <b>723800</b>,
+  "currency": "EUR",
+  "procedureType": "open",
+  "publicationDate": "2026-12-04",
+  "deadline": "<b>2026-12-21T10:00:00+01:00</b>"
+}</code></pre>
+      <p class="sample-cost">Cost of this result: <strong>$0.002</strong></p>
+    </figure>
+  </div>
 </section>
 
-Each tool is an [Apify](https://apify.com?fpr=2vk49s) Actor, **paid per result** (pay per event) on your own Apify account. Every card shows the real price, so you can estimate the cost before you run anything.
+<section class="facts" aria-label="Key facts">
+  <div class="wrap facts-grid">
+    <p><strong>{{ public.size }}</strong><span>public tools on the Apify Store</span></p>
+    <p><strong>$0.0005</strong><span>lowest price per result</span></p>
+    <p><strong>robots.txt</strong><span>always respected, no personal data collected</span></p>
+    <p><strong>{{ site.prices_checked_on | date: "%-d %b %Y" }}</strong><span>prices last checked</span></p>
+  </div>
+</section>
 
-## Tutorials and Actors
+<section class="uses wrap" aria-labelledby="uses-title">
+  <h2 id="uses-title" class="section-title">Three jobs, done well</h2>
+  {%- for u in site.data.uses %}
+  {%- assign tools = public | where: "use", u.key %}
+  <div class="use" id="{{ u.key }}">
+    <div class="use-head">
+      <p class="num">0{{ forloop.index }}</p>
+      <h3>{{ u.title }}</h3>
+      <p>{{ u.summary }}</p>
+      <a href="{{ '/actors/' | relative_url }}#{{ u.key }}">All {{ tools.size }} tools for this →</a>
+    </div>
+    <ul class="tool-list">
+    {%- for p in tools %}
+      <li><a href="{{ p.actor | relative_url }}">{{ p.name | escape }}</a><span>{{ p.promise | escape }}</span><em>{{ p.price | split: " + " | first | escape }}</em></li>
+    {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+</section>
 
-{% include cards.html %}
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2 class="section-title">What it costs, in real terms</h2>
+      <p class="muted">Calculated from the listed prices, before the free credit of your Apify plan. Every tool has a maximum cost per run, so a run never costs more than you decide.</p>
+    </div>
+    <table class="cost-table">
+      <thead><tr><th scope="col">Job</th><th scope="col">Calculation</th><th scope="col">Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Watch 10 competitor sites every day for 30 days</td><td>300 domain checks × $0.002, plus $0.001 per new page</td><td>$0.60 + alerts</td></tr>
+        <tr><td>Daily EU tender search, 22 working days</td><td>22 searches × $0.002, plus $0.002 per new notice</td><td>$0.04 + notices</td></tr>
+        <tr><td>Convert 100 PDFs of 10 pages to Markdown</td><td>100 × $0.003 + 1,000 pages × $0.0005</td><td>$0.80</td></tr>
+        <tr><td>Validate the structured data of 500 pages</td><td>500 × $0.003</td><td>$1.50</td></tr>
+        <tr><td>Check 200 pages and their 5,000 links</td><td>200 × $0.001 + 5,000 × $0.0005</td><td>$2.70</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 
-## Practical guides
+<section class="wrap guides-teaser" aria-labelledby="guides-title">
+  <h2 id="guides-title" class="section-title">Practical guides</h2>
+  <p class="muted">Each guide compares free methods and paid ones, and says when our tool is not the right fit.</p>
+  {%- assign guides = site.pages | where_exp: "p", "p.url contains '/guides/'" | where_exp: "p", "p.url != '/guides/'" | sort: "title" %}
+  <ul class="link-list">
+  {%- for g in guides limit: 6 %}
+    <li><a href="{{ g.url | relative_url }}">{{ g.title | escape }}</a></li>
+  {%- endfor %}
+  </ul>
+  <p><a class="more" href="{{ '/guides/' | relative_url }}">All {{ guides.size }} guides →</a></p>
+</section>
 
-- [How to find broken links on a whole website and export them to CSV](/guides/find-broken-links-export-csv/): four methods, free and automated.
-- [How to find out when a competitor adds new pages to its website](/guides/monitor-competitor-sitemap-new-pages/): three methods, from a sitemap diff to a daily Slack alert.
-- [How to get new RSS or Atom items as JSON, in Slack or Google Sheets, without duplicates](/guides/rss-feed-new-articles-slack-google-sheets/): four methods, free and automated.
-- [How to validate Schema.org JSON-LD on every page of a website](/guides/validate-schema-org-json-ld-whole-site/): four methods, from Search Console to a sitemap-based audit.
-- [How to export all URLs of a website to a CSV file](/guides/export-all-urls-of-a-website-to-csv/): a one-line command for small sites, an Actor for nested or gzipped sitemaps.
-- [How to get EU tender alerts by CPV code in your inbox](/guides/monitor-eu-tenders-by-cpv-code-by-email/): a daily new-only search by CPV code, country and value, sent by e-mail.
-- [How to find redirect chains and redirect loops on your website](/guides/find-redirect-chains-and-loops-on-your-website/): curl for one URL, a whole-site scan with the page that contains each link.
-- [How to find product pages with a missing price in their JSON-LD](/guides/find-product-pages-missing-price-in-structured-data/): a bulk audit of Product and Offer markup, with the exact path of each error.
-- [How to convert PDFs to Markdown chunks that keep their page numbers](/guides/pdf-to-markdown-for-rag-with-page-numbers/): Markdown per page and a short script that keeps file and page in each chunk.
-- [How to turn a scanned PDF into text (OCR) without installing anything](/guides/ocr-scanned-pdf-to-text/): local OCR, supported languages, cost per page and what OCR gets wrong.
-- [How to get an alert when your brand or domain is posted on Hacker News](/guides/get-hacker-news-alerts-for-your-brand/): watch your product name and your domain, new stories only.
-- [How to track new releases of your Python dependencies from requirements.txt](/guides/track-release-notes-of-your-dependencies/): from requirements.txt to a daily list of new versions.
-- [How to turn an RSS or Atom feed into a JSON API call](/guides/turn-an-rss-feed-into-a-json-api/): one HTTP call, clean JSON, keyword filters, only new items.
-- [How to get alerted when pages disappear from a website's sitemap](/guides/detect-pages-removed-from-a-sitemap/): catch accidental removals after a deployment, or pages a competitor retired.
-
-Hacker News alerts are also available as a plain REST API: [Hacker News New Stories Alerts API on RapidAPI](https://rapidapi.com/MrVrops/api/hacker-news-new-stories-alerts-api) (free plan available).
-
-## How these tools behave
-
-- **New items only.** The monitoring tools remember what they already returned (in a named key-value store in your account) and output only what is new.
-- **Silent rather than wrong.** If a source cannot be read completely, the tool outputs nothing for it and keeps its history unchanged, so the next run does not invent "new" items.
-- **Machine-readable sources, or your own pages.** Sitemaps, RSS/Atom feeds, official public APIs (Hacker News, TED), files you provide, or, for the two site-audit tools, the pages of sites you own or manage. `robots.txt` is respected, no proxy, no anti-bot bypass, no personal data collected.
-- **You control the cost.** Every Actor supports Apify's *Maximum cost per run* setting, and first runs are capped by default.
-
-See [all Actors and their prices](/actors/) or read [how pricing works](/about/).
+<section class="wrap paths" aria-labelledby="paths-title">
+  <h2 id="paths-title" class="section-title">Three ways to work with us</h2>
+  <div class="paths-grid">
+    <div>
+      <h3>Run it yourself</h3>
+      <p>Open a tool on Apify, paste your sources, set a maximum cost per run. The free Apify plan covers a first test.</p>
+      <a href="https://apify.com/brainsower?fpr=2vk49s">Our tools on Apify →</a>
+    </div>
+    <div>
+      <h3>Have it set up</h3>
+      <p>We configure the monitor or the audit, test it on your data and hand it over with a short guide. From $55 on Fiverr.</p>
+      <a href="{{ '/services/' | relative_url }}">See the packages →</a>
+    </div>
+    <div>
+      <h3>Ask for something specific</h3>
+      <p>A source we don't cover yet, a one-off audit, a custom export. Tell us what you need and we reply with a fixed quote.</p>
+      <a href="https://brainsower.com/contact/">Contact Brainsower Solutions →</a>
+    </div>
+  </div>
+</section>

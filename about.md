@@ -1,16 +1,16 @@
 ---
-title: "About these tutorials and how pricing works"
+title: "About Brainsower Tools and how pricing works"
 description: "Who publishes these tutorials, how pay-per-event pricing on Apify works, how to cap spending, and what these monitoring Actors do not do."
 permalink: /about/
 ---
 
-# About these tutorials and how pricing works
+# About Brainsower Tools and how pricing works
 
 **Report a problem.** Open an issue from the *Issues* tab of the Actor page on the Apify Store. For the example clients, open an issue in their repository.
 
 ## Who publishes this
 
-This site is published by BrainSower, the maker of these Actors, which are on the Apify Store. It is **not neutral**: every tutorial uses one of our own tools. We try to make each page useful on its own, and we say where a tool is **not** a good fit.
+This site is published by [Brainsower Solutions](https://brainsower.com/), an IT consulting company based in France, which builds and maintains these tools on the Apify Store. It is **not neutral**: every tutorial uses one of our own tools. We try to make each page useful on its own, and we say where a tool is **not** a good fit.
 
 ## How pricing works
 
@@ -48,4 +48,4 @@ Questions and bug reports: open an issue on the Actor page on the Apify Store. F
 
 <h2 id="affiliate-links">Affiliate links</h2>
 
-Links to Apify on this site include our referral code. If you create an Apify account through them, BrainSower may receive a commission from Apify, at no extra cost to you. Prices are the same with or without the code.
+Links to Apify on this site include our referral code. If you create an Apify account through them, Brainsower Solutions may receive a commission from Apify, at no extra cost to you. Prices are the same with or without the code.
