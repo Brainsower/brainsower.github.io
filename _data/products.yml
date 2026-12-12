@@ -151,3 +151,13 @@
   actor: "/actors/ats-jobs-feed/"
   tutorial: "/tutorials/ats-jobs-feed/"
   tutorial_title: "Track new job postings at 50 companies (Greenhouse, Lever, Ashby) every day"
+- name: "Newsletter Monitor"
+  promise: "New articles from Substack, Ghost and Beehiiv newsletters as LLM-ready Markdown, never authors, comments or subscribers."
+  price: "$0.001 / new article"
+  slug: "newsletter-monitor"
+  apify_id: "newsletter-monitor"
+  price_value: 0.001
+  public: false
+  actor: "/actors/newsletter-monitor/"
+  tutorial: "/tutorials/newsletter-monitor/"
+  tutorial_title: "Get the new articles of your newsletters (Substack, Ghost, Beehiiv) as Markdown"
