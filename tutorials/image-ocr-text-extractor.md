@@ -110,6 +110,7 @@ Set **Maximum cost per run** in Apify: the Actor stops cleanly when it is reache
 
 ## Related
 
+- [Bulk image to text: OCR a whole batch, cost and price comparison](/tutorials/bulk-image-to-text-ocr/)
 - [How to turn a scanned PDF into text (OCR)](/guides/ocr-scanned-pdf-to-text/): when your scans are PDFs
 - [Download all images and files from an Apify dataset](/tutorials/dataset-image-file-downloader/): collect the images first, then read them
 

@@ -11,6 +11,7 @@ Extracts the text of the images you give it, in bulk: scans, screenshots, receip
 - **Apify Store page:** [apify.com/brainsower/image-ocr-text-extractor](https://apify.com/brainsower/image-ocr-text-extractor?fpr=2vk49s)
 - **API id:** `brainsower~image-ocr-text-extractor`
 - **Tutorial:** [step-by-step guide](/tutorials/image-ocr-text-extractor/)
+- **Use case:** [Bulk image to text (OCR)](/tutorials/bulk-image-to-text-ocr/)
 
 ## Pricing (pay per event, as set on 2026-12-12)
 

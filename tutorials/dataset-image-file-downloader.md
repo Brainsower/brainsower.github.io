@@ -160,6 +160,8 @@ Use **Max files to save** or **Maximum cost per run** to cap spending: the run s
 
 ## Related tutorials
 
+- Only a list of URLs, no dataset? [Bulk download images from a list of URLs](/tutorials/bulk-download-images-from-url-list/).
+- Then read the text of the images: [Bulk image to text (OCR)](/tutorials/bulk-image-to-text-ocr/).
 - Several scrapes with overlapping rows? [Merge and deduplicate datasets](/tutorials/merge-dedup-datasets/) first, then download the files once.
 - Need the list of pages first? [Export all URLs from a sitemap](/tutorials/sitemap-url-inventory-diff/).
 - Collecting PDFs? [Convert PDF to Markdown](/tutorials/pdf-to-markdown-for-llm/) on the files you saved.

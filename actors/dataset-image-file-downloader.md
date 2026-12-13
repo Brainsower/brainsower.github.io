@@ -11,6 +11,7 @@ Downloads the images, PDFs and other files linked in your Apify datasets (or in 
 - **Apify Store page:** [apify.com/brainsower/dataset-image-file-downloader](https://apify.com/brainsower/dataset-image-file-downloader?fpr=2vk49s)
 - **API id:** `brainsower~dataset-image-file-downloader`
 - **Tutorial:** [step-by-step guide](/tutorials/dataset-image-file-downloader/)
+- **Use case:** [Bulk download images from a list of URLs](/tutorials/bulk-download-images-from-url-list/)
 
 ## Pricing (pay per event, as set on 2026-12-11)
 

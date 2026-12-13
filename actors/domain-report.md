@@ -11,6 +11,7 @@ Paste a list of domains and get one flat row per domain that exports to CSV, Exc
 - **Apify Store page:** [apify.com/brainsower/domain-report](https://apify.com/brainsower/domain-report?fpr=2vk49s)
 - **API id:** `brainsower~domain-report`
 - **Tutorial:** [step-by-step guide](/tutorials/domain-report/)
+- **Use case:** [Bulk SSL expiry, SPF and DMARC check](/tutorials/bulk-ssl-expiry-spf-dmarc-check/)
 - **n8n template:** [Weekly SSL certificate and domain expiry alerts by email](/templates/domain-report/)
 
 ## Pricing (pay per event)

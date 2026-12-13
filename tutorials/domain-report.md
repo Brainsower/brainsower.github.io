@@ -127,6 +127,7 @@ A domain that does not exist, whose DNS cannot be read, or whose registry answer
 
 ## Related
 
+- [Bulk check SSL expiry, SPF and DMARC for many domains](/tutorials/bulk-ssl-expiry-spf-dmarc-check/): the short version with a 50-domain run and a price comparison
 - [Find which technologies a website uses](/tutorials/tech-stack-detector/): the detection engine behind the `techStack` option
 - [Check Schema.org structured data on every page](/guides/validate-schema-org-json-ld-whole-site/): the page-level audit
 
