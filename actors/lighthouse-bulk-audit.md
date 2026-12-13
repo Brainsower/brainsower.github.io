@@ -1,7 +1,6 @@
 ---
 title: "Bulk Lighthouse Audit & Performance Regression Alerts: Lighthouse on many URLs, no API key"
 description: "Run Google Lighthouse on a list of URLs: performance, accessibility, best practices and SEO scores, Core Web Vitals, page weight and top fixes. No Google API key or quota. Optional tracking flags score drops between runs. Failed pages are free."
-published: false  # Actor not public yet: remove this line when it is on the Apify Store
 permalink: /actors/lighthouse-bulk-audit/
 ---
 
@@ -20,7 +19,7 @@ Paste a list of URLs and get one row per page and device: the four Lighthouse sc
 | $0.004 | per successful audit (one URL on one device), first 30 seconds included | `page-audited` |
 | $0.004 | per started 30-second block beyond the first 30 seconds, very heavy pages only | `extra-audit-time` |
 
-No start fee. A normal page takes 15 to 25 seconds and costs $0.004. A page that needs 50 seconds costs $0.008. Failed, blocked and robots.txt-excluded pages are free. Set **Maximum cost per run** in Apify to cap spending. The Actor page is the reference if prices change.
+No start fee. A normal page takes 15 to 25 seconds and costs $0.004. A page that needs 50 seconds costs $0.008, and each page is stopped after 60 seconds, so $0.008 is the most one page can cost. Failed, blocked and robots.txt-excluded pages are free. Set **Maximum cost per run** in Apify to cap spending. The Actor page is the reference if prices change.
 
 ## Main inputs
 

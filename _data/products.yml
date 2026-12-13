@@ -148,7 +148,6 @@
   use: "audit"
   apify_id: "lighthouse-bulk-audit"
   price_value: 0.004
-  public: false
   actor: "/actors/lighthouse-bulk-audit/"
   tutorial: "/tutorials/lighthouse-bulk-audit/"
   tutorial_title: "Run Lighthouse on many URLs and get alerted when a score drops"

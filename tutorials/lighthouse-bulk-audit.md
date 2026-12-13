@@ -1,7 +1,6 @@
 ---
 title: "Run Lighthouse on many URLs and get alerted when a score drops"
 description: "Audit a list of pages with Lighthouse without a Google API key or quota: scores, Core Web Vitals and top fixes per URL, then schedule regression tracking to catch pages that got slower or less accessible."
-published: false  # Actor not public yet: remove this line when it is on the Apify Store
 permalink: /tutorials/lighthouse-bulk-audit/
 layout_type: article
 product: "lighthouse-bulk-audit"
@@ -140,7 +139,7 @@ Pay per event, no start fee:
 
 - **$0.004 per successful audit** (one URL on one device). The first 30 seconds of audit time are included, which is enough for most pages.
 - **$0.004 per started 30-second block beyond the first 30 seconds**, for very heavy pages only.
-- Failed, blocked and robots.txt-excluded pages are free.
+- Failed, blocked and robots.txt-excluded pages are free. Each page is stopped after 60 seconds, so one page costs $0.008 at most. A page that times out twice in a row is skipped for free (`repeated-timeout`).
 
 Prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} (the Actor page is the reference).
 
@@ -148,7 +147,7 @@ Prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} (the Act
 |---|---|---|
 | Normal page | 20 s | $0.004 |
 | Heavy page | 50 s | $0.008 (1 extra block) |
-| Very heavy page | 70 s | $0.012 (2 extra blocks) |
+| Very heavy page | 60 s (hard limit) | $0.008 (1 extra block), the most one page can cost |
 | Page that returns 404 or blocks robots | n/a | free |
 
 | Run | Audits | Price |
@@ -164,7 +163,7 @@ Each row shows `auditMs` and `extraTimeUnits`, so you can see exactly what was b
 - **Lab data, not field data.** Scores come from a Lighthouse lab run on Apify servers, like Lighthouse in Chrome DevTools. They can differ from PageSpeed Insights (another machine and network) and do not include real-user CrUX data. Compare runs of this Actor with each other, on the same device setting.
 - **Polite.** robots.txt is always respected, pages of the same site are audited one after another with at least 1 second between them, no proxy is used, and blocks are never bypassed.
 - **Public pages only**, no login.
-- **Very heavy pages.** A page that does not finish loading within the page timeout (45 s by default, up to 120) is reported as failed and not charged. Raise `pageTimeoutSecs` for slow pages.
+- **Very heavy pages.** Every audit is stopped after 60 seconds. A page that does not finish loading in time is reported as failed and not charged, and a page that times out twice in a row is skipped for free (`repeated-timeout`). A run takes up to 200 URLs by default (`maxUrls`).
 
 ## Related tutorials
 
