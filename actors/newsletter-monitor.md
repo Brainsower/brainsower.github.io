@@ -1,7 +1,6 @@
 ---
 title: "Newsletter Monitor: new articles from Substack, Ghost and Beehiiv as LLM-ready Markdown"
 description: "Get only the new articles of the newsletters you follow, from their public feeds, as clean Markdown. Paid previews flagged. No author names, comments or subscriber data. $0.001 per new article + $0.0005 per newsletter checked."
-publish_before_actor: true  # CEO decision BRA-204: online before the Actor is public; remove when public
 permalink: /actors/newsletter-monitor/
 ---
 

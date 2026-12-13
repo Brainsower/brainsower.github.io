@@ -170,7 +170,6 @@
   use: "monitor"
   apify_id: "newsletter-monitor"
   price_value: 0.001
-  public: false
   actor: "/actors/newsletter-monitor/"
   tutorial: "/tutorials/newsletter-monitor/"
   tutorial_title: "Get the new articles of your newsletters (Substack, Ghost, Beehiiv) as Markdown"
