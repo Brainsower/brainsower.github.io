@@ -1,7 +1,7 @@
 ---
 title: "Get the new articles of your newsletters (Substack, Ghost, Beehiiv) as Markdown"
 description: "Follow Substack, Ghost and Beehiiv newsletters and receive only the new articles, as clean LLM-ready Markdown, on a schedule. Paid previews flagged, no author names, comments or subscriber data."
-published: false  # Actor not public yet: remove this line when it is on the Apify Store
+publish_before_actor: true  # CEO decision BRA-204: online before the Actor is public; remove when public
 permalink: /tutorials/newsletter-monitor/
 layout_type: article
 product: "newsletter-monitor"
@@ -56,7 +56,7 @@ The Actor tries `/feed`, then `/rss/`, then the feed declared by the home page. 
 
 A newsletter feed usually holds its last 10 to 50 articles. By default the first run returns the **10 most recent articles of each newsletter** (here 5, to keep the test small) and records the older ones as already seen: they are never returned or charged later. Set `firstRunMaxItemsPerFeed` to `0` for everything, or turn on `skipExistingOnFirstRun` to receive only future articles.
 
-In a real test of this input, the run took 18 seconds and returned **25 articles** (5 per newsletter), $0.025. One row, shortened:
+In a real test of this input, the run took 18 seconds and returned **25 articles** (5 per newsletter): 25 × $0.001 + 5 newsletters × $0.0005 = $0.0275. One row, shortened:
 
 ```json
 {
@@ -92,7 +92,7 @@ Beehiiv publishers sometimes leave merge tags such as `{{first_name | there}}` i
 
 ## Step 4: "new articles only" and how the memory works
 
-The Actor stores, **for each newsletter**, the articles it has seen, in a named key-value store (`stateStoreName`). From the second run on, you get only articles that were not there before. Right after the test above, a second run returned **0 articles**, 5 feeds answering "not modified", and cost nothing in events.
+The Actor stores, **for each newsletter**, the articles it has seen, in a named key-value store (`stateStoreName`). From the second run on, you get only articles that were not there before. Right after the test above, a second run returned **0 articles**, 5 feeds answering "not modified", and only one free status row (`"type": "no-change"`): skip it in your integrations. Set `emitNoChangeRecord` to `false` for an empty dataset instead.
 
 - An article is recognised by its id **and** its link: a feed that changes one of them does not create a duplicate.
 - An article that leaves the feed and comes back is not new again.
@@ -118,7 +118,7 @@ Substack feeds list the 20 most recent articles and Ghost feeds 15. If a newslet
 | `maxContentChars` | cut the Markdown to N characters (`contentTruncated` tells you) |
 | `skipPaywalledPreviews` | skip previews of paid posts |
 
-Filtered-out articles are never charged.
+Filtered-out articles are never charged (the newsletter check still is).
 
 ## Use the Markdown in a pipeline
 
@@ -137,13 +137,21 @@ A synchronous call times out after 300 seconds. See also the [example clients](/
 
 ## What it costs
 
-Pay per event: **$0.001 per new article**, and nothing else. No start fee, no fee per newsletter. A run with nothing new, a newsletter that cannot be read, a filtered article and a skipped preview are **free**. Prices checked on {{ site.data.prices.checked_on | date: "%-d %b %Y" }} (the Actor page is the reference).
+Pay per event, no start fee:
 
-| Case | Articles | Price |
-|---|---|---|
-| First run of the test above (5 newsletters, 5 articles each) | 25 | $0.025 |
-| A run right after it | 0 | $0 |
-| 10 newsletters checked every day, about one new article each per week | about 43 a month | about $0.04 |
+- **$0.0005 per newsletter checked** (`source-checked`): each newsletter read successfully in a run, with or without news (a feed answering "not modified" counts).
+- **$0.001 per new article** (`article`).
+- A newsletter that cannot be read, a filtered article, a skipped preview and the `no-change` status row are **free**.
+
+Prices as set for the Actor in December 2026 (the Actor page is the reference).
+
+| Case | Price |
+|---|---|
+| First run of the test above: 5 newsletters, 25 articles | $0.0275 |
+| A run right after it: 5 newsletters, 0 articles | $0.0025 |
+| 1 newsletter checked every hour | about $0.36 a month in checks |
+| 1 newsletter checked once a day | about $0.015 a month in checks |
+| 10 newsletters checked every day, about one new article each per week | about $0.19 a month ($0.15 in checks + $0.04 in articles) |
 
 Set Apify's **Maximum cost per run** to cap a run: the Actor stops cleanly, and undelivered articles stay "new" for the next run.
 

@@ -165,7 +165,7 @@
   tutorial_title: "Track new job postings at 50 companies (Greenhouse, Lever, Ashby) every day"
 - name: "Newsletter Monitor"
   promise: "New articles from Substack, Ghost and Beehiiv newsletters as LLM-ready Markdown, never authors, comments or subscribers."
-  price: "$0.001 / new article"
+  price: "$0.001 / new article + $0.0005 / newsletter checked"
   slug: "newsletter-monitor"
   use: "monitor"
   apify_id: "newsletter-monitor"
