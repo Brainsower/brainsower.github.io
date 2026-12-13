@@ -44,7 +44,6 @@
   summary: "POST image URLs (receipts, invoices, scanned letters) to a webhook: each image is read by OCR and one row per image is appended to a Google Sheet."
   cost: "$0.002 per image with text"
   aid: "image-ocr-text-extractor"
-  public: false
 - slug: "domain-report"
   title: "Weekly SSL certificate and domain expiry alerts by email (n8n template)"
   summary: "Every Monday at 8:00, checks your domains and e-mails an HTML table of the TLS certificates and registrations close to expiry. No e-mail when all is fine."

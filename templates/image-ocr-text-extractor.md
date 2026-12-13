@@ -1,7 +1,6 @@
 ---
 title: "Extract text from receipts and scanned images to Google Sheets (n8n template)"
 description: "POST image URLs (receipts, invoices, scanned letters) to a webhook: each image is read by OCR and one row per image is appended to a Google Sheet."
-published: false  # Actor not public yet: remove this line, move the folder _pending/templates/image-ocr-text-extractor/ to templates/image-ocr-text-extractor/ and set public: true in _data/templates.yml when it is on the Apify Store
 permalink: /templates/image-ocr-text-extractor/
 ---
 # Extract text from receipts and scanned images to Google Sheets (n8n template)
@@ -57,7 +56,6 @@ Set **Maximum cost per run** on the Actor in Apify if you want a hard cap.
 ## Links
 
 - Run the Actor on Apify: [apify.com/brainsower/image-ocr-text-extractor](https://apify.com/brainsower/image-ocr-text-extractor?fpr=2vk49s) (affiliate link, see [about](/about/#affiliate-links))
-- Tutorial: [step-by-step guide](/tutorials/image-ocr-text-extractor/)
 - All templates and source: [github.com/Brainsower/n8n-make-templates](https://github.com/Brainsower/n8n-make-templates)
 - Back to [all templates](/templates/)
 
