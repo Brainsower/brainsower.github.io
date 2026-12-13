@@ -118,7 +118,6 @@
   use: "extract"
   apify_id: "dataset-image-file-downloader"
   price_value: 0.001
-  public: false
   actor: "/actors/dataset-image-file-downloader/"
   tutorial: "/tutorials/dataset-image-file-downloader/"
   tutorial_title: "Download all images and files from an Apify dataset (ZIP or separate files)"
