@@ -185,3 +185,13 @@
   actor: "/actors/domain-report/"
   tutorial: "/tutorials/domain-report/"
   tutorial_title: "Audit a list of domains in one run: DNS, SSL expiry, RDAP, security headers, llms.txt"
+- name: "Image to Text OCR (Bulk)"
+  promise: "Extract the text of thousands of images in one run: plain text, Markdown, language and confidence, with local OCR."
+  price: "$0.002 / image with text (+ $0.001 per 12 MP above 12 MP)"
+  slug: "image-ocr-text-extractor"
+  use: "extract"
+  apify_id: "image-ocr-text-extractor"
+  price_value: 0.002
+  actor: "/actors/image-ocr-text-extractor/"
+  tutorial: "/tutorials/image-ocr-text-extractor/"
+  tutorial_title: "Extract text from many images at once (bulk OCR to text and Markdown)"

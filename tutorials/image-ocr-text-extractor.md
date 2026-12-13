@@ -1,9 +1,9 @@
 ---
 title: "Extract text from many images at once (bulk OCR to text and Markdown)"
 description: "Read the text of hundreds of images in one run: URLs, an Apify dataset or uploaded files. Plain text, Markdown, language and confidence per image, with a clear cost and the limits of OCR."
-published: false  # Actor not public yet: remove this line when it is on the Apify Store
 permalink: /tutorials/image-ocr-text-extractor/
 layout_type: article
+product: "image-ocr-text-extractor"
 ---
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "How to extract text from many images at once", "description": "Read the text of hundreds of images in one run with local OCR: image URLs, an Apify dataset or uploaded files, with text, Markdown, language and confidence per image.", "tool": [{"@type": "HowToTool", "name": "Image to Text OCR (Bulk) (Apify Actor)"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Choose where your images are", "url": "https://tools.brainsower.com/tutorials/image-ocr-text-extractor/#step-1"}, {"@type": "HowToStep", "position": 2, "name": "Set the language and the layout", "url": "https://tools.brainsower.com/tutorials/image-ocr-text-extractor/#step-2"}, {"@type": "HowToStep", "position": 3, "name": "Run and read the result", "url": "https://tools.brainsower.com/tutorials/image-ocr-text-extractor/#step-3"}, {"@type": "HowToStep", "position": 4, "name": "Check the confidence", "url": "https://tools.brainsower.com/tutorials/image-ocr-text-extractor/#step-4"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my images sent to a third-party OCR service?", "acceptedAnswer": {"@type": "Answer", "text": "No. The open-source Tesseract engine runs inside the Actor run. The Actor only downloads the image addresses you give it."}}, {"@type": "Question", "name": "Which languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "English, French, German, Spanish, Italian, Portuguese and Dutch. List every language that appears in the images."}}, {"@type": "Question", "name": "Am I charged for images without text or for failed downloads?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only images where text was found are charged."}}, {"@type": "Question", "name": "Can it read handwriting?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is meant for printed text. Handwriting, curved or very stylised text give poor results."}}]}]}</script>
@@ -60,7 +60,7 @@ Start the run and open the dataset: one record per image. Below, the first chara
 
 Note the first line: a logo next to the title was read as "‘al". OCR does that, which is why the next step exists.
 
-An image that cannot be read gets an `error` record instead (`http-error`, `not-an-image`, `too-large`, `too-many-pixels`, `ocr-timeout`, `robots-disallowed`…) and is not charged. The run summary (images read, with text, without text, failed) is in the `OUTPUT` record of the key-value store.
+An image that cannot be read gets an `error` record instead (`http-error`, `not-an-image`, `too-large`, `too-many-pixels`, `ocr-timeout`, `repeated-timeout`, `robots-disallowed`…) and is not charged. An image that hit the OCR timeout is skipped (free) for 24 hours in your next runs unless you raise `timeoutSecsPerImage`, and a run stops early if 3 or more images (over 10 % of those read) time out. The run summary (images read, with text, without text, failed) is in the `OUTPUT` record of the key-value store.
 
 <h3 id="step-4">Step 4: check the confidence</h3>
 
