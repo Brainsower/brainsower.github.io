@@ -49,4 +49,3 @@
   summary: "Every Monday at 8:00, checks your domains and e-mails an HTML table of the TLS certificates and registrations close to expiry. No e-mail when all is fine."
   cost: "$0.002 per domain checked"
   aid: "domain-report"
-  public: false

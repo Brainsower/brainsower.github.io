@@ -178,7 +178,6 @@
   use: "audit"
   apify_id: "domain-report"
   price_value: 0.002
-  public: false
   actor: "/actors/domain-report/"
   tutorial: "/tutorials/domain-report/"
   tutorial_title: "Audit a list of domains in one run: DNS, SSL expiry, RDAP, security headers, llms.txt"

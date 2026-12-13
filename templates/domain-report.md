@@ -1,7 +1,6 @@
 ---
 title: "Weekly SSL certificate and domain expiry alerts by email (n8n template)"
 description: "Every Monday at 8:00, checks your domains and e-mails an HTML table of the TLS certificates and registrations close to expiry. No e-mail when all is fine."
-published: false  # Actor not public yet: remove this line, move the folder _pending/templates/domain-report/ to templates/domain-report/ and set public: true in _data/templates.yml when it is on the Apify Store
 permalink: /templates/domain-report/
 ---
 # Weekly SSL certificate and domain expiry alerts by email (n8n template)
