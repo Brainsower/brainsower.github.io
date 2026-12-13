@@ -191,3 +191,14 @@
   actor: "/actors/image-ocr-text-extractor/"
   tutorial: "/tutorials/image-ocr-text-extractor/"
   tutorial_title: "Extract text from many images at once (bulk OCR to text and Markdown)"
+- name: "JSON Toolkit: Transform, JSONPath, CSV to JSON, Base64, Hash"
+  promise: "Chain jq-style JSONPath, CSV to JSON, Base64, hash and URL-encode in one call over a whole dataset, with no code to run."
+  price: "$0.0005 / item transformed"
+  slug: "json-toolkit"
+  use: "extract"
+  apify_id: "json-toolkit"
+  price_value: 0.0005
+  public: false
+  actor: "/actors/json-toolkit/"
+  tutorial: "/tutorials/json-toolkit/"
+  tutorial_title: "Transform a whole dataset in one call: JSONPath, CSV to JSON, Base64, hash, URL-encode"
