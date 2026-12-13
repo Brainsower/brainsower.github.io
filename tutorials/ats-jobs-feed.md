@@ -174,6 +174,7 @@ Use `postedWithinDays` to skip older jobs, and Apify's **Maximum cost per run** 
 
 ## Related tutorials
 
+- The public endpoints of Greenhouse, Lever and Ashby, side by side: [Greenhouse, Lever and Ashby jobs API](/tutorials/greenhouse-lever-ashby-jobs-api/).
 - Watch a competitor's website itself: [Get an alert when a competitor publishes a new page](/tutorials/competitor-new-pages-alert/).
 - Follow product announcements: [Get alerts for new releases](/tutorials/release-notes-changelog-alerts/).
 - Follow any blog or news feed: [RSS and Atom: new items only](/tutorials/rss-to-json-new-items/).
