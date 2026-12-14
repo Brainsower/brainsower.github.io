@@ -202,3 +202,13 @@
   actor: "/actors/json-toolkit/"
   tutorial: "/tutorials/json-toolkit/"
   tutorial_title: "Transform a whole dataset in one call: JSONPath, CSV to JSON, Base64, hash, URL-encode"
+- name: "Audio & Video Transcriber"
+  promise: "Turn a list of audio or video file links into transcripts: language, full text and optional timestamps, one row per file."
+  price: "$0.005 / minute of audio"
+  slug: "audio-video-transcriber"
+  use: "extract"
+  apify_id: "audio-video-transcriber"
+  price_value: 0.005
+  actor: "/actors/audio-video-transcriber/"
+  tutorial: "/tutorials/audio-video-transcriber/"
+  tutorial_title: "Transcribe a batch of audio or video files to text, $0.005 per minute"

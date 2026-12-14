@@ -48,7 +48,7 @@ def live_prices(apify_id):
     events = infos[-1]['pricingPerEvent']['actorChargeEvents']
     upcoming = [i for i in data.get('pricingInfos', []) if i.get('startedAt', '') > now]
     note = f"price change scheduled on Apify for {upcoming[0]['startedAt'][:10]}" if upcoming else None
-    return {k: float(v['eventPriceUsd']) for k, v in events.items()}, note
+    return {k: float(v['eventPriceUsd'] if 'eventPriceUsd' in v else v['eventTieredPricingUsd']['FREE']['tieredEventPriceUsd']) for k, v in events.items()}, note  # tiered events: FREE-plan price is the one shown
 
 
 def main():
