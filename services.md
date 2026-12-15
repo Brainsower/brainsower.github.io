@@ -1,6 +1,6 @@
 ---
 title: "Custom monitoring setup: website, tender and feed alerts"
-description: "Need a monitor configured for you? We set up website change alerts, EU tender alerts and public data exports to Google Sheets, Slack or CSV. Order on Fiverr from $55, or a broken link audit from $30 or a website speed audit from $35."
+description: "Need a monitor configured for you? We set up website change alerts, EU tender alerts and public data exports to Google Sheets, Slack or CSV. Order on Fiverr from $55, or a broken link audit from $30, a website speed audit from $35, or PDF and scanned documents converted to Excel from $10."
 permalink: /services/
 ---
 
@@ -77,6 +77,26 @@ permalink: /services/
 <p class="price">Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
 
 <p><a class="button" href="https://www.fiverr.com/s/GPBppZ7">Order on Fiverr</a></p>
+
+<h2 id="pdf-to-excel">PDF and scans to Excel or Google Sheets</h2>
+
+<p>Send your PDFs or scans and get back a clean spreadsheet: native PDF tables (price lists, reports, order summaries), scanned invoices, receipts and forms, and multi-page statements merged into one sheet. You get an Excel file (.xlsx) or a CSV that opens in Google Sheets, one row per record, numbers as real numbers and dates in one format. Before delivery, row counts, line totals, subtotals and running balances are compared with the source document, and any cell that could not be read with certainty is listed in a short note.</p>
+
+<table class="plans">
+  <thead>
+    <tr><th scope="col"></th><th scope="col">Native PDF</th><th scope="col">PDF and scans</th><th scope="col">Large batch</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Price</th><td>$10</td><td>$25</td><td>$50</td></tr>
+    <tr><th scope="row">Pages</th><td>up to 20</td><td>up to 60</td><td>up to 150</td></tr>
+    <tr><th scope="row">Scans and photos</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Delivery</th><td>2 days</td><td>3 days</td><td>4 days</td></tr>
+  </tbody>
+</table>
+
+<p class="price">Not accepted: ID documents, medical records, handwritten pages and pages too blurry to read. Your files are used only for your order and deleted after delivery. Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
+
+<p><a class="button" href="https://www.fiverr.com/s/emdwv3Y">Order on Fiverr</a></p>
 
 <h2>Rules we keep</h2>
 
