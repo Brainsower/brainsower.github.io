@@ -103,6 +103,28 @@
           {% include tool-faq.html prod=tool format="json" %}
         ]
       }
+{%- elsif page.faq %},
+      {
+        "@type": "Article",
+        "headline": {{ page_title | jsonify }},
+        "description": {{ page_desc | jsonify }},
+        "url": {{ page.url | absolute_url | jsonify }},
+        "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+        "image": {{ og_path | absolute_url | jsonify }},
+        "inLanguage": "en",
+        "datePublished": "{{ page.date | date_to_xmlschema }}",
+        "dateModified": "{{ page.updated | default: page.date | date_to_xmlschema }}",
+        "author": { "@id": "https://tools.brainsower.com/#org" },
+        "publisher": { "@id": "https://tools.brainsower.com/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- for f in page.faq %}
+          { "@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ]
+      }
 {%- elsif page.layout_type == "article" %},
       {
         "@type": "TechArticle",
@@ -188,6 +210,12 @@
     <div class="wrap article-grid">
       <article class="prose">
 {{ content }}
+        {%- if page.faq %}
+        <section class="faq" aria-labelledby="faq">
+          <h2 id="faq">Questions</h2>
+          <dl>{% for f in page.faq %}<dt>{{ f.q | escape }}</dt><dd>{{ f.a | escape }}</dd>{% endfor %}</dl>
+        </section>
+        {%- endif %}
       </article>
       {%- if prod and prod.public != false %}
       <aside class="buy buy-article" aria-label="Tool used in this article">

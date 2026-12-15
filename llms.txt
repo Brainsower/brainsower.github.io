@@ -16,6 +16,11 @@ permalink: /llms.txt
 - [{{ pg.title }}]({{ pg.url | absolute_url }}): {{ pg.description }}
 {%- endfor %}
 
+## Guides
+{% for pg in site.pages %}{% if pg.faq == nil %}{% continue %}{% endif %}
+- [{{ pg.title }}]({{ pg.url | absolute_url }}): {{ pg.description }}
+{%- endfor %}
+
 ## n8n templates
 {% for t in site.data.templates %}{% if t.public == false %}{% continue %}{% endif %}
 - [{{ t.title }}]({{ '/templates/' | append: t.slug | append: '/' | absolute_url }}): {{ t.summary }} Workflow file: {{ '/templates/' | append: t.slug | append: '/workflow.n8n.json' | absolute_url }}
