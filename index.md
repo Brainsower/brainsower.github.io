@@ -1,6 +1,6 @@
 ---
 title: "Web monitoring, document extraction and website audit tools, paid per result"
-description: "Small tested tools on Apify: competitor new pages, EU tenders, RSS and release alerts, PDF to Markdown, screenshots, Schema.org validation and broken links. Prices from $0.0005 per result, shown on every page."
+description: "Small tested tools on Apify: release notes from PyPI and GitLab, competitor new pages, newsletters as Markdown, bulk domain reports and EU tenders. Prices from $0.0005 per result, shown on every page."
 permalink: /
 ---
 {%- assign public = site.data.products | where_exp: "p", "p.public != false" %}
@@ -28,6 +28,12 @@ permalink: /
       <p class="sample-cost">Cost of this result: <strong>$0.002</strong></p>
     </figure>
   </div>
+</section>
+
+<section class="uses wrap" aria-labelledby="start-title">
+  <h2 id="start-title" class="section-title">Start here</h2>
+  <p class="muted">Five tools that do something you will not easily find elsewhere.</p>
+{% include cards.html featured=true %}
 </section>
 
 <section class="uses wrap" aria-labelledby="uses-title">
@@ -60,9 +66,10 @@ permalink: /
       <tbody>
         <tr><td>Watch 10 competitor sites every day for 30 days</td><td>300 domain checks × $0.002, plus $0.001 per new page</td><td>$0.60 + alerts</td></tr>
         <tr><td>Daily EU tender search, 22 working days</td><td>22 searches × $0.002, plus $0.002 per new notice</td><td>$0.04 + notices</td></tr>
-        <tr><td>Convert 100 PDFs of 10 pages to Markdown</td><td>100 × $0.003 + 1,000 pages × $0.0005</td><td>$0.80</td></tr>
+        <tr><td>Follow the releases of 30 dependencies every day for 30 days</td><td>900 source checks × $0.0005, plus $0.001 per new release</td><td>$0.45 + releases</td></tr>
+        <tr><td>Follow 10 newsletters every day for 30 days</td><td>300 checks × $0.0005, plus $0.001 per new article</td><td>$0.15 + articles</td></tr>
+        <tr><td>Audit 200 domains (DNS, SSL, RDAP, headers, llms.txt)</td><td>200 × $0.002</td><td>$0.40</td></tr>
         <tr><td>Validate the structured data of 500 pages</td><td>500 × $0.003</td><td>$1.50</td></tr>
-        <tr><td>Check 200 pages and their 5,000 links</td><td>200 × $0.001 + 5,000 × $0.0005</td><td>$2.70</td></tr>
       </tbody>
     </table>
   </div>

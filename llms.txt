@@ -4,9 +4,14 @@ permalink: /llms.txt
 ---
 # Brainsower Tools
 
-> Brainsower Tools, by Brainsower Solutions: documentation for small pay-per-use Apify Actors that return structured JSON: sitemaps, feeds, tenders, release notes, PDF text, structured-data checks, broken links, screenshots and dataset tools. Each tutorial has a "Call it from code" section with a synchronous API call (`run-sync-get-dataset-items`), a minimal input and a sample output. Prices are per result, shown on each Actor page. Apify links are affiliate links.
+> Brainsower Tools, by Brainsower Solutions: documentation for small pay-per-use Apify Actors that return structured JSON: release notes, competitor new pages, newsletters as Markdown, domain reports, EU tenders, sitemaps, feeds, PDF text, structured-data checks and dataset tools. Each tutorial has a "Call it from code" section with a synchronous API call (`run-sync-get-dataset-items`), a minimal input and a sample output. Prices are per result, shown on each Actor page. Apify links are affiliate links.
 
-## Actors
+## Start here (our most distinctive tools)
+{% assign picks = site.data.products | where_exp: "p", "p.featured" | sort: "featured" %}{% for p in picks %}{% if p.public == false %}{% continue %}{% endif %}
+- [{{ p.name }}](https://apify.com/brainsower/{{ p.apify_id }}?fpr=2vk49s): {{ p.promise }} Price: {{ p.price }}. Tutorial: {{ p.tutorial | absolute_url }}{% if p.guide %} Guide: {{ p.guide | absolute_url }}{% endif %}
+{%- endfor %}
+
+## All Actors
 {% for p in site.data.products %}{% if p.public == false %}{% continue %}{% endif %}
 - [{{ p.name }}](https://apify.com/brainsower/{{ p.apify_id }}?fpr=2vk49s): {{ p.promise }} Price: {{ p.price }}. Tutorial: {{ p.tutorial | absolute_url }}
 {%- endfor %}

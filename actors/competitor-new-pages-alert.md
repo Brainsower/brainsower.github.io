@@ -1,5 +1,5 @@
 ---
-title: "Competitor New Pages Alert: sitemap-based new page alerts"
+title: "Competitor New Pages Alert: a marketing watch of competitor new pages"
 description: "Alerts on new (or removed) pages of the websites you choose, from their public XML sitemaps, with path filters and an optional JSON webhook."
 permalink: /actors/competitor-new-pages-alert/
 ---
@@ -7,6 +7,8 @@ permalink: /actors/competitor-new-pages-alert/
 # Competitor New Pages Alert
 
 Watches the XML sitemaps of competitor websites and reports only the pages that are new (or removed) since the previous run, with path filters and a JSON webhook.
+
+**A marketing watch tool.** Built for marketing, product and sales teams who want to know the day a competitor publishes a new pricing page, landing page, blog post, docs page or job offer. To inventory and audit the URLs of your own site for SEO, use [Sitemap URL Inventory & Diff](/actors/sitemap-url-inventory-diff/) instead.
 
 - **Apify Store page:** [apify.com/brainsower/competitor-new-pages-alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s)
 - **API id:** `brainsower~competitor-new-pages-alert`

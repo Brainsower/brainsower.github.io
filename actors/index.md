@@ -1,6 +1,6 @@
 ---
 title: "All tools: web monitoring, document extraction and website audits"
-description: "Every Brainsower tool on the Apify Store, grouped by job: monitor the web, extract and convert documents, audit websites. Exact pay-per-result prices, tutorials and example API clients."
+description: "Every Brainsower tool on the Apify Store: release notes, competitor new pages, newsletters as Markdown, domain reports and EU tenders first, then every tool grouped by job. Exact pay-per-result prices, tutorials and example API clients."
 permalink: /actors/
 ---
 
@@ -11,6 +11,12 @@ permalink: /actors/
 <nav class="use-filter" aria-label="Jump to a job">
 {%- for u in site.data.uses %}<a href="#{{ u.key }}">{{ u.title }}</a>{% endfor %}
 </nav>
+
+<section class="catalog-group" id="start-here">
+  <h2>Start here</h2>
+  <p class="muted">The tools that do something you will not easily find elsewhere: release notes from PyPI, GitLab and changelogs, a marketing watch of competitor pages, newsletters as Markdown, a full domain report with llms.txt, and EU tenders.</p>
+{% include cards.html featured=true %}
+</section>
 
 {% include cards.html grouped=true %}
 

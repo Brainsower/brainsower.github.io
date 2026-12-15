@@ -1,8 +1,16 @@
 {%- comment -%}
 List of public tools from _data/products.yml. include.grouped=true groups them by use (_data/uses.yml).
+include.featured=true lists only the tools with `featured:` (1-5), in that order, with their guide.
 {%- endcomment -%}
 {%- assign public = site.data.products | where_exp: "p", "p.public != false" %}
-{%- if include.grouped %}
+{%- if include.featured %}
+{%- assign picks = public | where_exp: "p", "p.featured" | sort: "featured" %}
+<ul class="tool-list tool-list-full">
+{%- for p in picks %}
+  <li><a href="{{ p.actor | relative_url }}">{{ p.name | escape }}</a><span>{{ p.promise | escape }} <a class="sub" href="{{ p.tutorial | relative_url }}">Tutorial</a>{% if p.guide %} <a class="sub" href="{{ p.guide | relative_url }}">Guide</a>{% endif %}</span><em>{{ p.price | escape }}</em></li>
+{%- endfor %}
+</ul>
+{%- elsif include.grouped %}
 {%- for u in site.data.uses %}{% assign tools = public | where: "use", u.key %}
 <section class="catalog-group" id="{{ u.key }}">
   <h2>{{ u.title }} <span class="count">{{ tools.size }}</span></h2>
