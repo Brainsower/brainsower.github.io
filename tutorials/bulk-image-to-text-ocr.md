@@ -10,7 +10,7 @@ product: "image-ocr-text-extractor"
 
 One screenshot is easy: any free online tool does it. **Two hundred** receipts, scans or product photos is another story: you want to send the list, wait, and get back one row per image with the text, ready for a spreadsheet, a search index or your own script, plus a way to know which rows to proofread.
 
-This guide uses **[Image to Text OCR (Bulk)](https://apify.com/brainsower/image-ocr-text-extractor?fpr=2vk49s)**, an Apify Actor that runs the open-source **Tesseract** OCR engine inside the run. Your images are only downloaded from the addresses you give; they are not sent to any third-party OCR service.
+This guide uses **[Image to Text OCR (Bulk)](https://apify.com/brainsower/image-ocr-text-extractor)**, an Apify Actor that runs the open-source **Tesseract** OCR engine inside the run. Your images are only downloaded from the addresses you give; they are not sent to any third-party OCR service.
 
 ## What you need
 
@@ -94,6 +94,6 @@ curl -s -X POST "https://api.apify.com/v2/acts/brainsower~image-ocr-text-extract
 - [How to turn a scanned PDF into text](/guides/ocr-scanned-pdf-to-text/): when your scans are PDFs
 - [n8n template: receipts and scans to Google Sheets](/templates/image-ocr-text-extractor/)
 
-**Actor page:** [Image to Text OCR (Bulk) on the Apify Store](https://apify.com/brainsower/image-ocr-text-extractor?fpr=2vk49s)
+**Actor page:** [Image to Text OCR (Bulk) on the Apify Store](https://apify.com/brainsower/image-ocr-text-extractor)
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).

@@ -10,7 +10,7 @@ product: "dataset-image-file-downloader"
 
 You have a list of image links (a spreadsheet column, a scraper export, a text file) and you want the **files**, not the links: all in one place, as a ZIP if you like, with a clear answer for every address that did not work. Saving them one by one does not scale, and a plain `wget` loop gives you no report and happily saves an HTML error page under the name `photo.jpg`.
 
-This guide uses **[Dataset Image & File Downloader](https://apify.com/brainsower/dataset-image-file-downloader?fpr=2vk49s)**, an Apify Actor. It takes a list of URLs (or an Apify dataset), downloads every file once, and returns **one report row per unique URL**.
+This guide uses **[Dataset Image & File Downloader](https://apify.com/brainsower/dataset-image-file-downloader)**, an Apify Actor. It takes a list of URLs (or an Apify dataset), downloads every file once, and returns **one report row per unique URL**.
 
 ## What you need
 
@@ -120,6 +120,6 @@ These Actors do not all do the same thing (video and audio, S3 upload, page extr
 - [Extract text from many images at once](/tutorials/bulk-image-to-text-ocr/): read the images you just saved
 - [Merge and deduplicate datasets](/tutorials/merge-dedup-datasets/): clean the list before downloading
 
-**Actor page:** [Dataset Image & File Downloader on the Apify Store](https://apify.com/brainsower/dataset-image-file-downloader?fpr=2vk49s)
+**Actor page:** [Dataset Image & File Downloader on the Apify Store](https://apify.com/brainsower/dataset-image-file-downloader)
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).

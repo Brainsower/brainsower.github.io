@@ -195,7 +195,7 @@
         <p class="buy-name"><a href="{{ prod.actor | relative_url }}">{{ prod.name | escape }}</a></p>
         <p class="buy-full">{{ prod.promise | escape }}</p>
         <p class="buy-full"><strong>{{ prod.price | escape }}</strong></p>
-        <a class="btn btn-light btn-block" href="https://apify.com/brainsower/{{ prod.apify_id }}?fpr=2vk49s">Run it on Apify</a>
+        <a class="btn btn-light btn-block" href="https://apify.com/brainsower/{{ prod.apify_id }}{% unless page.permalink == '/tutorials/bulk-download-images-from-url-list/' or page.permalink == '/tutorials/bulk-image-to-text-ocr/' or page.permalink == '/tutorials/website-screenshot-pdf/' %}?fpr=2vk49s{% endunless %}">Run it on Apify</a>
         <p class="buy-links"><a href="{{ '/services/' | relative_url }}">Have us set it up, from $55</a></p>
       </aside>
       {%- endif %}
