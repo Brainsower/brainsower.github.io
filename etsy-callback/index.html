@@ -1,0 +1,52 @@
+---
+layout: null
+permalink: /etsy-callback/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Retour d'autorisation Etsy</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;color:#111}
+code,pre{font-family:ui-monospace,monospace;background:#f3f3f3;padding:.1rem .3rem;word-break:break-all;white-space:pre-wrap}
+dt{font-weight:600;margin-top:1rem}dd{margin:0}
+button{font:inherit;padding:.4rem .9rem;margin-top:.5rem;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Retour d'autorisation Etsy</h1>
+<p id="msg">Chargement…</p>
+<dl id="out"></dl>
+<button id="copy" type="button" hidden>Copier le code</button>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search),out=document.getElementById('out'),
+      msg=document.getElementById('msg'),btn=document.getElementById('copy');
+  var labels={code:'code',state:'state',error:'error',error_description:'error_description'};
+  var any=false;
+  Object.keys(labels).forEach(function(k){
+    if(!p.has(k))return;any=true;
+    var dt=document.createElement('dt');dt.textContent=k;
+    var dd=document.createElement('dd'),c=document.createElement('code');
+    c.textContent=p.get(k);dd.appendChild(c);out.appendChild(dt);out.appendChild(dd);
+  });
+  if(p.has('error')){msg.textContent="L'autorisation a échoué. Détails ci-dessous.";}
+  else if(p.has('code')){
+    msg.textContent="Autorisation reçue. Copie ce code et colle-le dans la réponse à la question sur BRA-317. Il expire dans quelques minutes.";
+    btn.hidden=false;
+    btn.onclick=function(){
+      var v=p.get('code');
+      (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){btn.textContent='Copié';},function(){
+        var r=document.createRange();r.selectNodeContents(out.querySelector('code'));
+        var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Sélectionné : fais Ctrl+C';});
+    };
+  } else {msg.textContent="Aucun paramètre reçu dans l'URL.";}
+})();
+</script>
+</body>
+</html>
