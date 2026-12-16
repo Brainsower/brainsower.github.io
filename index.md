@@ -97,7 +97,7 @@ permalink: /
     </div>
     <div>
       <h3>Have it set up</h3>
-      <p>A one-time broken link audit, a website speed audit or a PDF to Excel conversion, done for you. From $10 on Fiverr.</p>
+      <p>A website speed audit, a PDF to Excel conversion or an Excel and CSV cleanup, done for you. From $10 on Fiverr.</p>
       <a href="{{ '/services/' | relative_url }}">See the services</a>
     </div>
     <div>

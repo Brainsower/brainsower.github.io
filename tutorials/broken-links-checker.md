@@ -118,11 +118,7 @@ Example: a site of 100 pages with 2,000 unique links costs about $0.10 + $1.00 =
 
 > **Try it on Apify:** [Broken Link & Redirect Checker](https://apify.com/brainsower/broken-links-checker?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-Prefer a ready-made report? [Order a broken link audit](/services/#broken-link-audit).
-
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](/about/#affiliate-links)).
-
-**Need it done for you?** We can run the check and send you the report: [see the Fiverr offer](https://www.fiverr.com/s/yedya4A).
 
 ## Ready-made n8n template
 

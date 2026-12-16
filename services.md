@@ -1,33 +1,13 @@
 ---
-title: "Website audits and PDF to Excel conversion"
-description: "A broken link audit from $30, a website speed audit from $35, or PDF and scanned documents converted to Excel from $10. One-time reports and files, ordered on Fiverr."
+title: "Website audits, PDF to Excel and data cleaning"
+description: "A website speed audit from $35, PDF and scanned documents converted to Excel from $10, or messy Excel and CSV files cleaned and merged from $15. Ordered on Fiverr."
 permalink: /services/
 ---
 
 <div class="svc">
-<h1>Website audits and document conversion</h1>
+<h1>Website audits, document conversion and data cleaning</h1>
 
 <p class="lead">Don't want to do it yourself? We run the audit or the conversion for you and hand over a clear report or file.</p>
-
-<h2 id="broken-link-audit">Broken link audit</h2>
-
-<p>A one-time report for your own website: every page crawled, every internal and outbound link checked (404, 410, 5xx, timeouts, DNS and SSL errors), redirect chains hop by hop and redirect loops. For each problem, you get the page where the link sits and the URL to use instead. We report the problems; we don't edit your website.</p>
-
-<table class="plans">
-  <thead>
-    <tr><th scope="col"></th><th scope="col">Quick audit</th><th scope="col">Full audit + re-check</th><th scope="col">Large site + 2 re-checks</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Price</th><td>$30</td><td>$60</td><td>$120</td></tr>
-    <tr><th scope="row">Pages crawled</th><td>up to 100</td><td>up to 500</td><td>up to 2,000</td></tr>
-    <tr><th scope="row">Report</th><td>CSV file</td><td>Google Sheet</td><td>Google Sheet</td></tr>
-    <tr><th scope="row">Re-check after your fixes</th><td>none</td><td>1</td><td>2, within 30 days</td></tr>
-  </tbody>
-</table>
-
-<p class="price">Option: 500 extra pages for $15. Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
-
-<p><a class="button" href="https://www.fiverr.com/s/yedya4A">Order on Fiverr</a></p>
 
 <h2 id="speed-audit">Website speed and Core Web Vitals audit</h2>
 
@@ -68,6 +48,25 @@ permalink: /services/
 <p class="price">Not accepted: ID documents, medical records, handwritten pages and pages too blurry to read. Your files are used only for your order and deleted after delivery. Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
 
 <p><a class="button" href="https://www.fiverr.com/s/emdwv3Y">Order on Fiverr</a></p>
+
+<h2 id="data-cleaning">Excel and CSV data cleaning</h2>
+
+<p>Send a messy export from a bank, a shop, a CRM or an old system and get back one clean table: duplicates, blank rows and junk rows (page headers, subtotals) removed, dates and numbers stored as text fixed, names and categories standardized, columns split or merged, and several Excel or CSV files merged into one. Your original file stays untouched; the clean data comes as a new .xlsx or .csv file with a short cleaning log: what changed, rows before and after, and the checks run (row counts, totals matched).</p>
+
+<table class="plans">
+  <thead>
+    <tr><th scope="col"></th><th scope="col">Quick clean</th><th scope="col">Clean &amp; merge</th><th scope="col">Full cleanup</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Price</th><td>$15</td><td>$30</td><td>$70</td></tr>
+    <tr><th scope="row">Files</th><td>1</td><td>up to 3</td><td>up to 10</td></tr>
+    <tr><th scope="row">Rows</th><td>up to 500</td><td>up to 5,000</td><td>up to 20,000</td></tr>
+  </tbody>
+</table>
+
+<p class="price">Not included: data entry by hand, scanned PDFs or images, web scraping, finding emails or contacts, VBA. Your file is used only for your order and deleted after delivery. Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
+
+<p><a class="button" href="https://www.fiverr.com/s/bkeazaq">Order on Fiverr</a></p>
 
 <h2>Rules we keep</h2>
 
