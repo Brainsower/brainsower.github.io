@@ -157,7 +157,7 @@ Pay per event, no start fee, no fee per company:
 - Closed jobs (`removed`), failed companies and companies not found are **free**.
 - Filtered-out jobs are not charged.
 
-Prices checked on 15 Dec 2026 (the Actor page is the reference).
+Prices checked on 16 Dec 2026 (the Actor page is the reference).
 
 | Run | Rows returned | Price |
 |---|---|---|
@@ -346,7 +346,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.001 per page** of your site read and scanned (`page-scanned`).
 - **$0.0005 per unique link target** verified (`link-checked`): ok, redirected, broken or blocked. Skipped URLs are not billed.
@@ -392,7 +392,7 @@ Source: https://tools.brainsower.com/tutorials/bulk-download-images-from-url-lis
 
 You have a list of image links (a spreadsheet column, a scraper export, a text file) and you want the **files**, not the links: all in one place, as a ZIP if you like, with a clear answer for every address that did not work. Saving them one by one does not scale, and a plain `wget` loop gives you no report and happily saves an HTML error page under the name `photo.jpg`.
 
-This guide uses **[Dataset Image & File Downloader](https://apify.com/brainsower/dataset-image-file-downloader?fpr=2vk49s)**, an Apify Actor. It takes a list of URLs (or an Apify dataset), downloads every file once, and returns **one report row per unique URL**.
+This guide uses **[Dataset Image & File Downloader](https://apify.com/brainsower/dataset-image-file-downloader)**, an Apify Actor. It takes a list of URLs (or an Apify dataset), downloads every file once, and returns **one report row per unique URL**.
 
 ### What you need
 
@@ -502,9 +502,9 @@ These Actors do not all do the same thing (video and audio, S3 upload, page extr
 - [Extract text from many images at once](https://tools.brainsower.com/tutorials/bulk-image-to-text-ocr/): read the images you just saved
 - [Merge and deduplicate datasets](https://tools.brainsower.com/tutorials/merge-dedup-datasets/): clean the list before downloading
 
-**Actor page:** [Dataset Image & File Downloader on the Apify Store](https://apify.com/brainsower/dataset-image-file-downloader?fpr=2vk49s)
+**Actor page:** [Dataset Image & File Downloader on the Apify Store](https://apify.com/brainsower/dataset-image-file-downloader)
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
@@ -516,7 +516,7 @@ Source: https://tools.brainsower.com/tutorials/bulk-image-to-text-ocr/
 
 One screenshot is easy: any free online tool does it. **Two hundred** receipts, scans or product photos is another story: you want to send the list, wait, and get back one row per image with the text, ready for a spreadsheet, a search index or your own script, plus a way to know which rows to proofread.
 
-This guide uses **[Image to Text OCR (Bulk)](https://apify.com/brainsower/image-ocr-text-extractor?fpr=2vk49s)**, an Apify Actor that runs the open-source **Tesseract** OCR engine inside the run. Your images are only downloaded from the addresses you give; they are not sent to any third-party OCR service.
+This guide uses **[Image to Text OCR (Bulk)](https://apify.com/brainsower/image-ocr-text-extractor)**, an Apify Actor that runs the open-source **Tesseract** OCR engine inside the run. Your images are only downloaded from the addresses you give; they are not sent to any third-party OCR service.
 
 ### What you need
 
@@ -600,9 +600,9 @@ curl -s -X POST "https://api.apify.com/v2/acts/brainsower~image-ocr-text-extract
 - [How to turn a scanned PDF into text](https://tools.brainsower.com/guides/ocr-scanned-pdf-to-text/): when your scans are PDFs
 - [n8n template: receipts and scans to Google Sheets](https://tools.brainsower.com/templates/image-ocr-text-extractor/)
 
-**Actor page:** [Image to Text OCR (Bulk) on the Apify Store](https://apify.com/brainsower/image-ocr-text-extractor?fpr=2vk49s)
+**Actor page:** [Image to Text OCR (Bulk) on the Apify Store](https://apify.com/brainsower/image-ocr-text-extractor)
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ---
 
@@ -802,7 +802,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.002 per domain checked** (sitemaps read completely, even when nothing changed). A domain that cannot be read or is truncated is not charged.
 - **$0.001 per alert** (one new or removed page in the dataset).
@@ -1066,7 +1066,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.002 per domain checked** (sitemaps read completely, even when nothing changed). A domain that cannot be read or is truncated is not charged.
 - **$0.001 per alert** (one new or removed page in the dataset).
@@ -1199,7 +1199,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.002 per notice** written to the dataset (in new mode, only new notices).
 - **$0.002 per search** in new mode, read completely and compared with your history, including the baseline run and runs with nothing new. Not charged in search mode, nor when a search fails.
@@ -1289,7 +1289,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.0005 per URL** returned in the dataset.
 - **$0.002 per target** read successfully.
@@ -1448,7 +1448,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-The Actor is paid per result on your Apify account (prices checked on 15 Dec 2026):
+The Actor is paid per result on your Apify account (prices checked on 16 Dec 2026):
 
 - **$0.001 per page** of your site read (`page-scanned`);
 - **$0.0005 per unique link** checked (`link-checked`), billed once however many pages contain it.
@@ -1577,7 +1577,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.003 per page** read and analysed.
 - Pages that cannot be read (404, not HTML, blocked by robots.txt, network error) are **free**. No start fee.
@@ -1678,7 +1678,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.001 per page** of your site read and scanned.
 - **$0.0005 per unique link target** verified (ok, redirected, broken or blocked).
@@ -1780,7 +1780,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.001 per new story** written to the dataset.
 - **$0.0005 per list or search** read completely, including when nothing is new. A source that cannot be read is not charged.
@@ -1990,7 +1990,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.001 per new story** written to the dataset.
 - **$0.0005 per list or search** read completely, including when nothing is new. A source that cannot be read is not charged.
@@ -2453,7 +2453,7 @@ Pay per event, no start fee:
 - **$0.004 per started 30-second block beyond the first 30 seconds**, for very heavy pages only.
 - Failed, blocked and robots.txt-excluded pages are free. Each page is stopped after 60 seconds, so one page costs $0.008 at most. A page that times out twice in a row is skipped for free (`repeated-timeout`).
 
-Prices checked on 15 Dec 2026 (the Actor page is the reference).
+Prices checked on 16 Dec 2026 (the Actor page is the reference).
 
 | Page | Audit time | Price |
 |---|---|---|
@@ -2758,7 +2758,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per result on your Apify account (prices checked on 15 Dec 2026): **$0.002 per domain read in full** and **$0.001 per alert**. Watching 5 domains every day with no new page costs 5 × $0.002 = **$0.01 per day, about $0.30 per month**, and each new page adds $0.001. A domain whose sitemap cannot be read completely is not charged. You can cap any run with **Maximum cost per run**.
+Pay per result on your Apify account (prices checked on 16 Dec 2026): **$0.002 per domain read in full** and **$0.001 per alert**. Watching 5 domains every day with no new page costs 5 × $0.002 = **$0.01 per day, about $0.30 per month**, and each new page adds $0.001. A domain whose sitemap cannot be read completely is not charged. You can cap any run with **Maximum cost per run**.
 
 ### Which method should you choose?
 
@@ -2859,7 +2859,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.002 per notice** written to the dataset (in new mode, only new notices).
 - **$0.002 per search** in new mode, read completely and compared with your history, including the baseline and runs with nothing new. Search mode is not charged per search.
@@ -3123,7 +3123,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.003 per PDF** opened successfully.
 - **$0.004 per page read by OCR**, instead of the $0.0005 text price (never both).
@@ -3240,7 +3240,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.003 per PDF** opened successfully.
 - **$0.0005 per page with text**.
@@ -3338,7 +3338,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.003 per PDF** opened successfully.
 - **$0.0005 per page with text**.
@@ -3444,7 +3444,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 (price accepted on the Actor):
+Pay per event, prices checked on 16 Dec 2026 (price accepted on the Actor):
 
 - **$0.001 per new release** written to the dataset.
 - **$0.0005 per source** read completely, including when nothing is new. A source that fails is not charged.
@@ -3572,7 +3572,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event on your Apify account (prices checked on 15 Dec 2026): **$0.001 per new item** and **$0.001 per feed read successfully**. These figures are computed from the published prices, not measured on a long run.
+Pay per event on your Apify account (prices checked on 16 Dec 2026): **$0.001 per new item** and **$0.001 per feed read successfully**. These figures are computed from the published prices, not measured on a long run.
 
 Ten feeds checked daily cost $0.01 per day, plus $0.001 per new item. With about 5 new items a day that is roughly **$0.45 per month**. The first run of those ten feeds costs at most $0.21. Unreadable feeds are not charged, and **Maximum cost per run** caps any run.
 
@@ -3701,7 +3701,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.001 per new item** written to the dataset.
 - **$0.001 per feed** read successfully, including feeds with no new item. Feeds that cannot be read are not charged.
@@ -3823,7 +3823,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.003 per page** read and analysed (event `page-checked`).
 - Pages that cannot be read (404, not HTML, blocked by robots.txt, network error) are **free**. No start fee.
@@ -3932,7 +3932,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.0005 per URL** returned in the dataset (in diff mode, only new and removed URLs).
 - **$0.002 per target** read successfully, including runs with no change.
@@ -4192,7 +4192,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.001 per new release** written to the dataset.
 - **$0.0005 per source** read completely, including when nothing is new. A source that fails is not charged.
@@ -4293,7 +4293,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event, prices checked on 15 Dec 2026 on the Actor page:
+Pay per event, prices checked on 16 Dec 2026 on the Actor page:
 
 - **$0.001 per new item** written to the dataset.
 - **$0.001 per feed** read successfully, including feeds with no new item. Feeds that cannot be read are not charged.
@@ -4424,7 +4424,7 @@ A synchronous call times out after 300 seconds; for longer runs, start the Actor
 
 ### What it costs
 
-Pay per event on your Apify account (price checked on 15 Dec 2026): **$0.003 per page** read and analysed. Pages that cannot be read (404, not HTML, blocked by robots.txt) are free. These figures come from the published price, not from a measured large run.
+Pay per event on your Apify account (price checked on 16 Dec 2026): **$0.003 per page** read and analysed. Pages that cannot be read (404, not HTML, blocked by robots.txt) are free. These figures come from the published price, not from a measured large run.
 
 A 100-page sample costs $0.30, and the default maximum of 500 pages costs at most **$1.50**. **Maximum cost per run** caps any run.
 
@@ -4469,7 +4469,7 @@ Source: https://tools.brainsower.com/tutorials/website-screenshot-pdf/
 
 ## How to take screenshots and PDFs of many web pages
 
-Taking one screenshot by hand is easy. Taking 200, every week, on desktop and mobile, with the same size each time, is not. This tutorial uses **[Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s)**, an Apify Actor that turns a list of URLs into image and PDF files, with a direct link to each file.
+Taking one screenshot by hand is easy. Taking 200, every week, on desktop and mobile, with the same size each time, is not. This tutorial uses **[Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf)**, an Apify Actor that turns a list of URLs into image and PDF files, with a direct link to each file.
 
 ### What you need
 
@@ -4564,11 +4564,11 @@ Example: 100 pages, each as viewport + full page + PDF = 300 captures = $1.10. S
 - [Find broken links on your website](https://tools.brainsower.com/tutorials/broken-links-checker/)
 - [Validate Schema.org structured data on all your pages](https://tools.brainsower.com/tutorials/schema-org-structured-data-validator/)
 
-**Actor page:** [Website Screenshot & PDF on the Apify Store](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s)
+**Actor page:** [Website Screenshot & PDF on the Apify Store](https://apify.com/brainsower/website-screenshot-pdf)
 
-> **Try it on Apify:** [Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf?fpr=2vk49s) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
+> **Try it on Apify:** [Website Screenshot & PDF](https://apify.com/brainsower/website-screenshot-pdf) runs on the sample input without any setup. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-[Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
+[Create a free Apify account](https://console.apify.com/sign-up) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
 ### Ready-made n8n template
 
