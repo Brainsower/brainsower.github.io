@@ -829,8 +829,6 @@ Example: 5 domains checked every day with no new page = 5 × $0.002 = **$0.01 pe
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
-**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
-
 ### Ready-made n8n template
 
 If you use n8n, import the free template [New pages on a competitor website to Slack](https://tools.brainsower.com/templates/competitor-new-pages-alert/): the workflow is already wired to this tool, with the settings in one node and the real cost of a test run.
@@ -1218,8 +1216,6 @@ Example: one monitor run on working days (about 22 runs a month) costs about **$
 > **Try it on Apify:** [EU Tenders (TED) Monitor](https://apify.com/brainsower/eu-tenders-ted-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
-
-**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
 ---
 
@@ -2031,8 +2027,6 @@ Replace `YOUR_KEY` with the key shown in your own RapidAPI account. The BASIC pl
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
-**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
-
 ### Ready-made n8n template
 
 If you use n8n, import the free template [Hacker News keyword and domain alerts to Slack](https://tools.brainsower.com/templates/hacker-news-watch/): the workflow is already wired to this tool, with the settings in one node and the real cost of a test run.
@@ -2788,11 +2782,7 @@ Pay per result on your Apify account (prices checked on 16 Dec 2026): **$0.002 p
 
 > **Try it on Apify:** [Competitor New Pages Alert](https://apify.com/brainsower/competitor-new-pages-alert?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-Need it set up for you? See [services](https://tools.brainsower.com/services/).
-
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
-
-**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
 ---
 
@@ -3468,8 +3458,6 @@ Example: 20 packages or projects checked daily cost **$0.01 per day** (about $0.
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
 
-**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
-
 ---
 
 # How to get new RSS or Atom items as JSON, in Slack or Google Sheets, without duplicates
@@ -3605,11 +3593,7 @@ Ten feeds checked daily cost $0.01 per day, plus $0.001 per new item. With about
 
 > **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
-Need it set up for you? See [services](https://tools.brainsower.com/services/).
-
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
-
-**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
 ---
 
@@ -3725,8 +3709,6 @@ Examples: 10 feeds checked daily cost **$0.01 per day** plus $0.001 per new item
 > **Try it on Apify:** [RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
-
-**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
 ### Ready-made n8n template
 
@@ -3956,8 +3938,6 @@ Examples: the baseline of a 1,000-URL site costs $0.50 + $0.002 once. After that
 > **Try it on Apify:** [Sitemap URL Inventory & Diff](https://apify.com/brainsower/sitemap-url-inventory-diff?fpr=2vk49s) has a free first run on Apify's free plan. ⭐ Bookmark it in the Apify Store to find it later. Found a bug or want a feature? Open an issue on the Actor page.
 
 [Create a free Apify account](https://console.apify.com/sign-up?fpr=2vk49s) to run it (affiliate link, see [disclosure](https://tools.brainsower.com/about/#affiliate-links)).
-
-**Need it done for you?** We can set up your change alerts and export them to Sheets, Slack or CSV: [see the Fiverr offer](https://www.fiverr.com/s/WeomXL7).
 
 ---
 

@@ -10,7 +10,7 @@ permalink: /
     <div>
       <h1>Web monitoring, PDF extraction and site audits, paid per result</h1>
       <p class="lead">{{ public.size }} tools on the Apify Store, each tested on real sites. Prices start at $0.0005 per result, are listed on every page and were last checked against the Store on {{ site.data.prices.checked_on | date: "%-d %b %Y" }}.</p>
-      <p class="ctas"><a class="btn btn-light" href="{{ '/actors/' | relative_url }}">Browse the {{ public.size }} tools</a> <a class="btn btn-outline" href="{{ '/services/' | relative_url }}">Have us set it up, from $55</a></p>
+      <p class="ctas"><a class="btn btn-light" href="{{ '/actors/' | relative_url }}">Browse the {{ public.size }} tools</a> <a class="btn btn-outline" href="{{ '/services/' | relative_url }}">Website audits and conversions, from $10</a></p>
     </div>
     <figure class="sample">
       <figcaption><span>EU Tenders (TED) Monitor</span><span class="muted">real notice, 4 Dec 2026</span></figcaption>
@@ -97,8 +97,8 @@ permalink: /
     </div>
     <div>
       <h3>Have it set up</h3>
-      <p>We configure the monitor or the audit, test it on your data and hand it over with a short guide. From $55 on Fiverr.</p>
-      <a href="{{ '/services/' | relative_url }}">See the Fiverr packages</a>
+      <p>A one-time broken link audit, a website speed audit or a PDF to Excel conversion, done for you. From $10 on Fiverr.</p>
+      <a href="{{ '/services/' | relative_url }}">See the services</a>
     </div>
     <div>
       <h3>Ask for something specific</h3>

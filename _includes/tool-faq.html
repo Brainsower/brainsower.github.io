@@ -10,8 +10,8 @@ Extra questions: add `faq:` to the Actor page front matter, as a list of { q: ".
 {%- capture a2 %}Yes. The tool runs on the Apify platform and the cost is charged to your Apify account. The free Apify plan includes monthly platform credit, enough for a first test on a few sources.{% endcapture -%}
 {%- capture q3 %}How do I cap spending?{% endcapture -%}
 {%- capture a3 %}Set Maximum cost per run in the run options of the tool or of your saved task. The run stops cleanly when the limit is reached.{% endcapture -%}
-{%- capture q4 %}Can you set it up for me?{% endcapture -%}
-{%- capture a4 %}Yes. We configure it, test it on your own data and hand it over with a short guide, from $55 on Fiverr.{% endcapture -%}
+{%- capture q4 %}Do you offer related services?{% endcapture -%}
+{%- capture a4 %}We do not set up this tool for you, but we offer one-time website audits and PDF to Excel conversion on Fiverr, from $10.{% endcapture -%}
 {%- assign qs = q1 | append: "|||" | append: q2 | append: "|||" | append: q3 | append: "|||" | append: q4 | split: "|||" -%}
 {%- assign as = a1 | append: "|||" | append: a2 | append: "|||" | append: a3 | append: "|||" | append: a4 | split: "|||" -%}
 {%- if include.format == "json" -%}
@@ -22,6 +22,6 @@ Extra questions: add `faq:` to the Actor page front matter, as a list of { q: ".
 <dt>{{ f.q | escape }}</dt><dd>{{ f.a | escape }}</dd>
 {%- endfor %}
 {%- for q in qs %}{% assign i = forloop.index0 %}
-<dt>{{ q | strip | escape }}</dt><dd>{{ as[i] | strip | escape }}{% if forloop.last %} <a href="{{ '/services/' | relative_url }}">See the packages</a>.{% endif %}</dd>
+<dt>{{ q | strip | escape }}</dt><dd>{{ as[i] | strip | escape }}{% if forloop.last %} <a href="{{ '/services/' | relative_url }}">See the services</a>.{% endif %}</dd>
 {%- endfor %}
 {%- endif -%}
