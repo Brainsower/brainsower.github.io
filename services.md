@@ -1,11 +1,11 @@
 ---
-title: "Website audits, PDF to Excel and data cleaning"
-description: "A website speed audit from $35, PDF and scanned documents converted to Excel from $10, or messy Excel and CSV files cleaned and merged from $15. Ordered on Fiverr."
+title: "Website audits, PDF to Excel, data cleaning and formulas"
+description: "A website speed audit from $35, PDF and scans converted to Excel from $10, messy Excel and CSV files cleaned from $15, or Excel and Google Sheets formulas fixed from $10. Ordered on Fiverr."
 permalink: /services/
 ---
 
 <div class="svc">
-<h1>Website audits, document conversion and data cleaning</h1>
+<h1>Website audits, document conversion, data cleaning and formulas</h1>
 
 <p class="lead">Don't want to do it yourself? We run the audit or the conversion for you and hand over a clear report or file.</p>
 
@@ -67,6 +67,28 @@ permalink: /services/
 <p class="price">Not included: data entry by hand, scanned PDFs or images, web scraping, finding emails or contacts, VBA. Your file is used only for your order and deleted after delivery. Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
 
 <p><a class="button" href="https://www.fiverr.com/s/bkeazaq">Order on Fiverr</a></p>
+
+<h2 id="formulas">Excel and Google Sheets formulas fixed or created</h2>
+
+<p>A formula returns #N/A, #REF! or the wrong total, or you need a lookup, a SUMIFS or a status column and can't get it right? Send your file. We fix broken formulas or write new ones in it: VLOOKUP, XLOOKUP, INDEX/MATCH, SUMIFS, COUNTIFS, nested IF, date and text formulas, plus conditional formatting, drop-down lists and pivot tables. You get your own file back as .xlsx (it opens in Excel and imports into Google Sheets) with your data and layout kept, every formula tested on your data before delivery, and a short note in plain words: what was wrong, what each formula does, how to extend it.</p>
+
+<table class="plans">
+  <thead>
+    <tr><th scope="col"></th><th scope="col">Quick fix</th><th scope="col">Formula set</th><th scope="col">Summary sheet</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Price</th><td>$10</td><td>$25</td><td>$60</td></tr>
+    <tr><th scope="row">Formulas</th><td>up to 3</td><td>up to 10 or 1 pivot table</td><td>up to 25 or 1 summary sheet</td></tr>
+    <tr><th scope="row">Delivery</th><td>2 days</td><td>2 days</td><td>3 days</td></tr>
+    <tr><th scope="row">Revisions</th><td>1</td><td>2</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<p class="price">Not included: VBA macros, Apps Script, tax or accounting advice, connections to outside systems. Your file is used only for your order and deleted after delivery. Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
+
+<p>Want to try first? Read the free guide: <a href="{{ '/guides/excel-google-sheets-formula-help-fix-errors-vlookup-sumifs/' | relative_url }}">fix #N/A, #REF! and wrong totals, write VLOOKUP, SUMIFS and nested IF</a>.</p>
+
+<p><a class="button" href="https://www.fiverr.com/s/7jXDVgx">Order on Fiverr</a></p>
 
 <h2>Rules we keep</h2>
 

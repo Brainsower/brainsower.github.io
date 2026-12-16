@@ -108,4 +108,4 @@ Everything above is free to copy. If you would rather send the file, we fix brok
 
 Three packages: 3 formulas for $10 in 2 days (1 revision); up to 10 formulas or 1 pivot table for $25 in 2 days (2 revisions); up to 25 formulas or a small summary sheet built from your data for $60 in 3 days (2 revisions). Not included: VBA macros, Apps Script, tax or accounting advice, connections to outside systems. Message first if you need one of these and we will read your file and tell you if we can help. Your file is used only for your order and deleted after delivery.
 
-[See the formula service](https://www.fiverr.com/s/7jXDVgx)
+[See the formula service](https://www.fiverr.com/s/7jXDVgx) · [All our services]({{ '/services/#formulas' | relative_url }})
