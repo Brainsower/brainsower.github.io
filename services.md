@@ -1,33 +1,13 @@
 ---
-title: "Website audits, PDF to Excel, data cleaning and formulas"
-description: "A website speed audit from $35, PDF and scans converted to Excel from $10, messy Excel and CSV files cleaned from $15, or Excel and Google Sheets formulas fixed from $10. Ordered on Fiverr."
+title: "PDF to Excel, data cleaning, formulas and subtitles"
+description: "PDF and scans converted to Excel from $10, messy Excel and CSV files cleaned from $15, Excel and Google Sheets formulas fixed from $10, or SRT and VTT subtitles in English or French from $10. Ordered on Fiverr."
 permalink: /services/
 ---
 
 <div class="svc">
-<h1>Website audits, document conversion, data cleaning and formulas</h1>
+<h1>Document conversion, data cleaning, formulas and subtitles</h1>
 
-<p class="lead">Don't want to do it yourself? We run the audit or the conversion for you and hand over a clear report or file.</p>
-
-<h2 id="speed-audit">Website speed and Core Web Vitals audit</h2>
-
-<p>A one-time performance report for your own website: for each page you choose, the Performance, Accessibility, Best Practices and SEO scores, the Core Web Vitals (LCP, CLS, TBT), page weight and request count, on mobile and desktop. You get 3 to 5 prioritised fixes per page, in plain English, ready for your developer, in a Google Sheet plus one PDF per page. We report the problems; we don't edit your website, and we can't promise a given score.</p>
-
-<table class="plans">
-  <thead>
-    <tr><th scope="col"></th><th scope="col">5-page audit</th><th scope="col">25 pages + re-audit</th><th scope="col">100 pages + 30-day watch</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Price</th><td>$35</td><td>$85</td><td>$190</td></tr>
-    <tr><th scope="row">Pages audited</th><td>5</td><td>25</td><td>100</td></tr>
-    <tr><th scope="row">New audit after your fixes</th><td>none</td><td>1, within 14 days</td><td>1, within 14 days</td></tr>
-    <tr><th scope="row">30-day follow-up</th><td>none</td><td>none</td><td>weekly check, message if scores drop</td></tr>
-  </tbody>
-</table>
-
-<p class="price">Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
-
-<p><a class="button" href="https://www.fiverr.com/s/GPBppZ7">Order on Fiverr</a></p>
+<p class="lead">Don't want to do it yourself? We do the conversion, the cleanup or the subtitles for you and hand over a clear file.</p>
 
 <h2 id="pdf-to-excel">PDF and scans to Excel or Google Sheets</h2>
 
@@ -90,13 +70,34 @@ permalink: /services/
 
 <p><a class="button" href="https://www.fiverr.com/s/7jXDVgx">Order on Fiverr</a></p>
 
+<h2 id="subtitles">Subtitles and transcription (SRT, VTT, TXT), English or French</h2>
+
+<p>Send a video, podcast, course or interview in English or French and get subtitles timed to the speech, ready to upload: an .srt file (YouTube, Premiere Pro, DaVinci Resolve, most players), a .vtt file (web players, Vimeo) and a .txt transcript with timestamps, in the same language as the audio. Lines are 42 characters at most, 2 lines per subtitle, cut at natural pauses. Speech recognition software writes the first draft; the text is then proofread, your names and terms are fixed, the subtitles are re-timed, and each file passes automatic checks (timecodes, overlaps, line length, reading speed) before delivery. Accuracy depends on the audio: with loud music, noise or people talking over each other, send a 1-minute sample first.</p>
+
+<table class="plans">
+  <thead>
+    <tr><th scope="col"></th><th scope="col">Short video</th><th scope="col">Episode</th><th scope="col">Long recording</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Price</th><td>$10</td><td>$25</td><td>$60</td></tr>
+    <tr><th scope="row">Audio or video</th><td>up to 10 min</td><td>up to 30 min</td><td>up to 90 min</td></tr>
+    <tr><th scope="row">Speaker names in the transcript</th><td>no</td><td>yes</td><td>yes</td></tr>
+    <tr><th scope="row">Delivery</th><td>2 days</td><td>2 days</td><td>3 days</td></tr>
+    <tr><th scope="row">Revisions</th><td>1</td><td>2</td><td>2</td></tr>
+  </tbody>
+</table>
+
+<p class="price">Not included: translation, subtitles burned into the video, styled or animated captions. AI-assisted: if you need work done without AI tools, this service is not for you. Your file is used only for your order and deleted after delivery. Prices as listed on Fiverr; Fiverr adds its own service fee at checkout.</p>
+
+<p><a class="button" href="https://www.fiverr.com/s/wbDyElK">Order on Fiverr</a></p>
+
 <h2>Rules we keep</h2>
 
 <p>Public, machine-readable sources (sitemaps, feeds, official APIs) or your own sites. No personal data, no login-protected pages, no social networks, no anti-bot bypass.</p>
 
 <h2>How to order</h2>
 
-<p>Send a message on Fiverr before ordering, with your site or documents and what you need. We confirm that it is feasible, then you pick a package.</p>
+<p>Send a message on Fiverr before ordering, with your documents or recording and what you need. We confirm that it is feasible, then you pick a package.</p>
 
 <p>Prefer to do it yourself? Every tool has a <a href="/tutorials/">step-by-step tutorial</a>.</p>
 </div>

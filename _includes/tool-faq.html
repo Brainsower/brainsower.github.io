@@ -11,7 +11,7 @@ Extra questions: add `faq:` to the Actor page front matter, as a list of { q: ".
 {%- capture q3 %}How do I cap spending?{% endcapture -%}
 {%- capture a3 %}Set Maximum cost per run in the run options of the tool or of your saved task. The run stops cleanly when the limit is reached.{% endcapture -%}
 {%- capture q4 %}Do you offer related services?{% endcapture -%}
-{%- capture a4 %}We do not set up this tool for you, but we offer one-time website audits and PDF to Excel conversion on Fiverr, from $10.{% endcapture -%}
+{%- capture a4 %}We do not set up this tool for you, but we offer PDF to Excel conversion, data cleaning, spreadsheet formulas and video subtitles on Fiverr, from $10.{% endcapture -%}
 {%- assign qs = q1 | append: "|||" | append: q2 | append: "|||" | append: q3 | append: "|||" | append: q4 | split: "|||" -%}
 {%- assign as = a1 | append: "|||" | append: a2 | append: "|||" | append: a3 | append: "|||" | append: a4 | split: "|||" -%}
 {%- if include.format == "json" -%}
