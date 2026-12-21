@@ -1,14 +1,21 @@
 ---
-title: "Find which technologies a website uses (and track when they change)"
-description: "Detect the CMS, frameworks, analytics, tag managers and hosting of any website: run the prefilled input, read the Technologies by website view, schedule change tracking and get a compact output."
+title: "Tech Stack Checker: bulk technology lookup for any website"
+description: "Check the tech stack of any website: CMS, frameworks, analytics, hosting. Bulk technology lookup from $0.0015 per site, free trial on Apify, change alerts."
 permalink: /tutorials/tech-stack-detector/
 layout_type: article
 product: "tech-stack-detector"
+faq:
+  - q: "How do I check a website's tech stack?"
+    a: "Paste the domain or page URL into the Website Tech Stack Detector on Apify and start the run. You get one row per website with the CMS, frameworks, analytics, tag managers and hosting it uses, detected from HTTP headers, cookie names and the HTML sent by the server."
+  - q: "Is there a free technology lookup?"
+    a: "The Actor has a prefilled input of five public websites you can run with Try for free, and the run is billed to your Apify account (about $0.0075 for those five, and Apify may cover it with free credit). Beyond that it costs $0.0015 per website analyzed successfully; blocked and failed websites are free."
+  - q: "How to check many websites at once?"
+    a: "Put one domain or URL per line in the Websites field and run it once. The result is a table you can export as CSV, Excel or JSON. For very long lists, start the Actor through the API and read the dataset when the run finishes."
 ---
 
-# How to find which technologies a website uses
+# Tech stack checker: find which technologies a website uses
 
-Which CMS runs that competitor's site? Does a prospect use Shopify, HubSpot or Google Tag Manager? Did a client just add a new tracking pixel? You can open every page and view the source, or you can paste a list of domains and read one clean row per website.
+This technology lookup tells you the tech stack of any website, or of a whole list at once: CMS, frameworks, analytics, tag managers and hosting. Which CMS runs that competitor's site? Does a prospect use Shopify, HubSpot or Google Tag Manager? Did a client just add a new tracking pixel? You can open every page and view the source, or you can paste a list of domains and read one clean row per website.
 
 This tutorial does that with **[Website Tech Stack Detector & Change Tracker](https://apify.com/brainsower/tech-stack-detector?fpr=2vk49s)**, an Apify Actor that detects about 240 technologies in 47 categories, and can tell you what changed since the last run.
 
