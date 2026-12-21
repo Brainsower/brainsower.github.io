@@ -1,6 +1,6 @@
 ---
-title: "Track new job postings at 50 companies (Greenhouse, Lever, Ashby) every day"
-description: "Get only the new job postings of a list of companies from the official APIs of Greenhouse, Lever, Ashby, Recruitee, Workable and Personio. Daily schedule, filters, closed jobs flagged, no personal data."
+title: "Greenhouse, Lever & Ashby jobs API: new postings daily"
+description: "Get only new job postings from Greenhouse, Lever, Ashby, Recruitee, Workable and Personio as JSON or CSV. Daily schedule, closed jobs flagged. Pay per job."
 permalink: /tutorials/ats-jobs-feed/
 layout_type: article
 product: "ats-jobs-feed"
@@ -146,6 +146,10 @@ curl -s -X POST "https://api.apify.com/v2/acts/brainsower~ats-jobs-feed/run-sync
 ```
 
 A synchronous call times out after 300 seconds; for a long list, start the Actor with `/runs` and read the dataset when it ends. See also the [example clients](/actors/#example-code). The output is compact JSON with plain-text descriptions, convenient to feed to your own scripts or LLM pipelines.
+
+## Use it from Claude or ChatGPT (MCP)
+
+Apify runs a hosted MCP server at `https://mcp.apify.com`. Add this Actor to it with the `tools` parameter, `https://mcp.apify.com/?tools=brainsower/ats-jobs-feed`, and an MCP-capable assistant can call it with the same input as above (for example "which new jobs did Stripe and Ramp post since yesterday?"). You sign in with your own Apify account, so the run is billed to it like any other. Same coverage as the rest of this page: Greenhouse, Lever, Ashby, Recruitee, Workable and Personio; **not Workday**. Setup steps differ per client, see Apify's MCP documentation.
 
 ## What it costs
 
