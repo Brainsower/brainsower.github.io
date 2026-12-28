@@ -1,16 +1,23 @@
 ---
-title: "Run Lighthouse on many URLs and get alerted when a score drops"
-description: "Audit a list of pages with Lighthouse without a Google API key or quota: scores, Core Web Vitals and top fixes per URL, then schedule regression tracking to catch pages that got slower or less accessible."
+title: "Monitor Lighthouse scores in bulk, with score-drop alerts"
+description: "Monitor Lighthouse scores on many URLs: no Google API key or quota, Core Web Vitals per URL, alert when a score drops. $0.004 per audit, free trial."
 permalink: /tutorials/lighthouse-bulk-audit/
 layout_type: article
 product: "lighthouse-bulk-audit"
+faq:
+  - q: "How do I monitor Lighthouse scores over time?"
+    a: "Run the Actor on a schedule (for example every night or after each release) with Track score changes between runs switched on. The first run is the baseline; later runs compare each category score with the median of the last 3 runs and flag a page when it falls more than the threshold (10 points by default). Add a Slack, e-mail or webhook integration to get the alert."
+  - q: "Can I run Lighthouse on many URLs at once?"
+    a: "Yes. Paste one URL per line (up to 200 per run by default) and choose mobile, desktop or both. Audits run one after another on purpose, because parallel audits would disturb each other's speed measurements. Count 15 to 40 seconds per audit."
+  - q: "Do I need a PageSpeed Insights API key?"
+    a: "No. Lighthouse runs inside the Actor, so there is no Google API key and no daily quota. The cost is $0.004 per successful audit; failed, blocked and robots.txt-excluded pages are free. Scores are lab data and can differ slightly from PageSpeed Insights."
 ---
 
-# How to run Lighthouse on many URLs and catch performance regressions
+# How to monitor Lighthouse scores on many URLs and catch regressions
 
 You shipped a release on Tuesday. On Friday someone notices the pricing page feels slow. Which release did it? Which other pages dropped? Opening DevTools page by page does not scale, and the PageSpeed Insights API needs a Google key and has a daily quota.
 
-This tutorial runs Lighthouse on a whole list of URLs with **[Bulk Lighthouse Audit & Performance Regression Alerts](https://apify.com/brainsower/lighthouse-bulk-audit?fpr=2vk49s)**, an Apify Actor where Lighthouse runs inside the Actor: **no Google API key, no quota**. Then it shows how to schedule the audit so that pages whose score dropped are flagged for you.
+This tutorial shows how to monitor Lighthouse scores in bulk: it runs Lighthouse on a whole list of URLs with **[Bulk Lighthouse Audit & Performance Regression Alerts](https://apify.com/brainsower/lighthouse-bulk-audit?fpr=2vk49s)**, an Apify Actor where Lighthouse runs inside the Actor: **no Google API key, no quota**. Then it shows how to schedule the audit so that pages whose score dropped are flagged for you.
 
 ## What you need
 
