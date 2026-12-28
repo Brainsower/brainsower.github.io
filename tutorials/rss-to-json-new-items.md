@@ -1,14 +1,21 @@
 ---
-title: "RSS to JSON: get only new feed items, with keyword filters"
-description: "Convert RSS and Atom feeds to clean JSON and receive only the items that are new since the last run, filtered by keyword and sent to Slack, Sheets, Make or n8n."
+title: "rss2json alternative: RSS to JSON API, only new items"
+description: "RSS to JSON API alternative to rss2json: get only new feed items, filter by keyword, unlimited feeds. Pay per use ($0.001/item), free first run."
 permalink: /tutorials/rss-to-json-new-items/
 layout_type: article
 product: "rss-atom-monitor"
+faq:
+  - q: "Is there a free rss2json alternative?"
+    a: "RSS & Atom Feed Monitor is a pay-per-use alternative, not a free-forever one: $0.001 per new item and $0.001 per feed read, with no subscription and no feed limit. Apify's free plan covers the first runs, so you can test it at no cost. It is a different service from rss2json, with a different feature set."
+  - q: "How do I convert an RSS feed to JSON?"
+    a: "Give the feed URL to the Actor, by API call or in the Apify Console. It reads RSS 2.0, Atom 1.0 and RSS 1.0 feeds and returns one JSON object per item, with title, link, published date, summary and categories."
+  - q: "How do I get only new items from an RSS feed?"
+    a: "The Actor remembers the items it already returned for each feed and outputs only the new ones on every scheduled run. You can also filter by keyword and exclude words, then send the result to Slack, Google Sheets, Make or n8n."
 ---
 
-# How to convert RSS to JSON and get only new items
+# rss2json alternative: convert RSS to JSON and get only new items
 
-Converting a feed to JSON is easy. The hard part is **not getting the same items again on every run**: GUIDs change, aggregators repeat articles, feeds break. This tutorial sets up a feed watch that returns **only the items you have not seen yet**, filtered by keyword, on a schedule.
+Looking for an **rss2json alternative**, an RSS to JSON API that returns only the new items? Converting a feed to JSON is easy. The hard part is **not getting the same items again on every run**: GUIDs change, aggregators repeat articles, feeds break. This tutorial sets up a feed watch that returns **only the items you have not seen yet**, filtered by keyword, on a schedule.
 
 It uses **[RSS & Atom Feed Monitor](https://apify.com/brainsower/rss-atom-monitor?fpr=2vk49s)**, an Apify Actor that reads RSS 2.0, Atom 1.0 and RSS 1.0 (RDF) feeds and remembers which items it already returned.
 
